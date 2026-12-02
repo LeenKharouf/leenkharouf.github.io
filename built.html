@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>built · leen kharouf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<script src="js/site-header.js"></script>
+
+<main class="page">
+  <header class="page-head">
+    <h1 class="page-title">built</h1>
+    <p class="page-line">products, engineering, research and experiments</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="filter projects">
+    <button type="button" data-f="all" aria-pressed="true">all</button>
+    <button type="button" data-f="products" aria-pressed="false">products</button>
+    <button type="button" data-f="engineering" aria-pressed="false">engineering</button>
+    <button type="button" data-f="research" aria-pressed="false">research</button>
+    <button type="button" data-f="experiments" aria-pressed="false">experiments</button>
+  </div>
+
+  <div class="cards" id="big"></div>
+
+  <h2 class="sec-title list-head" id="more-head">more</h2>
+  <ul class="rows" id="small"></ul>
+
+  <p class="empty-note" id="empty" hidden>nothing here yet.</p>
+</main>
+
+<footer class="site-foot">
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
+    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+
+<script src="js/projects.js"></script>
+<script src="js/project-cards.js"></script>
+<script>
+(function () {
+  const big = document.getElementById('big'), small = document.getElementById('small');
+  renderProjects.big(big); renderProjects.small(small);
+  const buttons = [...document.querySelectorAll('.filters button')];
+  const head = document.getElementById('more-head'), empty = document.getElementById('empty');
+
+  function apply(f) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    let shownBig = 0, shownSmall = 0;
+    big.querySelectorAll('[data-tags]').forEach(el => { const on = f === 'all' || el.dataset.tags.split(' ').includes(f); el.hidden = !on; if (on) shownBig++; });
+    small.querySelectorAll('[data-tags]').forEach(el => { const on = f === 'all' || el.dataset.tags.split(' ').includes(f); el.hidden = !on; if (on) shownSmall++; });
+    big.hidden = !shownBig; small.hidden = head.hidden = !shownSmall; empty.hidden = shownBig + shownSmall > 0;
+    if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
+  }
+  buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.f)));
+  const start = location.hash.slice(1);
+  apply(buttons.some(b => b.dataset.f === start) ? start : 'all');
+})();
+</script>
+<script src="js/protect-images.js"></script>
+</body>
+</html>

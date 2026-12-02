@@ -29,18 +29,7 @@ body::after{
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:160px 160px;mix-blend-mode:multiply;
 }
-nav{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1.1rem 2.5rem;background:rgba(247,243,236,0.88);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-}
-.nav-name{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{font-family:'DM Mono',monospace;font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);text-decoration:none;opacity:0.5;transition:opacity 0.15s;}
-.nav-links a:hover{opacity:1;}
-
-main{padding:3rem 2.5rem 5rem;max-width:1280px;margin:0 auto;}
+main{padding:6.5rem 2.5rem 5rem;max-width:1280px;margin:0 auto;}
 .back{
   font-family:'DM Mono',monospace;font-size:1rem;letter-spacing:0.03em;
   color:var(--blue);text-decoration:none;border-bottom:1.5px solid var(--blue);padding-bottom:2px;
@@ -69,7 +58,7 @@ figure img{
 
 /* 3d cups */
 .cups-frame{
-  position:relative;width:100%;height:min(72vh,700px);
+  position:relative;width:100%;height:min(58vh,540px);
   border-radius:18px;overflow:hidden;background:var(--paper);
   margin-bottom:1rem;
 }
@@ -91,14 +80,13 @@ figure img{
 .hint-touch{display:none;}
 @media (hover:none){ .hint-mouse{display:none;} .hint-touch{display:inline;} }
 .cups-bar{
-  position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);z-index:2;
-  display:flex;gap:4px;padding:5px;border-radius:999px;
+  position:absolute;left:0;right:0;bottom:1.1rem;margin:0 auto;width:fit-content;z-index:2;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:999px;
   background:rgba(247,243,236,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   box-shadow:0 4px 18px rgba(42,31,26,0.1),inset 0 0 0 1px rgba(42,31,26,0.08);
-  max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;
+  max-width:calc(100% - 24px);
   opacity:0;transition:opacity 0.6s ease;
 }
-.cups-bar::-webkit-scrollbar{display:none;}
 .cups-frame.ready .cups-bar{opacity:1;}
 .cups-bar button{
   appearance:none;border:0;background:transparent;color:var(--ink);white-space:nowrap;cursor:pointer;
@@ -125,37 +113,28 @@ figure img{
 @media (prefers-reduced-motion: reduce){ .fade-in{opacity:1;transform:none;transition:none;} }
 
 @media(max-width:900px){
-  nav{padding:1rem 1.5rem;}
-  .nav-links{gap:1.2rem;}
-  main{padding:2rem 1.5rem 4rem;}
+  main{padding:5.5rem 1.5rem 4rem;}
   .head{grid-template-columns:1fr;gap:1.5rem;}
   .fronts{grid-template-columns:repeat(2,1fr);}
-  .cups-frame{height:68vh;border-radius:14px;}
+  .cups-frame{height:min(105vw,62vh);border-radius:14px;}
   .bleed{margin-top:2.5rem;}
   .bleed img{aspect-ratio:4/3;}
 }
-/* nav on phones: name on one row, the links on the row under it, so four links fit */
-.nav-name,.nav-links a{white-space:nowrap;}
+/* phones: the arrangement buttons wrap onto two lines instead of being cut off */
 @media(max-width:560px){
-  nav{flex-wrap:wrap;row-gap:.35rem;}
-  .nav-links{gap:1rem;}
-  nav .nav-links a{font-size:.85rem;letter-spacing:.06em;}
+  .cups-frame{overflow:visible;}
+  .cups-frame.ready{margin-bottom:6.4rem;}
+  .cups-canvas,.cups-poster{border-radius:14px;}
+  .cups-bar{top:calc(100% + .6rem);bottom:auto;border-radius:22px;}
+  .cups-bar button{padding:.55rem .8rem;}
 }
 </style>
 </head>
 <body>
-<nav>
-  <a class="nav-name" href="index_6.html">leen kharouf</a>
-  <ul class="nav-links">
-    <li><a href="index_6.html#featured">work</a></li>
-    <li><a href="tiny-apps.html">tiny apps</a></li>
-    <li><a href="index_6.html#statement">about</a></li>
-    <li><a href="index_6.html#about">contact</a></li>
-  </ul>
-</nav>
+<script src="js/site-header.js"></script>
 
 <main>
-  <a class="back" href="index_6.html#ch-cups">← back to work</a>
+  <a class="back" href="handmade.html">← back to handmade</a>
 
   <div class="head">
     <h1 class="fade-in">participant<br>001–004</h1>
@@ -189,7 +168,7 @@ figure img{
     <span class="tag">made</span>
   </div>
 
-  <div class="foot-back"><a class="back" href="index_6.html#ch-cups">← back to work</a></div>
+  <div class="foot-back"><a class="back" href="handmade.html">← back to handmade</a></div>
 </main>
 
 <script>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>about · leen kharouf</title>
+<meta name="description" content="about leen kharouf: engineer and artist. research, resume and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+:root{
+  --blue:#1A6FBF; --sky:#B8E4F9; --green:#52B788; --yellow:#FFD166; --orange:#E8722A; --rust:#C94B2D;
+  --ink:#2A1F1A; --warm:#F7F3EC; --paper:#EFE9DE;
+}
+body{overflow-x:hidden;}
+.fade-in{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;}
+.fade-in.vis{opacity:1;transform:none;}
+@media (prefers-reduced-motion: reduce){ .fade-in{opacity:1;transform:none;transition:none;} }
+
+/* ---- "i like to make things" (from the homepage) ---- */
+#statement{
+  background:var(--blue);
+  padding:9rem 2.5rem 6rem;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:4rem;
+  cursor:crosshair;
+}
+#statement::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.lite-brite{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.85;}
+.stmt{
+  position:relative;z-index:1;
+  font-size:clamp(4rem,9vw,8rem);
+  font-weight:800;color:var(--warm);
+  line-height:0.88;
+  flex-shrink:0;
+}
+.stmt .green{color:var(--green);}
+.stmt .yellow{color:var(--yellow);}
+.stmt .outline{-webkit-text-stroke:2.5px var(--sky);color:transparent;}
+.stmt-note{
+  position:absolute;right:2.5rem;bottom:2.5rem;z-index:1;
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;font-style:italic;
+  color:rgba(184,228,249,0.55);
+  text-align:right;line-height:1.8;max-width:220px;
+}
+.intro-text{position:relative;z-index:1;max-width:580px;padding-left:10%;}
+.intro-text p{
+  font-family:'DM Mono',monospace;
+  font-size:100%;line-height:2;
+  color:rgba(255,255,255,0.8);
+  margin:0 0 1.2rem;
+}
+.intro-text p:last-of-type{margin-bottom:0;}
+.intro-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem;}
+.btn-resume,.btn-contact{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.65rem 1.4rem;
+  font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;
+  text-decoration:none;border-radius:3px;
+  transition:background 0.15s,color 0.15s,border-color 0.15s;
+}
+.btn-resume{background:var(--yellow);color:var(--ink);border:1.5px solid var(--yellow);}
+.btn-resume:hover{background:var(--orange);border-color:var(--orange);}
+.btn-contact{background:transparent;color:var(--yellow);border:1.5px solid var(--yellow);}
+.btn-contact:hover{border-color:var(--orange);color:var(--orange);}
+.btn-resume:focus-visible,.btn-contact:focus-visible{outline:2px solid var(--warm);outline-offset:3px;}
+
+@media(max-width:900px){
+  #statement{flex-direction:column;align-items:flex-start;gap:2rem;padding:7rem 1.5rem 3rem;}
+  .stmt{font-size:clamp(3rem,12vw,6rem);}
+  .intro-text{max-width:100%;padding-left:0;}
+  .intro-text p{font-size:0.88rem;}
+  /* the note joins the column, under the buttons, instead of floating over them */
+  .stmt-note{position:relative;right:auto;bottom:auto;text-align:left;max-width:none;}
+}
+@media(max-width:540px){
+  .stmt{font-size:clamp(2.5rem,14vw,4rem);}
+  .intro-text p{font-size:0.82rem;line-height:1.85;}
+  .intro-ctas{flex-direction:column;}
+  .btn-resume,.btn-contact{justify-content:center;}
+}
+
+/* ---- research ---- */
+.research{max-width:1180px;margin:0 auto;padding:5rem var(--gut) 3rem;}
+.papers{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(1rem,4vw,3.5rem);padding:2rem 0;border-bottom:1px solid var(--line);}
+@media(max-width:800px){ .paper{grid-template-columns:1fr;gap:.8rem;} }
+.paper h3{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;line-height:1.05;margin:0;color:var(--ink2);}
+.paper .venue{font-family:'DM Mono',monospace;font-size:.85rem;color:var(--muted);margin:.5rem 0 0;}
+.paper-body{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;}
+.paper-body .todo{display:inline-block;}
+
+/* ---- contact (from the homepage) ---- */
+#contact{background:var(--paper);border-top:1.5px solid rgba(42,31,26,0.1);}
+.contact-in{max-width:1180px;margin:0 auto;padding:5rem var(--gut);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4rem;align-items:end;}
+@media(max-width:900px){ .contact-in{grid-template-columns:1fr;gap:2.5rem;padding:4rem var(--gut);} }
+.about-text h2{
+  font-size:clamp(2.4rem,4.5vw,4.2rem);
+  font-weight:800;line-height:0.92;color:#1d1b22;
+  margin:0 0 1.5rem;
+}
+.about-text h2 em{color:var(--orange);font-style:italic;}
+.about-text p{
+  font-family:'DM Mono',monospace;
+  font-size:0.78rem;line-height:1.95;
+  color:rgba(42,31,26,0.62);
+  margin:0 0 0.9rem;font-style:italic;
+}
+.skills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.2rem;}
+.skill{
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.06em;
+  padding:0.3rem 0.8rem;
+  border-radius:3px;
+  border:1px solid rgba(42,31,26,0.2);
+  color:rgba(42,31,26,0.62);
+  background:transparent;
+  transition:background 0.12s,color 0.12s,border-color 0.12s;
+}
+.skill:hover,.skill.on{background:var(--orange);color:var(--warm);border-color:var(--orange);}
+.contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:1.8rem;}
+.contact-line{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  color:var(--orange);
+  font-size:0.95rem;font-weight:700;
+  text-decoration:none;
+  border-bottom:1.5px solid var(--orange);
+  padding-bottom:1px;
+  transition:color 0.15s,border-color 0.15s;
+}
+.contact-line:hover{color:var(--rust);border-color:var(--rust);}
+.contact-links .btn-resume{border-color:var(--yellow);}
+
+/* cookie jar */
+.jar-wrap{display:flex;align-items:flex-end;gap:1.6rem;flex-wrap:wrap;}
+.jar-stage{position:relative;width:150px;height:190px;flex-shrink:0;}
+.jar-shake > svg{position:absolute;left:0;bottom:0;width:150px;height:160px;overflow:visible;}
+.jar-body{z-index:2;}
+.jar-lid{z-index:3;transform-origin:50% 30%;}
+.jar-shake{position:absolute;inset:0;transform-origin:50% 100%;}
+.cookie{position:absolute;z-index:1;width:42px;height:42px;left:54px;top:-50px;pointer-events:none;}
+.cookie svg{display:block;width:42px;height:42px;}
+.jar-side{display:flex;flex-direction:column;align-items:flex-start;gap:0.7rem;padding-bottom:1rem;}
+.cookie-btn{
+  font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;
+  padding:0.7rem 1.3rem;border:none;border-radius:999px;cursor:pointer;
+  background:var(--yellow);color:var(--ink);
+  box-shadow:0 3px 0 var(--ink);
+  transition:transform 0.1s,box-shadow 0.1s,background 0.15s;
+}
+.cookie-btn:hover{background:var(--orange);color:var(--warm);}
+.cookie-btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink);}
+.cookie-btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+.jar-count{
+  font-family:'DM Mono',monospace;font-size:0.68rem;font-style:italic;
+  color:rgba(42,31,26,0.62);max-width:200px;line-height:1.6;margin:0;
+}
+/* smaller jar on phones: the same drawing, scaled from its bottom-left corner */
+@media(max-width:600px){
+  .jar-wrap{gap:1rem;}
+  .jar-stage{width:100px;height:127px;}
+  .jar-shake{width:150px;height:190px;inset:auto auto 0 0;transform:scale(.6667);transform-origin:0 100%;}
+  .jar-shake > svg{transform-origin:50% 30%;}
+}
+</style>
+</head>
+<body>
+<script src="js/site-header.js"></script>
+
+<main>
+<section id="statement" aria-label="about me">
+  <div class="stmt fade-in">
+    i<br>
+    <span class="green">like</span><br>
+    to<br>
+    <span class="yellow">make</span><br>
+    <span class="outline">things.</span>
+  </div>
+  <div class="intro-text fade-in">
+    <p>hey! i'm leen — a computer engineering graduate from NYU Abu Dhabi. i work across hardware, systems, machine learning, and interactive media. i came to engineering because i wanted to understand how things work at the lowest level.</p>
+    <p>i'm also an artist. oil paintings, watercolours, charcoal, digital. i think the best work sits right at the edge of technical and human.</p>
+    <p>when i'm not at a screen you'll find me with friends or playing a sport.</p>
+    <div class="intro-ctas">
+      <a class="btn-resume" target="_blank" href="Leen_Kharouf_resume_2026.pdf" download>↓ resume</a>
+      <a class="btn-contact" href="mailto:leenkharouf@nyu.edu">say hello →</a>
+    </div>
+  </div>
+  <div class="stmt-note">psst. click around in here,<br>it's alive.</div>
+</section>
+
+<section class="research" aria-labelledby="research-title">
+  <h2 class="sec-title" id="research-title">research</h2>
+  <ul class="papers">
+    <li class="paper">
+      <div>
+        <h3>MedAraBench</h3>
+        <p class="venue">ICLR 2026 · second author</p>
+      </div>
+      <div class="paper-body">
+        <p class="todo">add a one-line plain-English description</p>
+        <span class="todo">add link</span>
+      </div>
+    </li>
+    <li class="paper">
+      <div>
+        <h3>MedArabiQ</h3>
+        <p class="venue">MLHC 2025</p>
+      </div>
+      <div class="paper-body">
+        <p class="todo">add a one-line plain-English description</p>
+        <span class="todo">add link</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="contact-in">
+    <div class="about-text fade-in">
+      <h2 id="contact-title">let's make<br>something <em>together.</em></h2>
+      <p>i'm open to freelance work, research collab, or just having a chat. <br>if you've got an idea — big or small - or would like to offer me a cookie, reach out! </p>
+      <p>based in abu dhabi. working everywhere.</p>
+      <div class="skills">
+        <span class="skill on">c / c++</span>
+        <span class="skill on">python</span>
+        <span class="skill">machine learning</span>
+        <span class="skill on">pcb design</span>
+        <span class="skill">embedded systems</span>
+        <span class="skill on">adobe photoshop</span>
+        <span class="skill on">adobe illustrator</span>
+        <span class="skill on">figma</span>
+        <span class="skill">unity</span>
+        <span class="skill">p5.js</span>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:leenkharouf@nyu.edu" class="contact-line">say hello →</a>
+        <a class="btn-resume" target="_blank" href="Leen_Kharouf_resume_2026.pdf" download>↓ resume</a>
+      </div>
+    </div>
+
+    <div class="jar-wrap">
+      <div class="jar-stage" id="jar-stage">
+        <div class="jar-shake" id="jar-shake">
+          <svg class="jar-body" viewBox="0 0 150 160" aria-hidden="true">
+            <defs><clipPath id="jarclip"><rect x="14" y="56" width="122" height="100" rx="40"/></clipPath></defs>
+            <ellipse cx="75" cy="157" rx="58" ry="6" fill="rgba(42,31,26,0.14)"/>
+            <rect x="38" y="42" width="74" height="22" rx="7" fill="#E8722A" stroke="#2A1F1A" stroke-width="3"/>
+            <rect x="14" y="56" width="122" height="100" rx="40" fill="#E8722A"/>
+            <g clip-path="url(#jarclip)">
+              <rect x="0" y="90" width="150" height="32" fill="#B8E4F9"/>
+              <circle cx="30" cy="106" r="5" fill="#52B788"/><circle cx="54" cy="106" r="5" fill="#52B788"/>
+              <circle cx="78" cy="106" r="5" fill="#52B788"/><circle cx="102" cy="106" r="5" fill="#52B788"/>
+              <circle cx="126" cy="106" r="5" fill="#52B788"/>
+              <path d="M30 72 Q34 64 44 62" stroke="#FFF6E6" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+            </g>
+            <rect x="14" y="56" width="122" height="100" rx="40" fill="none" stroke="#2A1F1A" stroke-width="3"/>
+            <line x1="14" y1="90" x2="136" y2="90" stroke="#2A1F1A" stroke-width="2.5"/>
+            <line x1="14" y1="122" x2="136" y2="122" stroke="#2A1F1A" stroke-width="2.5"/>
+          </svg>
+          <svg class="jar-lid" id="jar-lid" viewBox="0 0 150 160" aria-hidden="true">
+            <rect x="28" y="28" width="94" height="20" rx="10" fill="#1A6FBF" stroke="#2A1F1A" stroke-width="3"/>
+            <circle cx="75" cy="17" r="11" fill="#FFD166" stroke="#2A1F1A" stroke-width="3"/>
+            <path d="M68 13 Q71 9 76 9" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+      <div class="jar-side">
+        <button class="cookie-btn" id="cookie-btn" type="button">give leen a cookie 🍪</button>
+        <p class="jar-count" id="jar-count" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
+    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+
+<script>
+// fade in on scroll
+(function(){
+  const els = document.querySelectorAll('.fade-in');
+  if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('vis')); return; }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('vis'), i*80); });
+  }, {threshold:0.05});
+  els.forEach(el => obs.observe(el));
+})();
+
+const LEEN_COLOURS = ['#1A6FBF','#E8722A','#52B788','#FFD166','#C94B2D','#B8E4F9'];
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// every click picks the next colour (the homepage cursor does this); new pegs and cookies use it
+window.leenColour = 0;
+document.addEventListener('click', () => { window.leenColour = (window.leenColour + 1) % LEEN_COLOURS.length; });
+
+// lite-brite game of life in the "i like to make things" section.
+// pegs never sit under the words: cells covered by the text and buttons stay empty, so every line reads cleanly.
+(function(){
+  const sec = document.getElementById('statement');
+  if (!sec) return;
+  const cv = document.createElement('canvas');
+  cv.className = 'lite-brite';
+  cv.setAttribute('aria-hidden','true');
+  sec.prepend(cv);
+  const ctx = cv.getContext('2d');
+  const CELL = 22, TICK = 150, PAD = 10;
+  // blue pegs would vanish on the blue board, so they glow a lighter blue
+  const PEG = LEEN_COLOURS.map(c => c === '#1A6FBF' ? '#8CC4F5' : c);
+  const keepOutEls = sec.querySelectorAll('.intro-text p, .intro-ctas a, .stmt-note');
+  let cols = 0, rows = 0, grid, next, blocked, w = 0, h = 0, dpr = 1, holes, sprites = [];
+
+  function makeSprite(colour){
+    const s = CELL * dpr, c = document.createElement('canvas');
+    c.width = c.height = s;
+    const g = c.getContext('2d'), m = s / 2, r = s * 0.33;
+    const glow = g.createRadialGradient(m, m, r * 0.6, m, m, s * 0.5);
+    glow.addColorStop(0, colour + '66'); glow.addColorStop(1, colour + '00');
+    g.fillStyle = glow; g.fillRect(0, 0, s, s);
+    g.beginPath(); g.arc(m, m, r, 0, Math.PI * 2); g.fillStyle = colour; g.fill();
+    g.lineWidth = dpr * 1.2; g.strokeStyle = 'rgba(42,31,26,0.35)'; g.stroke();
+    g.beginPath(); g.arc(m - r * 0.35, m - r * 0.35, r * 0.3, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill();
+    return c;
+  }
+
+  // mark every cell that overlaps a block of text (plus a little padding) as off-limits
+  function markBlocked(){
+    blocked = new Uint8Array(cols * rows);
+    const sr = sec.getBoundingClientRect();
+    const boxes = [];
+    keepOutEls.forEach(el => boxes.push([el, el.getBoundingClientRect()]));
+    // the big words: one box per line of text, so pegs can still sit beside the short lines
+    const stmt = sec.querySelector('.stmt');
+    if (stmt) { const rg = document.createRange(); rg.selectNodeContents(stmt); [...rg.getClientRects()].forEach(r => boxes.push([stmt, r])); }
+    // the header floats over the top of this section
+    const nav = document.querySelector('nav.site-nav');
+    if (nav && scrollY < 2) nav.querySelectorAll('a').forEach(a => boxes.push([a, a.getBoundingClientRect()]));
+    boxes.forEach(([el, r]) => {
+      if (!r.width || !r.height) return;
+      // a .fade-in parent that hasn't faded in yet is still shifted down 14px, so take that off
+      const fi = el.closest('.fade-in');
+      const ty = (fi && !fi.classList.contains('vis')) ? 14 : 0;
+      const x0 = Math.max(0, Math.floor((r.left - sr.left - PAD) / CELL));
+      const x1 = Math.min(cols - 1, Math.floor((r.right - sr.left + PAD) / CELL));
+      const y0 = Math.max(0, Math.floor((r.top - ty - sr.top - PAD) / CELL));
+      const y1 = Math.min(rows - 1, Math.floor((r.bottom - ty - sr.top + PAD) / CELL));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) blocked[y*cols+x] = 1;
+    });
+    for (let i = 0; i < grid.length; i++) if (blocked[i]) grid[i] = 0;
+  }
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = sec.clientWidth; h = sec.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const nc = Math.ceil(w / CELL), nr = Math.ceil(h / CELL);
+    const old = grid, oc = cols, or = rows;
+    cols = nc; rows = nr;
+    grid = new Uint8Array(cols * rows); next = new Uint8Array(cols * rows);
+    if (old) for (let y = 0; y < Math.min(or, rows); y++) for (let x = 0; x < Math.min(oc, cols); x++) grid[y*cols+x] = old[y*oc+x];
+    markBlocked();
+    sprites = PEG.map(makeSprite);
+    holes = document.createElement('canvas');
+    holes.width = cv.width; holes.height = cv.height;
+    const hg = holes.getContext('2d');
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+      if (blocked[y*cols+x]) continue;
+      const cx = (x + 0.5) * CELL * dpr, cy = (y + 0.5) * CELL * dpr;
+      hg.beginPath(); hg.arc(cx, cy, CELL * dpr * 0.13, 0, Math.PI * 2);
+      hg.fillStyle = 'rgba(16,40,80,0.35)'; hg.fill();
+    }
+    if (!old) seedRandom(7);
+    draw();
+  }
+
+  function seed(cx, cy, colourIndex){
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++){
+      if (dx*dx + dy*dy > 5 || Math.random() > 0.55) continue;
+      const x = (cx + dx + cols) % cols, y = (cy + dy + rows) % rows;
+      if (!blocked[y*cols+x]) grid[y*cols+x] = colourIndex + 1;
+    }
+  }
+  function seedRandom(n){
+    for (let i = 0; i < n; i++) seed((Math.random()*cols)|0, (Math.random()*rows)|0, (Math.random()*LEEN_COLOURS.length)|0);
+  }
+
+  const counts = new Uint8Array(7);
+  function step(){
+    let alive = 0;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+      const i = y*cols+x;
+      if (blocked[i]) { next[i] = 0; continue; }
+      counts.fill(0); let n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
+        if (!dx && !dy) continue;
+        const v = grid[((y+dy+rows)%rows)*cols + (x+dx+cols)%cols];
+        if (v){ n++; counts[v]++; }
+      }
+      const cur = grid[i];
+      if (cur && (n === 2 || n === 3)) { next[i] = cur; alive++; }
+      else if (!cur && n === 3){
+        // a new peg takes the most common colour around it
+        let best = 1; for (let k = 2; k < 7; k++) if (counts[k] > counts[best]) best = k;
+        next[i] = best; alive++;
+      } else next[i] = 0;
+    }
+    [grid, next] = [next, grid];
+    if (alive < 10) seedRandom(3);
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(holes, 0, 0);
+    const s = CELL * dpr;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+      const v = grid[y*cols+x];
+      if (v) ctx.drawImage(sprites[v-1], x*s, y*s);
+    }
+  }
+
+  sec.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    const r = sec.getBoundingClientRect();
+    seed(((e.clientX - r.left) / CELL) | 0, ((e.clientY - r.top) / CELL) | 0, window.leenColour || 0);
+    draw();
+  });
+
+  let visible = false, last = 0;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(sec);
+  function loop(t){
+    if (visible && !REDUCED && t - last > TICK){ step(); draw(); last = t; }
+    requestAnimationFrame(loop);
+  }
+  let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 120); }).observe(sec);
+  // fonts change the text size, so measure the text again once they're in
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (grid) resize(); });
+  resize();
+  requestAnimationFrame(loop);
+})();
+
+// cookie jar
+(function(){
+  const btn = document.getElementById('cookie-btn');
+  const stage = document.getElementById('jar-stage');
+  const lid = document.getElementById('jar-lid');
+  const shake = document.getElementById('jar-shake');
+  const countEl = document.getElementById('jar-count');
+  if (!btn) return;
+  let n = 0, busy = false;
+  try { n = parseInt(localStorage.getItem('leen-cookies') || '0', 10) || 0; } catch (e) {}
+
+  function say(){
+    countEl.textContent =
+      n === 0 ? "the jar's empty. no pressure." :
+      n === 1 ? "1 cookie. you're a gem." :
+      n < 10  ? n + " cookies. you're spoiling me." :
+                n + " cookies?? okay, you're my favourite.";
+  }
+  say();
+
+  function cookieSVG(colour){
+    const sprinkles = [[14,12,30],[27,10,-20],[30,24,60],[12,27,-50],[21,31,10]]
+      .map(([x,y,a]) => `<rect x="${x}" y="${y}" width="6" height="2.6" rx="1.3" fill="${colour}" transform="rotate(${a} ${x+3} ${y+1.3})"/>`).join('');
+    return `<svg viewBox="0 0 42 42" width="42" height="42">
+      <circle cx="21" cy="21" r="18" fill="#D9A35B" stroke="#2A1F1A" stroke-width="2.5"/>
+      <circle cx="15" cy="19" r="2.6" fill="#5A3A22"/><circle cx="25" cy="16" r="2.2" fill="#5A3A22"/>
+      <circle cx="24" cy="27" r="2.6" fill="#5A3A22"/>${sprinkles}</svg>`;
+  }
+
+  btn.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    const colour = LEEN_COLOURS[window.leenColour || 0];
+    n++;
+    try { localStorage.setItem('leen-cookies', String(n)); } catch (e) {}
+    if (REDUCED){ say(); busy = false; return; }
+
+    // the cookie drops inside the (possibly scaled) jar drawing so it lines up at every size
+    const c = document.createElement('div');
+    c.className = 'cookie';
+    c.innerHTML = cookieSVG(colour);
+    shake.appendChild(c);
+
+    await lid.animate(
+      [{ transform: 'none' }, { transform: 'translate(-26px,-30px) rotate(-22deg)' }],
+      { duration: 260, easing: 'cubic-bezier(.3,1.6,.6,1)', fill: 'forwards' }).finished;
+    await c.animate([
+      { transform: 'translateY(-30px) rotate(0)', opacity: 0 },
+      { transform: 'translateY(0) rotate(40deg)', opacity: 1, offset: 0.2 },
+      { transform: 'translateY(150px) rotate(200deg)', opacity: 1 }
+    ], { duration: 620, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).finished;
+    c.remove();
+    lid.animate(
+      [{ transform: 'translate(-26px,-30px) rotate(-22deg)' }, { transform: 'none' }],
+      { duration: 300, easing: 'cubic-bezier(.4,1.8,.6,1)', fill: 'forwards' });
+    shake.animate([
+      { transform: base() + ' rotate(0)' },
+      { transform: base() + ' rotate(-4deg)' }, { transform: base() + ' rotate(3deg)' },
+      { transform: base() + ' rotate(-1.5deg)' }, { transform: base() + ' rotate(0)' }
+    ], { duration: 520, easing: 'ease-out' });
+    say();
+    busy = false;
+  });
+  // on phones the jar is scaled down with a transform; the shake has to keep that scale
+  function base(){ const t = getComputedStyle(shake).transform; return t === 'none' ? '' : t; }
+})();
+</script>
+<script src="js/protect-images.js"></script>
+</body>
+</html>

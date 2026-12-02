@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>leen kharouf</title>
+<link rel="stylesheet" href="css/cards.css">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <script type="importmap">
 { "imports": {
@@ -76,29 +77,7 @@ body::after{
   mix-blend-mode:multiply;
 }
 
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;
-  display:flex;align-items:center;justify-content:flex-start;gap:2.6rem;
-  padding:1.1rem 2.5rem;
-  z-index:500;
-  background:transparent;
-  pointer-events:none;
-}
-nav > * {pointer-events:all;}
-.nav-name{
-  font-size:1.15rem;font-weight:700;
-  color:var(--ink);text-decoration:none;
-  letter-spacing:0.01em;
-}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{
-  font-family:'DM Mono',monospace;
-  font-size:1rem;color:white;
-  text-decoration:none;letter-spacing:0.1em;
-  opacity:0.45;transition:opacity 0.15s;
-}
-.nav-links a:hover{opacity:1;}
+/* NAV: the shared header, js/site-header.js */
 
 /* HERO */
 #hero{
@@ -774,8 +753,6 @@ footer{
 
   #about{grid-template-columns:1fr;gap:2.5rem;padding:4rem 1.5rem;}
 
-  nav{padding:1rem 1.5rem;gap:1.4rem;}
-  .nav-links{gap:1.1rem;}
 }
 
 @media(max-width:540px){
@@ -834,30 +811,34 @@ footer{
   @media(max-width:540px){ .hero-h1{font-size:clamp(2.8rem,16vw,4.5rem);} }
   html:not(.peek) .portrait svg,html:not(.peek) .portrait img{right:auto;left:50%;transform:translateX(-50%);height:56vh;}
 }
-/* the nav gets a solid background once the page is scrolled: the colour of whatever section is behind it */
-nav{transition:background-color .2s;}
-/* nav on phones: name on one row, the links on the row under it, so four links fit */
-.nav-name,.nav-links a{white-space:nowrap;}
-@media(max-width:560px){
-  nav{flex-wrap:wrap;row-gap:.35rem;}
-  .nav-links{gap:1rem;}
-  nav .nav-links a{font-size:.85rem;letter-spacing:.06em;}
-}
+/* "i like to make things": under 900px the psst note sits in the column under the buttons, not over them */
+@media(max-width:900px){ .stmt-note{position:relative;right:auto;bottom:auto;text-align:left;max-width:none;} }
+/* no mouse, no custom cursor (it would sit stranded mid-screen on phones) */
+@media (hover: none){ #cursor-dot,#cursor-ring{display:none !important;} }
+/* HOME SECTIONS below the hero */
+.home-sec{background:var(--warm);padding:clamp(3rem,7vw,5.5rem) clamp(1rem,4vw,2.5rem) 0;}
+.home-sec > *{max-width:1180px;margin-left:auto;margin-right:auto;}
+#handmade{padding-bottom:clamp(3rem,7vw,5.5rem);}
+.hs-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem;}
+.hs-title{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:800;line-height:.9;letter-spacing:-.02em;color:#1d1b22;margin:0;}
+.hs-more,.hm-go{font-family:'DM Mono',monospace;font-size:.95rem;letter-spacing:.06em;color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:2px;}
+.hs-more:hover,.hm-go:hover{color:var(--rust);border-color:var(--rust);}
+.hm-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.6rem,1.4vw,1rem);margin-bottom:2rem;}
+.hm-tile{position:relative;display:block;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--paper);}
+.hm-tile img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease;}
+.hm-tile:hover img{transform:scale(1.03);}
+.hm-tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+.hm-cap{position:absolute;left:.6rem;bottom:.6rem;font-family:'DM Mono',monospace;font-size:.75rem;background:var(--warm);color:var(--ink);padding:.15rem .5rem;border-radius:999px;}
+.hm-go{display:inline-block;}
+@media(max-width:760px){ .hm-row{grid-template-columns:repeat(2,minmax(0,1fr));} .hm-row .hm-tile:last-of-type{grid-column:span 2;aspect-ratio:16/10;} }
+@media (prefers-reduced-motion: reduce){ .hm-tile img{transition:none;} .hm-tile:hover img{transform:none;} }
 </style>
 </head>
 <body>
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
 
-<nav>
-  <a class="nav-name" href="index.html">leen kharouf</a>
-  <ul class="nav-links">
-    <li><a href="#featured">work</a></li>
-    <li><a href="tiny-apps.html">tiny apps</a></li>
-    <li><a href="#statement">about</a></li>
-    <li><a href="#about">contact</a></li>
-  </ul>
-</nav>
+<script src="js/site-header.js"></script>
 
 <!-- HERO -->
 <div id="hero">
@@ -879,46 +860,31 @@ nav{transition:background-color .2s;}
 </div>
 
 <!-- GALLERY TEASER: just a still and a link; the 3D only loads on the art page -->
-<section id="gallery-teaser">
-  <a class="gt-card" href="art-new.html">
-    <span class="gt-img"><picture><source type="image/webp" srcset="images/gallery/gallery-from-above-800.webp 800w, images/gallery/gallery-from-above-1400.webp 1400w, images/gallery/gallery-from-above-2000.webp 2000w" sizes="(max-width: 760px) 92vw, 640px"><img src="images/gallery/gallery-from-above-1400.jpg" srcset="images/gallery/gallery-from-above-800.jpg 800w, images/gallery/gallery-from-above-1400.jpg 1400w, images/gallery/gallery-from-above-2000.jpg 2000w" sizes="(max-width: 760px) 92vw, 640px" width="2280" height="1300" loading="lazy" decoding="async" alt="my 3D gallery seen from above"></picture></span>
-    <span class="gt-text"><span class="gt-title">walk through my gallery</span><span class="gt-go">come in →</span></span>
-  </a>
-</section>
-
-<!-- FEATURED -->
-<section id="featured">
-  <div class="feat-head">
-    <div class="sec-eyebrow fade-in">featured</div>
-    <div class="sec-head fade-in">a few <span class="orange">favourites</span></div>
+<!-- SELECTED (built): cards come from js/projects.js (the ones with a "home" number, drafts hidden) -->
+<section id="selected" class="home-sec">
+  <div class="hs-head">
+    <h2 class="hs-title">selected</h2>
+    <a class="hs-more" href="built.html">all built work →</a>
   </div>
-
-  <!-- chapter 01: brain cups -->
-  <article class="chapter" id="ch-cups">
-    <div class="ch-meta">
-      <div class="ch-num fade-in">01</div>
-      <div class="ch-tags fade-in"><span class="ch-tag t-made">made</span></div>
-      <h2 class="ch-title fade-in">participant<br>001–004</h2>
-      <p class="ch-copy fade-in">hand-painted cups. flip one over.</p>
-      <a class="ch-link fade-in" href="cups.html">see the cups →</a>
-    </div>
-    <div class="ch-stage">
-      <div class="cups-frame" id="cups-frame">
-        <picture><source type="image/webp" srcset="images/img/cups-poster-800.webp 800w, images/img/cups-poster-1400.webp 1400w, images/img/cups-poster-1918.webp 1918w" sizes="(max-width: 900px) 100vw, 60vw"><img src="images/img/cups-poster-1400.jpg" srcset="images/img/cups-poster-800.jpg 800w, images/img/cups-poster-1400.jpg 1400w, images/img/cups-poster-1918.jpg 1918w" sizes="(max-width: 900px) 100vw, 60vw" width="1918" height="620" loading="lazy" decoding="async" class="cups-poster" alt="four glazed cups, each painted with a brain scan" draggable="false"></picture>
-        <span class="cups-loading">loading the cups…</span>
-        <span class="cups-hint" id="cups-hint" aria-hidden="true"><span class="hint-mouse">drag or tap a cup to flip it</span><span class="hint-touch">tap a cup to flip it</span></span>
-        <a class="cups-who" id="cups-who" href="cups.html">who are the participants? →</a>
-        <div class="cups-bar" role="group" aria-label="arrange the cups">
-          <button type="button" data-a="row" class="on">side by side</button>
-          <button type="button" data-a="backs">on their backs</button>
-          <button type="button" data-a="stack">stacked</button>
-          <button type="button" data-a="upside">upside down</button>
-        </div>
-      </div>
-    </div>
-  </article>
+  <div class="cards" id="home-cards"></div>
 </section>
 
+<!-- HANDMADE: a still preview; the gallery itself lives on the handmade page (no Spline here) -->
+<section id="handmade" class="home-sec">
+  <div class="hs-head">
+    <h2 class="hs-title">handmade</h2>
+  </div>
+  <div class="hm-row">
+    <a class="hm-tile" href="handmade.html"><picture><source type="image/webp" srcset="images/art/oils/dog-800.webp 800w, images/art/oils/dog-1400.webp 1400w" sizes="(max-width: 760px) 46vw, 18vw"><img src="images/art/oils/dog-800.jpg" srcset="images/art/oils/dog-800.jpg 800w, images/art/oils/dog-1400.jpg 1400w" sizes="(max-width: 760px) 46vw, 18vw" alt="oil painting of a dog" loading="lazy" decoding="async"></picture></a>
+    <a class="hm-tile" href="handmade.html"><picture><source type="image/webp" srcset="images/art/oils/hand-bulb-800.webp 800w, images/art/oils/hand-bulb-1400.webp 1400w" sizes="(max-width: 760px) 46vw, 18vw"><img src="images/art/oils/hand-bulb-800.jpg" srcset="images/art/oils/hand-bulb-800.jpg 800w, images/art/oils/hand-bulb-1400.jpg 1400w" sizes="(max-width: 760px) 46vw, 18vw" alt="charcoal drawing of a hand holding a bulb" loading="lazy" decoding="async"></picture></a>
+    <a class="hm-tile" href="handmade.html"><picture><source type="image/webp" srcset="images/art/oils/img-0824-800.webp 800w, images/art/oils/img-0824-1400.webp 1400w" sizes="(max-width: 760px) 46vw, 18vw"><img src="images/art/oils/img-0824-800.jpg" srcset="images/art/oils/img-0824-800.jpg 800w, images/art/oils/img-0824-1400.jpg 1400w" sizes="(max-width: 760px) 46vw, 18vw" alt="oil painting" loading="lazy" decoding="async"></picture></a>
+    <a class="hm-tile" href="handmade.html"><picture><source type="image/webp" srcset="images/art/watercolour/img-5469-800.webp 800w, images/art/watercolour/img-5469-1400.webp 1400w" sizes="(max-width: 760px) 46vw, 18vw"><img src="images/art/watercolour/img-5469-800.jpg" srcset="images/art/watercolour/img-5469-800.jpg 800w, images/art/watercolour/img-5469-1400.jpg 1400w" sizes="(max-width: 760px) 46vw, 18vw" alt="watercolour painting" loading="lazy" decoding="async"></picture></a>
+    <a class="hm-tile" href="cups.html"><picture><source type="image/webp" srcset="images/img/cups-poster-800.webp 800w, images/img/cups-poster-1400.webp 1400w" sizes="(max-width: 760px) 46vw, 18vw"><img src="images/img/cups-poster-800.jpg" srcset="images/img/cups-poster-800.jpg 800w, images/img/cups-poster-1400.jpg 1400w" sizes="(max-width: 760px) 46vw, 18vw" alt="four hand-painted cups" loading="lazy" decoding="async"></picture><span class="hm-cap">the cups</span></a>
+    <!-- the stool goes here once there's a photo of it:
+    <a class="hm-tile" href="handmade.html#objects"><img src="…" alt="the stool"><span class="hm-cap">the stool</span></a> -->
+  </div>
+  <a class="hm-go" href="handmade.html">come into the gallery →</a>
+</section>
 
 <!-- STATEMENT -->
 <section id="statement">
@@ -935,256 +901,11 @@ nav{transition:background-color .2s;}
     <p>i'm also an artist. oil paintings, watercolours, charcoal, digital. i think the best work sits right at the edge of technical and human.</p>
     <p>when i'm not at a screen you'll find me with friends or playing a sport.</p>
     <div class="intro-ctas">
-      <a class="btn-resume" target="_blank" href="Leen_Kharouf_2026.pdf" download>↓ resume</a>
+      <a class="btn-resume" target="_blank" href="Leen_Kharouf_resume_2026.pdf" download>↓ resume</a>
       <a class="btn-contact" href="mailto:leenkharouf@nyu.edu">say hello →</a>
     </div>
   </div>
 </section>
-
-<!-- WORK -->
-<section id="work">
-  <div class="sec-eyebrow fade-in">selected projects</div>
-  <div class="sec-head fade-in"><span class="orange">things i made</span></div>
-  <div class="work-list fade-in">
-    <a class="witem" href="Parallax/parallax.html">
-      <div class="witem-left">
-        <span class="witem-num">01</span>
-        <div class="witem-thumb t-sky" style="overflow:hidden;"><picture><source type="image/webp" srcset="images/img/parallax-400.webp 400w, images/img/parallax-800.webp 800w, images/img/parallax-1244.webp 1244w" sizes="64px"><img src="images/img/parallax-1244.jpg" srcset="images/img/parallax-400.jpg 400w, images/img/parallax-800.jpg 800w, images/img/parallax-1244.jpg 1244w" sizes="64px" width="1244" height="1244" loading="lazy" decoding="async" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></picture></div>
-        <div>
-          <div class="witem-title">parallax effect</div>
-          <div class="witem-tag">interactive art · javascript · procreate</div>
-        </div>
-      </div>
-      <span class="witem-year">2023</span>
-      <span class="witem-arrow">↗</span>
-    </a>
-    <a class="witem" href="LunarLander/index.html">
-      <div class="witem-left">
-        <span class="witem-num">02</span>
-        <div class="witem-thumb t-sky" style="overflow:hidden;"><picture><source type="image/webp" srcset="images/img/lunarlander-400.webp 400w, images/img/lunarlander-800.webp 800w, images/img/lunarlander-1400.webp 1400w, images/img/lunarlander-2000.webp 2000w" sizes="64px"><img src="images/img/lunarlander-1400.jpg" srcset="images/img/lunarlander-400.jpg 400w, images/img/lunarlander-800.jpg 800w, images/img/lunarlander-1400.jpg 1400w, images/img/lunarlander-2000.jpg 2000w" sizes="64px" width="2000" height="1122" loading="lazy" decoding="async" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></picture></div>
-        <div>
-          <div class="witem-title">lunar lander</div>
-          <div class="witem-tag">reinforcement learning · python · openai gym</div>
-        </div>
-      </div>
-      <span class="witem-year">2024</span>
-      <span class="witem-arrow">↗</span>
-    </a>
-    <a class="witem" href="ECG/index.html">
-      <div class="witem-left">
-        <span class="witem-num">03</span>
-        <div class="witem-thumb t-green" style="overflow:hidden;"><picture><source type="image/webp" srcset="images/ecg/pcbprev-400.webp 400w, images/ecg/pcbprev-800.webp 800w, images/ecg/pcbprev-1224.webp 1224w" sizes="64px"><img src="images/ecg/pcbprev-1224.jpg" srcset="images/ecg/pcbprev-400.jpg 400w, images/ecg/pcbprev-800.jpg 800w, images/ecg/pcbprev-1224.jpg 1224w" sizes="64px" width="1224" height="1224" loading="lazy" decoding="async" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></picture></div>
-        <div>
-          <div class="witem-title">ecg circuit design</div>
-          <div class="witem-tag">pcb design · hardware · biomed</div>
-        </div>
-      </div>
-      <span class="witem-year">2023</span>
-      <span class="witem-arrow">↗</span>
-    </a>
-    <a class="witem" href="https://leen265.itch.io/emperors-new-clothes" target="_blank" rel="noopener">
-      <div class="witem-left">
-        <span class="witem-num">04</span>
-        <div class="witem-thumb t-orange" style="overflow:hidden;"><picture><source type="image/webp" srcset="images/img/emperor-400.webp 400w, images/img/emperor-800.webp 800w, images/img/emperor-1400.webp 1400w, images/img/emperor-1510.webp 1510w" sizes="64px"><img src="images/img/emperor-1400.jpg" srcset="images/img/emperor-400.jpg 400w, images/img/emperor-800.jpg 800w, images/img/emperor-1400.jpg 1400w, images/img/emperor-1510.jpg 1510w" sizes="64px" width="1510" height="824" loading="lazy" decoding="async" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></picture></div>
-        <div>
-          <div class="witem-title">the emperor's new clothes</div>
-          <div class="witem-tag">interactive fiction · twine · narrative design</div>
-        </div>
-      </div>
-      <span class="witem-year">2024</span>
-      <span class="witem-arrow">↗</span>
-    </a>
-    <a class="witem" href="https://leen265.itch.io/gameoflife" target="_blank" rel="noopener">
-      <div class="witem-left">
-        <span class="witem-num">05</span>
-        <div class="witem-thumb t-blue" style="overflow:hidden;"><picture><source type="image/webp" srcset="images/img/gameoflife-400.webp 400w, images/img/gameoflife-800.webp 800w, images/img/gameoflife-1400.webp 1400w, images/img/gameoflife-2000.webp 2000w" sizes="64px"><img src="images/img/gameoflife-1400.jpg" srcset="images/img/gameoflife-400.jpg 400w, images/img/gameoflife-800.jpg 800w, images/img/gameoflife-1400.jpg 1400w, images/img/gameoflife-2000.jpg 2000w" sizes="64px" width="2000" height="1299" loading="lazy" decoding="async" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></picture></div>
-        <div>
-          <div class="witem-title">game of life: a life in colour</div>
-          <div class="witem-tag">creative coding · p5.js · cellular automata</div>
-        </div>
-      </div>
-      <span class="witem-year">2023</span>
-      <span class="witem-arrow">↗</span>
-    </a>
-    <a class="witem" href="https://github.com/LeenKharouf/cacheSim" target="_blank" rel="noopener">
-      <div class="witem-left">
-        <span class="witem-num">06</span>
-        <div class="witem-thumb t-rust" style="overflow:hidden;"><picture><source type="image/webp" srcset="images/img/cache-400.webp 400w, images/img/cache-600.webp 600w" sizes="64px"><img src="images/img/cache-600.jpg" srcset="images/img/cache-400.jpg 400w, images/img/cache-600.jpg 600w" sizes="64px" width="600" height="600" loading="lazy" decoding="async" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></picture></div>
-        <div>
-          <div class="witem-title">cache simulator</div>
-          <div class="witem-tag">systems programming · c++ · computer architecture</div>
-        </div>
-      </div>
-      <span class="witem-year">2024</span>
-      <span class="witem-arrow">↗</span>
-    </a>
-    <a class="witem" href="Engineering/index.html">
-      <div class="witem-left">
-        <span class="witem-num">07</span>
-        <div class="witem-thumb t-yellow" style="overflow:hidden;"><picture><source type="image/webp" srcset="images/img/lego-400.webp 400w, images/img/lego-800.webp 800w, images/img/lego-1252.webp 1252w" sizes="64px"><img src="images/img/lego-1252.jpg" srcset="images/img/lego-400.jpg 400w, images/img/lego-800.jpg 800w, images/img/lego-1252.jpg 1252w" sizes="64px" width="1246" height="1252" loading="lazy" decoding="async" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></picture></div>
-        <div>
-          <div class="witem-title">lego design project</div>
-          <div class="witem-tag">engineering design · mechanical · team</div>
-        </div>
-      </div>
-      <span class="witem-year">2023</span>
-      <span class="witem-arrow">↗</span>
-    </a>
-  </div>
-  <div style="margin-top:2rem;position:relative;z-index:1;">
-    <a href="projects.html" style="font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:1px;">see all projects →</a>
-  </div>
-</section>
-
-<!-- ART WALL -->
-<section id="art">
-  <div class="sec-eyebrow fade-in">art & illustration</div>
-  <div class="sec-head fade-in"><span class="blue">the wall</span></div>
-
-  <div class="art-wall fade-in">
-
-    <div class="poster p1 p-arch">
-      <div class="pin"></div>
-      <div class="frame f-arch pc-blue">
-        <picture><source type="image/webp" srcset="images/art/oils/dog-800.webp 800w, images/art/oils/dog-1400.webp 1400w, images/art/oils/dog-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/oils/dog-1400.jpg" srcset="images/art/oils/dog-800.jpg 800w, images/art/oils/dog-1400.jpg 1400w, images/art/oils/dog-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1500" height="2000" loading="lazy" decoding="async" alt="oil painting" draggable="false"></picture>
-        <div class="poster-label">oils · 2020</div>
-      </div>
-    </div>
-
-    <div class="poster p2 p-stamp">
-      <div class="pin"></div>
-      <div class="frame f-stamp pc-yellow">
-        <picture><source type="image/webp" srcset="images/art/digital/jenna-800.webp 800w, images/art/digital/jenna-1400.webp 1400w, images/art/digital/jenna-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/digital/jenna-1400.jpg" srcset="images/art/digital/jenna-800.jpg 800w, images/art/digital/jenna-1400.jpg 1400w, images/art/digital/jenna-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1962" height="2000" loading="lazy" decoding="async" alt="digital art" draggable="false"></picture>
-        <div class="poster-label">digital · 2022</div>
-      </div>
-    </div>
-
-    <div class="poster p3 p-tape">
-      <div class="frame f-tape pc-sky">
-        <picture><source type="image/webp" srcset="images/art/watercolour/shoes-png-800.webp 800w, images/art/watercolour/shoes-png-1400.webp 1400w, images/art/watercolour/shoes-png-2000.webp 2000w, images/art/watercolour/shoes-png-2400.webp 2400w" sizes="(max-width: 900px) 92vw, 48vw"><img src="images/art/watercolour/shoes-png-1400.png" srcset="images/art/watercolour/shoes-png-800.png 800w, images/art/watercolour/shoes-png-1400.png 1400w, images/art/watercolour/shoes-png-2000.png 2000w, images/art/watercolour/shoes-png-2400.png 2400w" sizes="(max-width: 900px) 92vw, 48vw" width="2000" height="1437" loading="lazy" decoding="async" alt="watercolour" draggable="false"></picture>
-        <div class="poster-label">watercolour · 2019</div>
-      </div>
-    </div>
-
-    <div class="poster p5 p-scallop">
-      <div class="pin"></div>
-      <div class="frame f-scallop pc-green">
-        <picture><source type="image/webp" srcset="images/art/digital/img-1210-800.webp 800w, images/art/digital/img-1210-1400.webp 1400w, images/art/digital/img-1210-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/digital/img-1210-1400.jpg" srcset="images/art/digital/img-1210-800.jpg 800w, images/art/digital/img-1210-1400.jpg 1400w, images/art/digital/img-1210-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1448" height="2000" loading="lazy" decoding="async" alt="digital art" draggable="false"></picture>
-        <div class="poster-label">digital · 2024</div>
-      </div>
-    </div>
-
-    <div class="poster p6 p-arch">
-      <div class="pin"></div>
-      <div class="frame f-arch pc-orange">
-        <picture><source type="image/webp" srcset="images/art/watercolour/shoes-jpeg-800.webp 800w, images/art/watercolour/shoes-jpeg-1400.webp 1400w, images/art/watercolour/shoes-jpeg-2000.webp 2000w, images/art/watercolour/shoes-jpeg-2400.webp 2400w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/watercolour/shoes-jpeg-1400.jpg" srcset="images/art/watercolour/shoes-jpeg-800.jpg 800w, images/art/watercolour/shoes-jpeg-1400.jpg 1400w, images/art/watercolour/shoes-jpeg-2000.jpg 2000w, images/art/watercolour/shoes-jpeg-2400.jpg 2400w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="2000" height="1437" loading="lazy" decoding="async" alt="shoes study" draggable="false"></picture>
-        <div class="poster-label">shoes · oils · 2024</div>
-      </div>
-    </div>
-
-    <div class="poster p7 p-stamp">
-      <div class="pin"></div>
-      <div class="frame f-stamp pc-blue">
-        <picture><source type="image/webp" srcset="images/art/digital/untitled-artwork-2-800.webp 800w, images/art/digital/untitled-artwork-2-1400.webp 1400w, images/art/digital/untitled-artwork-2-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/digital/untitled-artwork-2-1400.jpg" srcset="images/art/digital/untitled-artwork-2-800.jpg 800w, images/art/digital/untitled-artwork-2-1400.jpg 1400w, images/art/digital/untitled-artwork-2-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1448" height="2000" loading="lazy" decoding="async" alt="digital art" draggable="false"></picture>
-        <div class="poster-label">digital · 2024</div>
-      </div>
-    </div>
-
-    <div class="poster p8 p-scallop">
-      <div class="pin"></div>
-      <div class="frame f-scallop pc-sky">
-        <picture><source type="image/webp" srcset="images/art/digital/img-0947-800.webp 800w, images/art/digital/img-0947-1400.webp 1400w, images/art/digital/img-0947-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/digital/img-0947-1400.jpg" srcset="images/art/digital/img-0947-800.jpg 800w, images/art/digital/img-0947-1400.jpg 1400w, images/art/digital/img-0947-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1448" height="2000" loading="lazy" decoding="async" alt="digital art" draggable="false"></picture>
-        <div class="poster-label">digital · 2024</div>
-      </div>
-    </div>
-
-    <div class="poster p9 p-tape">
-      <div class="frame f-tape pc-mint">
-        <picture><source type="image/webp" srcset="images/art/watercolour/img-5469-800.webp 800w, images/art/watercolour/img-5469-1400.webp 1400w, images/art/watercolour/img-5469-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/watercolour/img-5469-1400.jpg" srcset="images/art/watercolour/img-5469-800.jpg 800w, images/art/watercolour/img-5469-1400.jpg 1400w, images/art/watercolour/img-5469-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1410" height="2000" loading="lazy" decoding="async" alt="watercolour" draggable="false"></picture>
-        <div class="poster-label">watercolour · 2024</div>
-      </div>
-    </div>
-
-    <div class="poster p10 p-arch">
-      <div class="pin"></div>
-      <div class="frame f-arch pc-yellow">
-        <picture><source type="image/webp" srcset="images/art/oils/img-0824-800.webp 800w, images/art/oils/img-0824-1400.webp 1400w, images/art/oils/img-0824-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/oils/img-0824-1400.jpg" srcset="images/art/oils/img-0824-800.jpg 800w, images/art/oils/img-0824-1400.jpg 1400w, images/art/oils/img-0824-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1500" height="2000" loading="lazy" decoding="async" alt="oil painting" draggable="false"></picture>
-        <div class="poster-label">oils · 2024</div>
-      </div>
-    </div>
-
-    <div class="poster p11 p-stamp">
-      <div class="pin"></div>
-      <div class="frame f-stamp pc-green">
-        <picture><source type="image/webp" srcset="images/art/oils/hand-bulb-800.webp 800w, images/art/oils/hand-bulb-1400.webp 1400w, images/art/oils/hand-bulb-2000.webp 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw"><img src="images/art/oils/hand-bulb-1400.jpg" srcset="images/art/oils/hand-bulb-800.jpg 800w, images/art/oils/hand-bulb-1400.jpg 1400w, images/art/oils/hand-bulb-2000.jpg 2000w" sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 24vw" width="1559" height="2000" loading="lazy" decoding="async" alt="charcoal" draggable="false"></picture>
-        <div class="poster-label">charcoal · 2024</div>
-      </div>
-    </div>
-
-  </div>
-  <div style="margin-top:3rem;text-align:center;position:relative;z-index:1;">
-    <a href="art.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 2rem;background:var(--ink);color:var(--warm);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-decoration:none;border-radius:4px;transition:background 0.15s;" onmouseover="this.style.background='var(--blue)'" onmouseout="this.style.background='var(--ink)'">view all art →</a>
-  </div>
-</section>
-
-<!-- ABOUT / CONTACT -->
-<div id="about">
-  <div class="about-photo fade-in">
-    <!-- <img src="img/human.png" alt="illustration" draggable="false" style="mix-blend-mode:multiply;"> -->
-    <picture><source type="image/webp" srcset="images/error-404-800.webp 800w, images/error-404-1400.webp 1400w, images/error-404-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 40vw"><img src="images/error-404-1400.jpg" srcset="images/error-404-800.jpg 800w, images/error-404-1400.jpg 1400w, images/error-404-1600.jpg 1600w" sizes="(max-width: 900px) 90vw, 40vw" width="1600" height="1060" loading="lazy" decoding="async" alt="illustration" draggable="false" style="mix-blend-mode:multiply;"></picture>
-    <div class="photo-note">↑ let's make something good</div>
-  </div>
-  <div class="about-text fade-in">
-    <h2>let's make<br>something <em>together.</em></h2>
-    <p>i'm open to freelance work, research collab, or just having a chat. <br>if you've got an idea — big or small - or would like to offer me a cookie, reach out! </p>
-    <p>based in abu dhabi. working everywhere.</p>
-    <div class="skills">
-      <span class="skill on">c / c++</span>
-      <span class="skill on">python</span>
-      <span class="skill">machine learning</span>
-      <span class="skill on">pcb design</span>
-      <span class="skill">embedded systems</span>
-      <span class="skill on">adobe photoshop</span>
-      <span class="skill on">adobe illustrator</span>
-      <span class="skill on">figma</span>
-      <span class="skill">unity</span>
-      <span class="skill">p5.js</span>
-    </div>
-    <a href="mailto:leenkharouf@nyu.edu" class="contact-line">say hello →</a>
-
-    <div class="jar-wrap">
-      <div class="jar-stage" id="jar-stage">
-        <div class="jar-shake" id="jar-shake">
-          <svg class="jar-body" viewBox="0 0 150 160" aria-hidden="true">
-            <defs><clipPath id="jarclip"><rect x="14" y="56" width="122" height="100" rx="40"/></clipPath></defs>
-            <ellipse cx="75" cy="157" rx="58" ry="6" fill="rgba(42,31,26,0.14)"/>
-            <rect x="38" y="42" width="74" height="22" rx="7" fill="#E8722A" stroke="#2A1F1A" stroke-width="3"/>
-            <rect x="14" y="56" width="122" height="100" rx="40" fill="#E8722A"/>
-            <g clip-path="url(#jarclip)">
-              <rect x="0" y="90" width="150" height="32" fill="#B8E4F9"/>
-              <circle cx="30" cy="106" r="5" fill="#52B788"/><circle cx="54" cy="106" r="5" fill="#52B788"/>
-              <circle cx="78" cy="106" r="5" fill="#52B788"/><circle cx="102" cy="106" r="5" fill="#52B788"/>
-              <circle cx="126" cy="106" r="5" fill="#52B788"/>
-              <path d="M30 72 Q34 64 44 62" stroke="#FFF6E6" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
-            </g>
-            <rect x="14" y="56" width="122" height="100" rx="40" fill="none" stroke="#2A1F1A" stroke-width="3"/>
-            <line x1="14" y1="90" x2="136" y2="90" stroke="#2A1F1A" stroke-width="2.5"/>
-            <line x1="14" y1="122" x2="136" y2="122" stroke="#2A1F1A" stroke-width="2.5"/>
-          </svg>
-          <svg class="jar-lid" id="jar-lid" viewBox="0 0 150 160" aria-hidden="true">
-            <rect x="28" y="28" width="94" height="20" rx="10" fill="#1A6FBF" stroke="#2A1F1A" stroke-width="3"/>
-            <circle cx="75" cy="17" r="11" fill="#FFD166" stroke="#2A1F1A" stroke-width="3"/>
-            <path d="M68 13 Q71 9 76 9" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
-          </svg>
-        </div>
-      </div>
-      <div class="jar-side">
-        <button class="cookie-btn" id="cookie-btn" type="button">give leen a cookie 🍪</button>
-        <p class="jar-count" id="jar-count" aria-live="polite"></p>
-      </div>
-    </div>
-  </div>
-</div>
 
 <footer>
   <span class="foot-name">leen kharouf</span>
@@ -1205,8 +926,6 @@ document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 <script>
 // no right-click on images
 document.addEventListener('contextmenu', e => { if(e.target.tagName === 'IMG') e.preventDefault(); });
-// witem links cursor fix
-document.querySelectorAll('.witem[href]').forEach(el => { el.style.textDecoration = 'none'; el.style.color = 'inherit'; });
 </script>
 <script>
 // custom cursor
@@ -1224,7 +943,7 @@ document.querySelectorAll('.witem[href]').forEach(el => { el.style.textDecoratio
   document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
   document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
 
-  document.querySelectorAll('a,button,.witem,.poster,.skill').forEach(el => {
+  document.querySelectorAll('a,button').forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
   });
@@ -1246,7 +965,8 @@ document.querySelectorAll('.witem[href]').forEach(el => { el.style.textDecoratio
 const LEEN_COLOURS = ['#1A6FBF','#E8722A','#52B788','#FFD166','#C94B2D','#B8E4F9'];
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// lite-brite game of life in the "i like to make things" section
+// lite-brite game of life in the "i like to make things" section.
+// pegs never sit under the words: cells covered by the text and buttons stay empty, so every line reads cleanly.
 (function(){
   const sec = document.getElementById('statement');
   if (!sec) return;
@@ -1255,10 +975,11 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   cv.setAttribute('aria-hidden','true');
   sec.prepend(cv);
   const ctx = cv.getContext('2d');
-  const CELL = 22, TICK = 150;
+  const CELL = 22, TICK = 150, PAD = 10;
   // blue pegs would vanish on the blue board, so they glow a lighter blue
   const PEG = LEEN_COLOURS.map(c => c === '#1A6FBF' ? '#8CC4F5' : c);
-  let cols = 0, rows = 0, grid, next, w = 0, h = 0, dpr = 1, holes, sprites = [];
+  const keepOutEls = sec.querySelectorAll('.intro-text p, .intro-ctas a, .stmt-note');
+  let cols = 0, rows = 0, grid, next, blocked, w = 0, h = 0, dpr = 1, holes, sprites = [];
 
   function makeSprite(colour){
     const s = CELL * dpr, c = document.createElement('canvas');
@@ -1274,6 +995,32 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return c;
   }
 
+  // mark every cell that overlaps a block of text (plus a little padding) as off-limits
+  function markBlocked(){
+    blocked = new Uint8Array(cols * rows);
+    const sr = sec.getBoundingClientRect();
+    const boxes = [];
+    keepOutEls.forEach(el => boxes.push([el, el.getBoundingClientRect()]));
+    // the big words: one box per line of text, so pegs can still sit beside the short lines
+    const stmt = sec.querySelector('.stmt');
+    if (stmt) { const rg = document.createRange(); rg.selectNodeContents(stmt); [...rg.getClientRects()].forEach(r => boxes.push([stmt, r])); }
+    // the header floats over the top of this section
+    const nav = document.querySelector('nav.site-nav');
+    if (nav && scrollY < 2) nav.querySelectorAll('a').forEach(a => boxes.push([a, a.getBoundingClientRect()]));
+    boxes.forEach(([el, r]) => {
+      if (!r.width || !r.height) return;
+      // a .fade-in parent that hasn't faded in yet is still shifted down 14px, so take that off
+      const fi = el.closest('.fade-in');
+      const ty = (fi && !fi.classList.contains('vis')) ? 14 : 0;
+      const x0 = Math.max(0, Math.floor((r.left - sr.left - PAD) / CELL));
+      const x1 = Math.min(cols - 1, Math.floor((r.right - sr.left + PAD) / CELL));
+      const y0 = Math.max(0, Math.floor((r.top - ty - sr.top - PAD) / CELL));
+      const y1 = Math.min(rows - 1, Math.floor((r.bottom - ty - sr.top + PAD) / CELL));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) blocked[y*cols+x] = 1;
+    });
+    for (let i = 0; i < grid.length; i++) if (blocked[i]) grid[i] = 0;
+  }
+
   function resize(){
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = sec.clientWidth; h = sec.clientHeight;
@@ -1283,11 +1030,13 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     cols = nc; rows = nr;
     grid = new Uint8Array(cols * rows); next = new Uint8Array(cols * rows);
     if (old) for (let y = 0; y < Math.min(or, rows); y++) for (let x = 0; x < Math.min(oc, cols); x++) grid[y*cols+x] = old[y*oc+x];
+    markBlocked();
     sprites = PEG.map(makeSprite);
     holes = document.createElement('canvas');
     holes.width = cv.width; holes.height = cv.height;
     const hg = holes.getContext('2d');
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+      if (blocked[y*cols+x]) continue;
       const cx = (x + 0.5) * CELL * dpr, cy = (y + 0.5) * CELL * dpr;
       hg.beginPath(); hg.arc(cx, cy, CELL * dpr * 0.13, 0, Math.PI * 2);
       hg.fillStyle = 'rgba(16,40,80,0.35)'; hg.fill();
@@ -1300,7 +1049,7 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++){
       if (dx*dx + dy*dy > 5 || Math.random() > 0.55) continue;
       const x = (cx + dx + cols) % cols, y = (cy + dy + rows) % rows;
-      grid[y*cols+x] = colourIndex + 1;
+      if (!blocked[y*cols+x]) grid[y*cols+x] = colourIndex + 1;
     }
   }
   function seedRandom(n){
@@ -1311,13 +1060,15 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function step(){
     let alive = 0;
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+      const i = y*cols+x;
+      if (blocked[i]) { next[i] = 0; continue; }
       counts.fill(0); let n = 0;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++){
         if (!dx && !dy) continue;
         const v = grid[((y+dy+rows)%rows)*cols + (x+dx+cols)%cols];
         if (v){ n++; counts[v]++; }
       }
-      const i = y*cols+x, cur = grid[i];
+      const cur = grid[i];
       if (cur && (n === 2 || n === 3)) { next[i] = cur; alive++; }
       else if (!cur && n === 3){
         // a new peg takes the most common colour around it
@@ -1353,72 +1104,12 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     requestAnimationFrame(loop);
   }
   let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 120); }).observe(sec);
+  // fonts change the text size, so measure the text again once they're in
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (grid) resize(); });
   resize();
   requestAnimationFrame(loop);
 })();
 
-// cookie jar
-(function(){
-  const btn = document.getElementById('cookie-btn');
-  const stage = document.getElementById('jar-stage');
-  const lid = document.getElementById('jar-lid');
-  const shake = document.getElementById('jar-shake');
-  const countEl = document.getElementById('jar-count');
-  if (!btn) return;
-  let n = 0, busy = false;
-  try { n = parseInt(localStorage.getItem('leen-cookies') || '0', 10) || 0; } catch (e) {}
-
-  function say(){
-    countEl.textContent =
-      n === 0 ? "the jar's empty. no pressure." :
-      n === 1 ? "1 cookie. you're a gem." :
-      n < 10  ? n + " cookies. you're spoiling me." :
-                n + " cookies?? okay, you're my favourite.";
-  }
-  say();
-
-  function cookieSVG(colour){
-    const sprinkles = [[14,12,30],[27,10,-20],[30,24,60],[12,27,-50],[21,31,10]]
-      .map(([x,y,a]) => `<rect x="${x}" y="${y}" width="6" height="2.6" rx="1.3" fill="${colour}" transform="rotate(${a} ${x+3} ${y+1.3})"/>`).join('');
-    return `<svg viewBox="0 0 42 42" width="42" height="42">
-      <circle cx="21" cy="21" r="18" fill="#D9A35B" stroke="#2A1F1A" stroke-width="2.5"/>
-      <circle cx="15" cy="19" r="2.6" fill="#5A3A22"/><circle cx="25" cy="16" r="2.2" fill="#5A3A22"/>
-      <circle cx="24" cy="27" r="2.6" fill="#5A3A22"/>${sprinkles}</svg>`;
-  }
-
-  btn.addEventListener('click', async () => {
-    if (busy) return;
-    busy = true;
-    const colour = LEEN_COLOURS[window.leenColour || 0];
-    n++;
-    try { localStorage.setItem('leen-cookies', String(n)); } catch (e) {}
-    if (REDUCED){ say(); busy = false; return; }
-
-    const c = document.createElement('div');
-    c.className = 'cookie';
-    c.innerHTML = cookieSVG(colour);
-    stage.appendChild(c);
-
-    await lid.animate(
-      [{ transform: 'none' }, { transform: 'translate(-26px,-30px) rotate(-22deg)' }],
-      { duration: 260, easing: 'cubic-bezier(.3,1.6,.6,1)', fill: 'forwards' }).finished;
-    await c.animate([
-      { transform: 'translateY(-30px) rotate(0)', opacity: 0 },
-      { transform: 'translateY(0) rotate(40deg)', opacity: 1, offset: 0.2 },
-      { transform: 'translateY(150px) rotate(200deg)', opacity: 1 }
-    ], { duration: 620, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).finished;
-    c.remove();
-    lid.animate(
-      [{ transform: 'translate(-26px,-30px) rotate(-22deg)' }, { transform: 'none' }],
-      { duration: 300, easing: 'cubic-bezier(.4,1.8,.6,1)', fill: 'forwards' });
-    shake.animate([
-      { transform: 'rotate(0)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(3deg)' },
-      { transform: 'rotate(-1.5deg)' }, { transform: 'rotate(0)' }
-    ], { duration: 520, easing: 'ease-out' });
-    say();
-    busy = false;
-  });
-})();
 
 
 // the line boil: ONE timer steps the portrait's and the name's noise seed together (1 -> 2 -> 3 every 450ms),
@@ -1564,69 +1255,11 @@ const BOIL = (function(){
   window.addEventListener('load', () => { if (active) { measure(); frame(); } });   // fonts can change the text height
 })();
 
-// nav: once scrolled, a solid background in the colour of the section behind it, so text never shows through
-(function(){
-  const nav = document.querySelector('nav');
-  if (!nav) return;
-  let raf = 0;
-  function solid(el) {
-    for (; el && el !== document.documentElement; el = el.parentElement) {
-      const c = getComputedStyle(el).backgroundColor, m = /rgba?\(([^)]+)\)/.exec(c);
-      if (m) { const v = m[1].split(',').map(parseFloat); if (v.length < 4 || v[3] > 0.5) return 'rgb(' + v.slice(0, 3).join(',') + ')'; }
-    }
-    return getComputedStyle(document.body).backgroundColor;
-  }
-  function paint() {
-    raf = 0;
-    if (window.scrollY < 2) { nav.style.backgroundColor = ''; return; }
-    const y = nav.getBoundingClientRect().bottom + 1;
-    const under = document.elementsFromPoint(4, y).find(e => !nav.contains(e) && !/^cursor-/.test(e.id));
-    nav.style.backgroundColor = solid(under);
-  }
-  const go = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  window.addEventListener('scroll', go, { passive: true });
-  window.addEventListener('resize', go);
-  paint();
-})();
 
-// featured: the cups scene loads only when it's about to scroll into view
-(function(){
-  const frame = document.getElementById('cups-frame');
-  if (!frame) return;
-  let loaded = false;
-  async function load(){
-    if (loaded) return; loaded = true;
-    try {
-      const { mountCups } = await import('./js/cups.js');
-      const cups = await mountCups(frame, {
-        hint: document.getElementById('cups-hint'),
-        onFirstInteract: () => frame.classList.add('played'),
-        onFirstFlip: () => frame.classList.add('flipped')
-      });
-      frame.classList.add('ready');
-      const bar = frame.querySelector('.cups-bar');
-      bar.addEventListener('click', e => {
-        const b = e.target.closest('button[data-a]');
-        if (!b) return;
-        cups.goTo(b.dataset.a);
-        bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-      });
-    } catch (err) {
-      // no webgl or the network failed: the still photo stays, which is fine
-      console.warn('cups scene did not load', err);
-      frame.querySelector('.cups-loading').textContent = '';
-    }
-  }
-  new IntersectionObserver((es, o) => {
-    if (es.some(e => e.isIntersecting)) { load(); o.disconnect(); }
-  }, { rootMargin: '600px 0px' }).observe(frame);
-
-  // the cups have their own grab cursor, so the custom one steps aside
-  frame.addEventListener('mouseenter', () => document.body.classList.add('in-frame'));
-  frame.addEventListener('mouseleave', () => document.body.classList.remove('in-frame'));
-})();
 </script>
-<script src="js/nav-contrast.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/project-cards.js"></script>
+<script>renderProjects.home(document.getElementById('home-cards'));</script>
 <script src="js/protect-images.js" defer></script>
 </body>
 </html>

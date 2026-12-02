@@ -21,13 +21,6 @@ body::after{
 }
 img{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 
-nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;z-index:500;background:var(--green);backdrop-filter:blur(14px);pointer-events:none;}
-nav>*{pointer-events:all;}
-.nav-name{font-size:1.1rem;font-weight:800;color:var(--warm);text-decoration:none;letter-spacing:0.01em;transition:opacity 0.15s;}
-.nav-name:hover{opacity:0.7;}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{font-family:'DM Mono',monospace;font-size:1rem;color:white;text-decoration:none;letter-spacing:0.1em;transition:color 0.15s;}
-.nav-links a:hover{color:var(--yellow);}
 
 .page-header{
   padding:9rem 2.5rem 4rem;background:var(--green);
@@ -98,16 +91,8 @@ footer{background:var(--blue);padding:1.8rem 2.5rem;display:flex;align-items:cen
 </style>
 </head>
 <body>
+<script src="js/site-header.js"></script>
 
-<nav>
-  <a class="nav-name" href="index.html">leen kharouf</a>
-  <ul class="nav-links">
-    <li><a href="index.html#about">about</a></li>
-    <li><a href="projects.html">projects</a></li>
-    <li><a href="art.html">art</a></li>
-    <li><a href="index.html#contact">contact</a></li>
-  </ul>
-</nav>
 
 <div class="page-header">
   <div class="page-eyebrow fade-in">all projects</div>
@@ -277,6 +262,5 @@ function filter(cat, btn) {
   });
 }
 </script>
-<script src="js/nav-contrast.js"></script>
 </body>
 </html>

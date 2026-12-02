@@ -42,19 +42,6 @@ body::after{
 }
 img{pointer-events:none;user-select:none;-webkit-user-drag:none;}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;z-index:500;background:transparent;pointer-events:none;transition:background 0.3s;}
-nav.scrolled{background:rgba(42,31,26,0.88);backdrop-filter:blur(14px);}
-nav>*{pointer-events:all;}
-.nav-name{font-size:1.1rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:0.01em;transition:color 0.3s;}
-nav.scrolled .nav-name{color:var(--warm);}
-.nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(42,31,26,0.6);text-decoration:none;letter-spacing:0.1em;transition:color 0.15s;}
-nav.scrolled .nav-links a{color:rgba(247,243,236,0.75);}
-.nav-links a:hover{color:var(--orange);}
-nav.scrolled .nav-links a:hover{color:var(--yellow);}
-.nav-links a.current{opacity:1;color:var(--ink);}
-nav.scrolled .nav-links a.current{color:var(--warm);}
 
 /* PAGE HEADER */
 .page-header{
@@ -178,19 +165,11 @@ footer{background:var(--blue);padding:1.8rem 2.5rem;display:flex;align-items:cen
 </style>
 </head>
 <body>
+<script src="js/site-header.js"></script>
 
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
 
-<nav id="art-nav">
-  <a class="nav-name" href="index.html">leen kharouf</a>
-  <ul class="nav-links">
-    <li><a href="index.html#about">about</a></li>
-    <li><a href="index.html#work">work</a></li>
-    <li><a href="art.html" class="current">art</a></li>
-    <li><a href="index.html#contact">contact</a></li>
-  </ul>
-</nav>
 
 <div class="page-header">
   <div class="page-eyebrow fade-in">art & sketchbooks</div>
@@ -415,11 +394,6 @@ const obs = new IntersectionObserver(entries => {
 }, { threshold: 0.06 });
 document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 
-// nav scroll
-const artNav = document.getElementById('art-nav');
-window.addEventListener('scroll', () => {
-  artNav.classList.toggle('scrolled', window.scrollY > 60);
-});
 
 // medium filter
 function showMedium(med, btn) {
@@ -559,6 +533,5 @@ document.addEventListener('keydown', e => {
   loop();
 })();
 </script>
-<script src="js/nav-contrast.js"></script>
 </body>
 </html>

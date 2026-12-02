@@ -1,7 +1,7 @@
 /* nav-contrast.js
    Keeps the nav text readable by measuring whatever sits directly behind each
    nav item and flipping the text to dark or light accordingly.
-   Also pins nav text to one size site-wide. */
+   (the header's sizes are set in js/site-header.js) */
 (function () {
   var INK = '42,31,26';        // --ink
   var WARM = '247,243,236';    // --warm
@@ -10,9 +10,7 @@
   // one shared nav type scale for every page
   var css = document.createElement('style');
   css.textContent = [
-    'nav .nav-name{font-size:1.1rem !important;}',
-    'nav .nav-links a{font-size:1rem !important;}',
-    '@media(max-width:600px){nav .nav-name{font-size:1rem !important;}nav .nav-links a{font-size:0.85rem !important;}}',
+    // (sizes live in js/site-header.js)
     'nav .nav-name,nav .nav-links a{transition:color 0.25s,text-shadow 0.25s,opacity 0.25s;}',
     'nav .nav-name.nc-light{color:rgb(' + INK + ') !important;}',
     'nav .nav-name.nc-dark{color:rgb(' + WARM + ') !important;}',
@@ -92,6 +90,10 @@
 
   // what's behind this point: {lum: number|null, overImage: bool}
   function behind(x, y, w, h) {
+    // once the header has its own solid background (js/site-header.js), that's what the text sits on
+    var navEl = document.querySelector('nav');
+    var own = navEl && solid(getComputedStyle(navEl).backgroundColor);
+    if (own) return { lum: relLum(own[0], own[1], own[2]), overImage: false };
     var els = document.elementsFromPoint(x, y) || [];
     for (var i = 0; i < els.length; i++) {
       var el = els[i];

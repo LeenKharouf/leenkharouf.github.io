@@ -1,511 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <!-- Viewport metatag is required for proper responsive rendering -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Title tag is the first thing you see as google search result and the title in the broswer tab -->
-    <title>lunar lander — leen kharouf</title>
-    <link rel="icon" type="image/x-icon" href="../img/LK_logo.jpg">
-    <link href="../css/art.css" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-    <!-- icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" /> -->
-    
-    <link rel="stylesheet" href="css/uikit.min.css" />
-    <script src="js/uikit.min.js"></script>
-    <script src="js/uikit-icons.min.js"></script>
-
-    <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    />
-    <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"
-    />
-
-    <!-- UIkit CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.4/dist/css/uikit.min.css" />
-
-    <!-- UIkit JS -->
-    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.4/dist/js/uikit.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.4/dist/js/uikit-icons.min.js"></script>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&family=Nabla&display=swap" rel="stylesheet">
-            
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-      
-    <style>
-      /* Global Dark Moonlit Theme */
-      body {
-        background-color: black;
-        color: #e0e0e0;
-        font-family: "Arial", sans-serif;
-        margin: 0;
-        padding: 0;
-      }
-
-      header {
-        background-color: black;
-      }
-
-      header img {
-        filter: invert(100%);
-      }
-
-      .menu li a {
-        color: white;
-      }
-
-      .menu li a:hover {
-        color: rgb(215, 237, 45);
-      }
-
-      
-      /* Center the intro content */
-/* Intro container setup */
-/* Intro container setup */
-/* Intro container setup */
-/* Center the content */
-.center-container {
-  position: relative;
-  z-index: 1; /* Ensure text is on top */
-}
-
-/* Animation container */
-
-/* Title styling */
-.lunar-lander-title {
-  font-family: 'Zatura', sans-serif;
-  font-size: 12rem;
-  color: #ffffff;
-  text-align: center;
-  z-index: 2;
-}
-
-/* Keyframes for full-screen floating */
-/* Intro container setup */
-.intro {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 90vh; /* Full screen */
-  background-color: black;
-  overflow: hidden; /* Prevent scrolling due to animation overflow */
-}
-
-/* Animation wrapper */
-.animation-wrapper {
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  animation: move-and-rotate 30s linear infinite; /* Combined movement and rotation */
-  filter: drop-shadow(100px 100px 30px rgb(0, 0, 0)); /* shadow effect */
-}
-
-/* Keyframes for movement and rotation */
-@keyframes move-and-rotate {
-  0% {
-    transform: translate(-30vw, -10vh) rotate(-180deg); /* Start at the left without rotation */
-  }
-  25% {
-    transform: translate(20vw, 0vh) rotate(90deg); /* Move right and rotate 90 degrees */
-  }
-  50% {
-    transform: translate(60vw, 10vh) rotate(190deg); /* Farther right, halfway rotated */
-  }
-  85% {
-    transform: translate(10vw, 30vh) rotate(180deg); /* Near the end, almost full rotation */
-  }
-  100% {
-    transform: translate(-30vw, -10vh) rotate(-180deg); /* Fully rotated, final position */
-  }
-}
-
-
-
-
-
-
-      /* Project Section Layout */
-      /* Project Section */
-      /* Project Section */
-    /* Project Section */
-        .project-section {
-        padding: 50px 5%;
-        }
-
-        .row {
-        justify-content: space-between; /* Ensure equal distribution of columns */
-        }
-
-        .project-title {
-        font-family: 'Chelsea Market', sans-serif;
-        font-size: 3rem;
-        color: #ffffff;
-        margin-bottom: 10px;
-        }
-        
-
-        .project-description {
-        font-size: 1.5rem;
-        /* font-family: 'Chelsea Market', sans-serif; */
-
-        color: #d3d3d3;
-        margin-bottom: 20px;
-        }
-
-        /* Ensure all content blocks have consistent alignment */
-        .video-container {
-        text-align: center;
-        width: 100%; /* Ensure it fits the column */
-        max-width: 500px; /* Prevent videos from stretching */
-        margin: 0 auto;
-        }
-
-        .video-container video {
-        border-radius: 10px;
-        border: 2px solid #444;
-        width: 100%;
-        height: auto; /* Maintain aspect ratio */
-        max-height: 400px; /* Fix height for alignment */
-        }
-
-        .video-container:hover video {
-        border-color: #f0ad4e;
-        box-shadow: 0 0 20px 5px rgba(240, 173, 78, 0.6); /* Glowing effect */
-        }
-
-        /* Handle responsiveness */
-        @media (max-width: 758px) {
-            .animation-wrapper {
-        position: absolute;
-        width: 200px; /* Smaller size for mobile */
-        height: 200px;
-        animation: move-and-rotate 30s linear infinite; /* Maintain the same animation */
-        filter: drop-shadow(0px 5px 10px rgba(255, 255, 255, 0.5)); /* Slightly adjusted shadow */
-    }
-
-            .row > .col-lg-5 {
-                margin-bottom: 20px; /* Add space between stacked sections */
-            }
-
-            .col-lg-5:nth-child(2) {
-                margin-top: 20px; /* Add space above "After Training" */
-            }
-
-            .mobile-menu {
-                display: block;
-            }
-
-            .menu {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 60px;
-                right: 10px;
-                background-color: black;
-                padding: 10px;
-                border-radius: 5px;
-            }
-
-            .menu.open {
-                display: flex;
-                z-index: 5;
-            }
-
-            .menu li {
-                margin: 10px 0;
-            }
-
-            .menu li a {
-                font-size: 1rem;
-                padding: 5px;
-                color: white;
-                background-color: rgb(35, 35, 35);
-            }
-
-            .menu li a:hover {
-                background-color: rgb(50, 50, 50);
-                color: rgb(215, 237, 45);
-                border-radius: 3px;
-            }
-
-            .lunar-lander-title {
-            font-family: 'Zatura', sans-serif;
-            font-size: 6rem;
-            color: #ffffff;
-            text-align: center;
-            z-index: 2;
-            }
-
-            /* Keyframes for full-screen floating */
-            /* Intro container setup */
-            .intro {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh; /* Full screen */
-            background-color: black;
-            overflow: hidden; /* Prevent scrolling due to animation overflow */
-            }
-
-            .project-description {
-                font-size: 1.5rem;
-                /* font-family: 'Chelsea Market', sans-serif; */
-
-                color: #d3d3d3;
-                margin-bottom: 20px;
-                }
-                .project-section {
-                padding: 50px 10%;
-                }
-
-        }
-
-        @font-face {
-            font-family: 'SecondSpace';
-            src: url('SecondSpace-KV1go.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-            }
-            @font-face {
-            font-family: 'Zatura';
-            src: url('ZaturaRegular-KVGWo.otf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-            }
-            @font-face {
-            font-family: 'Rocky';
-            src: url('SuperRocky-2Oere.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-            }
-
-            /* Code Access Section */
-.code-access-section {
-  padding: 50px 5%;
-  margin-top: 50px;
-  background-color: #121212; /* Slightly lighter black for contrast */
-  border-radius: 10px;
-}
-
-.code-title {
-  font-family: 'Chelsea Market', sans-serif;
-  font-size: 2.5rem;
-  color: #A2A2FF; /* Gold for emphasis */
-  margin-bottom: 20px;
-}
-
-.code-description {
-  text-align: left;
-  font-size: 1.2rem;
-  color: #d3d3d3;
-  margin-bottom: 30px;
-}
-
-.button-group {
-  display: flex;
-  justify-content: center;
-  gap: 20px; /* Space between buttons */
-}
-
-.code-button {
-  font-size: 1.2rem;
-  padding: 15px 30px;
-  border-radius: 8px;
-  transition: transform 0.3s, box-shadow 0.3s;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-}
-
-.code-button i {
-  margin-right: 10px; /* Space between icon and text */
-}
-
-.code-button:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 4px 20px rgba(240, 173, 78, 0.5); /* Subtle glow effect */
-}
-
-.btn-warning {
-  background-color: #A2A2FF;
-  border: none;
-  color: black;
-}
-
-.btn-dark {
-  background-color: #444;
-  border: none;
-  color: white;
-}
-
-
-      footer {
-        text-align: center;
-        padding: 20px 0;
-        color: white;
-        background-color: black;
-      }
-
-      footer img {
-        max-width: 100px;
-      }
-    </style>
-
-<script>
-    function toggleMenu(){
-    // 
-    const element = document.getElementById('menu');
-    // if it already has class open, remove it, if not, add it
-    element.classList.toggle('open');
-    }
-
-</script>
-  
-  <!-- Site-matching nav & footer styles -->
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root{--blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--yellow:#FFD166;--orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;--warm:#F7F3EC;--paper:#EFE9DE;}
-    #site-nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;z-index:9999;background:rgba(42,31,26,0.88);backdrop-filter:blur(14px);font-family:'Raleway',sans-serif;}
-    #site-nav .sn-name{font-size:1.1rem;font-weight:800;color:var(--warm);text-decoration:none;letter-spacing:0.01em;}
-    #site-nav .sn-name:hover{opacity:0.7;}
-    #site-nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0;}
-    #site-nav a{font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(247,243,236,0.75);text-decoration:none;letter-spacing:0.1em;transition:color 0.15s;}
-    #site-nav a:hover{color:var(--yellow);}
-    #site-footer{background:var(--blue);padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;font-family:'Raleway',sans-serif;}
-    #site-footer .sf-name{font-size:1.1rem;font-weight:800;color:var(--warm);}
-    #site-footer .sf-links{display:flex;gap:2rem;}
-    #site-footer .sf-links a{font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(184,228,249,0.55);text-decoration:none;transition:color 0.15s;letter-spacing:0.08em;}
-    #site-footer .sf-links a:hover{color:var(--yellow);}
-    body{padding-top:60px;}
-  </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lunar lander · leen kharouf</title>
+<link rel="icon" type="image/png" href="../img/LK_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+/* before / after pair, side by side (stacked on phones) */
+.short .media.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;background:transparent;border-radius:0;overflow:visible;}
+@media(max-width:640px){ .short .media.pair{grid-template-columns:1fr;} }
+.pair figure{margin:0;}
+.pair video{border-radius:14px;background:#000;}
+.pair h2{font-size:1.15rem;font-weight:800;line-height:1.2;margin:0 0 .3rem;color:var(--ink2);}
+.pair p{font-size:.95rem;color:var(--muted);margin:0 0 .7rem;line-height:1.5;}
+.code-note h2{font-size:1.15rem;font-weight:800;margin:2.2rem 0 .3rem;color:var(--ink2);}
+.code-note p{margin:0;}
+.short .cs-head{margin-bottom:1.8rem;}
+</style>
 </head>
+<body>
+<script src="../js/site-header.js"></script>
 
-  <body>
-    <!-- Navbar -->
-    <nav id="site-nav">
-      <a class="sn-name" href="../index.html">leen kharouf</a>
-      <ul>
-        <li><a href="../index.html#intro">about</a></li>
-        <li><a href="../index.html#work">work</a></li>
-        <li><a href="../projects.html">projects</a></li>
-        <li><a href="../art.html">art</a></li>
-        <li><a href="../index.html#about">contact</a></li>
-      </ul>
-    </nav>
+<main class="page short">
+  <header class="cs-head">
+    <h1 class="cs-title">lunar lander</h1>
+    <ul class="tags"><li class="tag t-experiments">experiments</li></ul>
+  </header>
 
-    <!-- Intro Section -->
-    <div class="intro">
-        <script
-            src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" 
-            type="module"
-        ></script>
-        <div class="center-container">
-          <div class="animation-wrapper">
-            <dotlottie-player
-              src="https://lottie.host/1a116a2d-a764-4ca5-8019-7f18f027ce8d/k4NDV5Godm.lottie" 
-              background="transparent"
-              speed="1"
-              loop
-              autoplay
-            ></dotlottie-player>
-          </div>
-          <h1 class="lunar-lander-title">LUNAR LANDER</h1>
-        </div>
-      </div>
-      
-      
+  <div class="media pair">
+    <figure>
+      <h2>before training</h2>
+      <p>The agent takes random, chaotic actions, struggling to control the lunar module.</p>
+      <video autoplay loop muted playsinline aria-label="untrained agent crashing the lunar lander">
+        <source src="untrained_video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </figure>
+    <figure>
+      <h2>after training</h2>
+      <p>After training, the agent successfully lands the lunar module with precision.</p>
+      <video autoplay loop muted playsinline aria-label="trained agent landing the lunar lander between the flags">
+        <source src="trained_video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </figure>
+  </div>
 
-    <!-- Project Section -->
-    <!-- Project Section -->
-<main>
-    
-    <div class="container project-section">
-        <p class="project-description">
-            This project uses reinforcement learning to train an agent to control a lunar lander, 
-            navigating it to safely land between two flags. The agent learns through trial and error, 
-            optimising its behaviour over time using techniques like Q-learning and deep neural networks.
-          </p>
+  <p>This project uses reinforcement learning to train an agent to control a lunar lander, navigating it to safely land between two flags. The agent learns through trial and error, optimising its behaviour over time using techniques like Q-learning and deep neural networks.</p>
 
-          <br><br>
-      <div class="row justify-content-center align-items-center text-center">
-        <!-- Untrained Agent -->
-        <div class="col-lg-5 d-flex flex-column justify-content-center align-items-center">
-          <h2 class="project-title">Before Training</h2>
-          <p class="project-description">
-            The agent takes random, chaotic actions, struggling to control the lunar module.
-          </p>
-          <div class="video-container">
-            <video autoplay loop muted playsinline>
-              <source src="untrained_video.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-  
-        <!-- Trained Agent -->
-        <div class="col-lg-5 d-flex flex-column justify-content-center align-items-center">
-          <h2 class="project-title">After Training</h2>
-          <p class="project-description">
-            After training, the agent successfully lands the lunar module with precision.
-          </p>
-          <div class="video-container">
-            <video autoplay loop muted playsinline>
-              <source src="trained_video.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </div>
-    </div>
-  
-    <!-- Code Access Section -->
-    <div class="container code-access-section text-center">
-      <h2 class="code-title">Check Out the Code</h2>
-      <p class="code-description">
-        The project code and training process are hosted on Google Colab.
-        Please <strong>request access</strong> using the links below to view the code.
-      </p>
-      <div class="button-group">
-        <a
-          href="https://colab.research.google.com/drive/1CUu-ktMandaHLjAqVlP-HnNPXeSatcZ7?usp=sharing"
-          target="_blank"
-          class="btn btn-warning code-button"
-        >
-          <i class="bi bi-google"></i> Open on Colab
-        </a>
-        <!-- <a
-          href="https://github.com/your-github-repo-link-here"
-          target="_blank"
-          class="btn btn-dark code-button"
-        >
-          <i class="bi bi-github"></i> View on GitHub
-        </a> -->
-      </div>
-    </div>
-  </main>
-  
-  
-  <br><br>
-    <footer id="site-footer">
-      <span class="sf-name">leen kharouf</span>
-      <div class="sf-links">
-        <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
-        <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
-        <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
-      </div>
-    </footer>
-  </body>
+  <div class="code-note">
+    <h2>check out the code</h2>
+    <p>The project code and training process are hosted on Google Colab. Please <strong>request access</strong> using the links below to view the code.</p>
+  </div>
+  <div class="links">
+    <a class="btn" href="https://colab.research.google.com/drive/1CUu-ktMandaHLjAqVlP-HnNPXeSatcZ7?usp=sharing" target="_blank" rel="noopener">open on colab ↗</a>
+    <!-- github link was a placeholder on the old page (https://github.com/your-github-repo-link-here); add the real repo here when there is one:
+    <a class="btn" href="" target="_blank" rel="noopener">view on github ↗</a> -->
+  </div>
+
+  <a class="back" href="../built.html">← back to built</a>
+</main>
+
+<footer class="site-foot">
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
+    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+<script src="../js/protect-images.js"></script>
+</body>
 </html>

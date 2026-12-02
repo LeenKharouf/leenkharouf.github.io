@@ -16,13 +16,6 @@ img{height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none
 *,*::before,*::after{box-sizing:border-box;}
 html,body{margin:0;background:#F7F7F6;color:#2B1E1A;font-family:'Raleway',sans-serif}
 
-/* real site nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:2.6rem;padding:1.1rem 2.5rem;pointer-events:none;}
-nav>*{pointer-events:all;}
-.nav-name{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:0.01em;}
-.nav-links{display:flex;gap:2rem;list-style:none;margin:0;padding:0;}
-.nav-links a{font-family:'DM Mono',monospace;font-size:1rem;color:var(--ink);text-decoration:none;letter-spacing:0.1em;opacity:0.45;transition:opacity 0.15s;}
-.nav-links a:hover,.nav-links a[aria-current]{opacity:1;}
 
 /* ---- hero: from art-page-kit, numbers untouched ---- */
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
@@ -104,27 +97,12 @@ body.walking{overflow:hidden;}
 
 footer{padding:2rem 0 4rem;font-family:'DM Mono',monospace;}
 footer a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid var(--blue);}
-@media (max-width:900px){ nav{padding:1rem 1.5rem;gap:1.4rem;} .nav-links{gap:1.1rem;} .wrap{padding:0 1.5rem;} #gallery{padding-top:4rem;} }
+@media (max-width:900px){ .wrap{padding:0 1.5rem;} #gallery{padding-top:4rem;} }
 @media (max-width:800px){ .come-in{flex-direction:column;align-items:flex-start;} .laptop,.cant{text-align:left;} }
-/* nav on phones: name on one row, the links on the row under it, so four links fit */
-.nav-name,.nav-links a{white-space:nowrap;}
-@media(max-width:560px){
-  nav{flex-wrap:wrap;row-gap:.35rem;}
-  .nav-links{gap:1rem;}
-  nav .nav-links a{font-size:.85rem;letter-spacing:.06em;}
-}
 </style>
 </head>
 <body>
-<nav>
-  <a class="nav-name" href="index_6.html">leen kharouf</a>
-  <ul class="nav-links">
-    <li><a href="index_6.html#featured">work</a></li>
-    <li><a href="tiny-apps.html">tiny apps</a></li>
-    <li><a href="index_6.html#statement">about</a></li>
-    <li><a href="index_6.html#about">contact</a></li>
-  </ul>
-</nav>
+<script src="js/site-header.js"></script>
 
 <section class="hero">
  <div class="art" role="img" aria-label="Leen peeking out from behind one of her artworks">
