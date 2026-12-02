@@ -7,15 +7,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<style>
+/* full width, lined up with the header (same side padding) */
+:root{--edge:2.5rem;}
+@media(max-width:600px){ :root{--edge:1rem;} }
+.band{background:var(--green);padding:9rem var(--edge) 4rem;position:relative;overflow:hidden;border-bottom:1.5px solid rgba(42,31,26,0.08);}
+.band::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0.04;mix-blend-mode:multiply;background-size:160px 160px;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.band .page-title{position:relative;color:var(--warm);font-size:clamp(3.5rem,8vw,7.5rem);line-height:.88;}
+.band .page-line{position:relative;color:rgba(247,243,236,0.85);font-style:italic;margin-top:1.5rem;}
+.page.wide{max-width:none;margin:0;padding:2.5rem var(--edge) 5rem;}
+.page.wide .cards{gap:clamp(1rem,2.2vw,2rem);}
+.page.wide .card-title{font-size:clamp(1.6rem,2.8vw,2.4rem);}
+@media(max-width:600px){ .band{padding-top:7rem;padding-bottom:3rem;} }
+footer.site-foot{padding-left:var(--edge);padding-right:var(--edge);}
+</style>
 </head>
 <body>
 <script src="js/site-header.js"></script>
 
-<main class="page">
-  <header class="page-head">
-    <h1 class="page-title">built</h1>
-    <p class="page-line">products, engineering, research and experiments</p>
-  </header>
+<header class="band">
+  <h1 class="page-title">built</h1>
+  <p class="page-line">products, engineering, research and experiments</p>
+</header>
+
+<main class="page wide">
 
   <div class="filters" role="group" aria-label="filter projects">
     <button type="button" data-f="all" aria-pressed="true">all</button>

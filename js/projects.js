@@ -9,6 +9,8 @@
    draft   true = hidden everywhere (built page, homepage) until you set it to false
    home    a number puts it in "selected" on the homepage, in that order (big projects only)
    status  optional small label on the card, e.g. 'in progress'
+   fit     optional 'contain' to show the whole image (no crop), on the colour in bg
+   phones  optional list of phone screenshots: shown whole, side by side as phones (instead of image)
 
    Projects left out on purpose (their files are still there): flight reservation system,
    cache simulator, lego design project, spanish dossier. */
@@ -22,9 +24,11 @@ window.PROJECTS = [
     size: 'big', draft: true, home: 2 },
   { title: 'tiny apps', line: 'Small apps I built for my own day-to-day: driving, money, tutoring and work.',
     tags: ['products', 'engineering'], image: 'media/tiny-apps/vroom-1.jpg', url: 'tiny-apps.html',
+    phones: ['media/tiny-apps/vroom-1.jpg', 'media/tiny-apps/spendr-1.jpg', 'media/tiny-apps/tutr-1.jpg'],
     size: 'big', draft: false, home: 3 },
   { title: 'ecg circuit', line: 'Designed and fabricated a PCB-based electrocardiogram circuit: schematic, layout, and physical board.',
     tags: ['engineering'], image: 'images/ecg/pcbprev-1224.jpg', url: 'ECG/index.html',
+    fit: 'contain', bg: '#3C6A27',
     size: 'big', draft: false, home: 4 },
   { title: 'research', line: '',
     tags: ['research'], image: '', url: 'built/research.html',

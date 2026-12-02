@@ -11,8 +11,10 @@
   var live = function () { return (window.PROJECTS || []).filter(function (p) { return !p.draft; }); };
 
   function card(p) {
-    var img = p.image
-      ? '<div class="card-img"><img src="' + href(p.image) + '" alt="" loading="lazy" decoding="async"></div>'
+    var img = p.phones
+      ? '<div class="card-img phones">' + p.phones.map(function (src) { return '<img src="' + href(src) + '" alt="" loading="lazy" decoding="async">'; }).join('') + '</div>'
+      : p.image
+      ? '<div class="card-img' + (p.fit === 'contain' ? ' contain' : '') + '"' + (p.bg ? ' style="background:' + esc(p.bg) + '"' : '') + '><img src="' + href(p.image) + '" alt="" loading="lazy" decoding="async"></div>'
       : '<div class="card-img blank" aria-hidden="true">' + esc(p.title) + '</div>';
     return '<a class="card" href="' + href(p.url) + '"' + ext(p.url) + ' data-tags="' + esc(p.tags.join(' ')) + '">' + img +
       '<div class="card-body"><h3 class="card-title">' + esc(p.title) + '</h3>' +
