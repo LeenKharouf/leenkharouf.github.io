@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vroom, tap to start</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b22;--sky:#B8E4F9;--blue:#1A6FBF;--mono:"DM Mono",ui-monospace,Menlo,monospace;--body:"Raleway",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);font-family:var(--mono);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wrap{width:min(1000px,96vw)}
+.stage{position:relative;width:100%;aspect-ratio:1000/640;touch-action:none;user-select:none;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:105.7% 53.1%;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.cam.zoom{transform:scale(1.32)}
+@media (prefers-reduced-motion:reduce){.cam{transition:none}}
+.stage svg.scene{position:absolute;inset:0;width:100%;height:100%;filter:url(#boil)}
+.ping{position:absolute;border:3px solid var(--ink);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.ping.go{animation:ping .9s steps(6,end) forwards}
+@keyframes ping{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+.phone{position:absolute;width:15%;aspect-ratio:390/844;border-radius:9%/4.2%;background:#111;border:3px solid var(--ink);
+  box-shadow:0 10px 24px rgba(29,27,34,.18);cursor:grab;touch-action:none;transform:translate(-50%,-50%) rotate(var(--r,-12deg));will-change:left,top}
+.phone.drag{cursor:grabbing}
+.phone.snap{transition:left .28s cubic-bezier(.3,1.6,.5,1),top .28s cubic-bezier(.3,1.6,.5,1),transform .28s cubic-bezier(.3,1.6,.5,1)}
+.phone.home{transition:left .5s cubic-bezier(.2,.9,.3,1),top .5s cubic-bezier(.2,.9,.3,1),transform .5s}
+.screen{position:absolute;inset:1.4%;border-radius:8%/3.7%;overflow:hidden;background:#000}
+.screen video,.screen img{pointer-events:none;-webkit-user-drag:none;user-select:none}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.screen video.on,.screen img.on{opacity:1 !important}
+.notch{position:absolute;top:1.6%;left:50%;width:26%;height:2.4%;transform:translateX(-50%);background:#111;border-radius:99px;z-index:2}
+.hint{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 14%;text-align:center;color:#fff;font-family:var(--body);font-weight:500;font-size:12px;line-height:1.5;letter-spacing:.05em;pointer-events:none;transition:opacity .3s}
+.hint span{animation:breathe 2.6s ease-in-out infinite}
+.hint svg{width:26px;height:26px;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.15}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hint span,.hint svg{animation:none;opacity:.85}}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;letter-spacing:.06em}
+.bar button{font:inherit;letter-spacing:inherit;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer}
+.bar button:hover{background:var(--ink);color:var(--sky)}
+@media (prefers-reduced-motion:reduce){.stage svg.scene{filter:none}.ping.go{animation:none}}
+
+.liked{position:absolute;left:4.6%;top:14%;width:90.8%;height:17.8%;border:0;border-radius:6%/14%;background:transparent;cursor:pointer;display:none;padding:0;z-index:4}
+.liked.show{display:block}
+.liked::before{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid #F5B800;box-shadow:0 0 18px 8px rgba(255,196,0,.85),inset 0 0 12px 3px rgba(255,214,90,.6);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:0}50%{opacity:1}}
+.liked.playing::before{display:none}
+.liked.press{transform:scale(.97);transition:transform .12s}
+.lcd{position:absolute;left:59.8%;top:61.9%;width:28.4%;height:13.75%;display:flex;flex-direction:column;justify-content:center;padding:0 3.5%;font:500 clamp(9px,1.4vw,15px)/1.3 var(--mono);color:var(--ink);overflow:hidden;pointer-events:none}
+.lcd .src{font-size:.75em;opacity:.7;letter-spacing:.08em}
+.lcd.idle .src{font-size:1em;opacity:1}
+.lcd .track{white-space:nowrap;overflow:hidden}
+.lcd .track span{display:inline-block;animation:marquee 8s linear infinite}
+.lcd .time{font-size:.85em}
+.lcd.idle .track span{animation:none;padding-left:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.lcd .track span{animation:none}.liked::before{animation:none}}
+.note{position:absolute;font:700 clamp(18px,3vw,34px)/1 var(--body);color:var(--ink);pointer-events:none;animation:float 1.8s steps(9,end) forwards}
+.paused *,.paused *::before{animation-play-state:paused !important}
+@keyframes float{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90px) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){.note{display:none}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil" x="-2%" y="-2%" width="104%" height="104%">
+<feTurbulence id="turb" type="fractalNoise" baseFrequency="0.0194" numOctaves="1" seed="1"/>
+<feDisplacementMap in="SourceGraphic" scale="5.6"/></filter></svg>
+<div class="wrap">
+<div class="stage" id="stage"><div class="cam" id="cam">
+<svg class="scene" viewBox="0 0 1000 640" aria-hidden="true">
+ <g fill="#fff" stroke="#1d1b22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- windscreen: the road ahead -->
+  <path d="M-20 -20 L1020 -20 L1020 150 Q500 70 -20 150 Z" fill="#E8F4FC"/>
+  <path d="M-20 96 L1020 96" fill="none" stroke-width="3"/>
+  <path d="M470 96 L250 150 M530 96 L760 150" fill="none" stroke-width="3"/>
+  <path d="M500 104 L500 112 M500 122 L500 134" fill="none" stroke-width="3"/>
+  <circle cx="820" cy="58" r="20" fill="#FBE7A1" stroke-width="3"/>
+  <path d="M120 96 L120 66 L150 66 L150 96 M170 96 L170 50 L196 50 L196 96 M880 96 L880 72 L912 72 L912 96" fill="none" stroke-width="3"/>
+  <!-- A pillars -->
+  <path d="M-20 -20 L60 -20 L-20 170 Z"/>
+  <path d="M1020 -20 L940 -20 L1020 170 Z"/>
+  <!-- dashboard top -->
+  <path d="M-20 150 Q500 70 1020 150 L1020 660 L-20 660 Z"/>
+  <path d="M30 175 Q500 100 970 175" fill="none" stroke-width="3"/>
+  <!-- instrument cowl + gauges -->
+  <path d="M30 330 Q30 190 180 180 Q330 190 330 330" />
+  <circle cx="115" cy="262" r="56"/><circle cx="245" cy="262" r="56"/>
+  <path d="M115 262 L82 236 M245 262 L276 240" fill="none"/>
+  <circle cx="115" cy="262" r="6" fill="#1d1b22"/><circle cx="245" cy="262" r="6" fill="#1d1b22"/>
+  <path d="M75 296 L85 290 M155 296 L145 290 M205 296 L215 290 M285 296 L275 290" fill="none" stroke-width="3"/>
+  <!-- trim strip -->
+  <path d="M340 318 Q660 286 980 318 L980 344 Q660 312 340 344 Z"/>
+  <!-- centre vents + hazard -->
+  <circle cx="500" cy="228" r="72"/><circle cx="500" cy="228" r="56"/>
+  <path d="M452 212 L548 212 M446 228 L554 228 M452 244 L548 244" fill="none"/>
+  <circle cx="780" cy="228" r="72"/><circle cx="780" cy="228" r="56"/>
+  <path d="M732 212 L828 212 M726 228 L834 228 M732 244 L828 244" fill="none"/>
+  <rect x="612" y="186" width="56" height="66" rx="10"/><path d="M640 204 L656 232 L624 232 Z" fill="none"/>
+  <!-- radio -->
+  <rect x="570" y="370" width="340" height="170" rx="18"/>
+  <rect x="598" y="396" width="284" height="88" rx="8"/>
+    <circle cx="605" cy="500" r="16"/><circle cx="875" cy="500" r="16"/>
+  <path d="M645 512 L835 512" fill="none"/>
+  <!-- climate knobs -->
+  <circle cx="655" cy="600" r="30"/><circle cx="740" cy="600" r="30"/><circle cx="825" cy="600" r="30"/>
+  <!-- steering wheel -->
+  <circle cx="180" cy="560" r="230" fill="none" stroke-width="5"/>
+  <circle cx="180" cy="560" r="196" fill="none"/>
+  <path d="M-16 560 Q60 520 120 540 M376 560 Q300 520 240 540" fill="none" stroke-width="5"/>
+  <circle cx="180" cy="560" r="64"/>
+  <circle cx="180" cy="560" r="20" fill="none"/>
+  <!-- the mount on the left vent -->
+  <path d="M528 300 Q522 284 512 274" fill="none"/>
+  <circle cx="532" cy="304" r="11"/>
+  <circle cx="500" cy="262" r="60"/>
+  <circle cx="500" cy="262" r="44"/>
+  <circle cx="500" cy="262" r="22" fill="#BDE6CC"/>
+  <path d="M492 262 Q500 254 508 262 M486 262 Q500 246 514 262" fill="none" stroke-width="3"/>
+  <circle cx="500" cy="266" r="3" fill="#1d1b22"/>
+ </g>
+</svg>
+<div class="ping" id="ping"></div>
+<div class="lcd idle" id="lcd" aria-live="polite"><div class="src" id="lcdSrc">BT-A</div><div class="track"><span id="lcdTrack"></span></div><div class="time" id="lcdTime"></div></div>
+<div class="phone" id="phone" role="button" tabindex="0" aria-label="Phone. Drag onto the mount or press Enter to tap.">
+ <div class="screen"><div class="notch"></div>
+  <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M8 12a4 4 0 0 1 8 0M5 12a7 7 0 0 1 14 0"/><circle cx="12" cy="13.5" r="1.2" fill="#fff"/></svg><span id="hintText">drag me to the NFC tag on the phone holder</span></div>
+  <video id="v1" muted playsinline preload="none" data-src="vroom-4.mp4"></video>
+  <img id="v2" data-src="vroom-1.jpg" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s">
+  <button class="liked" id="liked" type="button" aria-label="Play liked songs"></button>
+ </div>
+</div>
+</div></div>
+<div class="bar"><span id="status">vroom · opens with an NFC tag</span><span><button id="tapbtn" type="button">tap it for me</button> <button id="reset" type="button">take it off</button></span></div>
+</div>
+<script>
+const cam=document.getElementById('cam'),stage=document.getElementById('stage'),phone=document.getElementById('phone'),ping=document.getElementById('ping'),hint=document.getElementById('hint');
+const hintText=document.getElementById('hintText');const v1=document.getElementById('v1'),v2=document.getElementById('v2'),statusEl=document.getElementById('status');
+const MOUNT={x:500,y:262}, START={x:420,y:470}, W=1000,H=640;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mounted=false;
+function pct(p){return {left:(p.x/W*100)+'%',top:(p.y/H*100)+'%'}}
+function place(p,r){const q=pct(p);phone.style.left=q.left;phone.style.top=q.top;phone.style.setProperty('--r',r+'deg')}
+function hintPos(){}
+place(START,-12);hintPos();
+ping.style.left=(MOUNT.x/W*100)+'%';ping.style.top=(MOUNT.y/H*100)+'%';
+ping.style.width=ping.style.height=(124/W*100)+'%';ping.style.aspectRatio='1';
+phone.addEventListener('dragstart',e=>e.preventDefault());
+// pointer drag: works on and off the mount
+let drag=null,rest={...START},restR=-12;
+phone.addEventListener('pointerdown',e=>{phone.setPointerCapture(e.pointerId);const r=cam.getBoundingClientRect();
+  drag={r,sx:e.clientX,sy:e.clientY,moved:false};phone.classList.add('drag');phone.classList.remove('snap','home');hint.style.opacity=0});
+phone.addEventListener('pointermove',e=>{if(!drag)return;const r=cam.getBoundingClientRect();
+  if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;
+  if(!drag.moved){drag.moved=true;if(mounted)lift()}
+  const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  const d=Math.hypot(x-MOUNT.x,y-MOUNT.y);place({x,y},Math.max(-12,Math.min(0,-12+(300-d)/25)))});
+phone.addEventListener('pointerup',e=>{if(!drag)return;phone.classList.remove('drag');const r=cam.getBoundingClientRect(),moved=drag.moved;drag=null;
+  if(!moved){mounted?null:mount();return}
+  const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  if(Math.hypot(x-MOUNT.x,y-MOUNT.y)<150) mount();
+  else{ // leave it where it was dropped, kept on screen
+    rest={x:Math.max(90,Math.min(W-90,x)),y:Math.max(190,Math.min(H-150,y))};restR=-8+Math.random()*-8;
+    phone.classList.add('home');place(rest,restR);hintText.textContent='put me back on the phone holder';setTimeout(()=>hint.style.opacity=1,400)}});
+phone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mounted?unmount():mount()}});
+document.getElementById('tapbtn').onclick=()=>mounted||mount();
+document.getElementById('reset').onclick=()=>mounted&&unmount();
+function mount(){mounted=true;hint.style.opacity=0;phone.classList.remove('home');phone.classList.add('snap');place(MOUNT,0);
+  setTimeout(()=>{if(!mounted)return;ping.classList.remove('go');void ping.offsetWidth;ping.classList.add('go');
+    if(navigator.vibrate)navigator.vibrate(40);statusEl.textContent='tag read · opening vroom';cam.classList.add('zoom');
+    v1.currentTime=0;v1.classList.add('on');v1.play().catch(()=>{});},reduce?0:260)}
+v1.addEventListener('ended',()=>{if(!mounted)return;v2.classList.add('on');
+  setTimeout(()=>v1.classList.remove('on'),350);liked.classList.add('show');statusEl.textContent='vroom · pick something to play'});
+function lift(){mounted=false;cam.classList.remove('zoom');v1.pause();v1.classList.remove('on');v2.classList.remove('on');liked.classList.remove('show','playing');stopMusic();statusEl.textContent='off the mount'}
+// --- liked songs on the car radio. PLACEHOLDERS: replace with my liked songs ---
+const SONGS=[
+  {t:'Kifak Inta', a:'Fairuz', d:242},
+  {t:'Pink + White', a:'Frank Ocean', d:184},
+  {t:'Ya Rayah', a:'Rachid Taha', d:296}
+];
+const lcdSrc=document.getElementById('lcdSrc'),liked=document.getElementById('liked'),lcd=document.getElementById('lcd'),lcdTrack=document.getElementById('lcdTrack'),lcdTime=document.getElementById('lcdTime');
+let timer=null,secs=0,idx=0,noteT=null;
+function spawnNote(){const n=document.createElement('span');n.className='note';n.textContent=Math.random()<.5?'♪':'♫';
+  const fromLeft=Math.random()<.5,x=fromLeft?560+Math.random()*50:880+Math.random()*50,y=440+Math.random()*60;
+  n.style.left=(x/W*100)+'%';n.style.top=(y/H*100)+'%';n.style.setProperty('--dx',(fromLeft?-1:1)*(10+Math.random()*30)+'px');n.style.setProperty('--rot',(Math.random()*40-20)+'deg');
+  stage.appendChild(n);n.addEventListener('animationend',()=>n.remove())}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function showSong(){const s=SONGS[idx];lcdSrc.textContent='BT-A';const one=s.t+' · '+s.a+'\u00a0\u00a0\u00a0\u00a0';lcdTrack.textContent=one+one;lcdTrack.style.animation='none';void lcdTrack.offsetWidth;lcdTrack.style.animation='';lcdTime.textContent=fmt(secs);statusEl.textContent='liked songs · playing on the car radio'}
+function startMusic(){stopMusic();idx=0;secs=0;lcd.classList.remove('idle');showSong();
+  timer=setInterval(()=>{if(paused)return;secs++;if(secs>=SONGS[idx].d){idx=(idx+1)%SONGS.length;secs=0;showSong()}else lcdTime.textContent=fmt(secs)},1000)}
+function stopMusic(){clearInterval(timer);timer=null;clearInterval(noteT);noteT=null;lcd.classList.add('idle');lcdSrc.textContent='BT-A';lcdTrack.textContent='';lcdTime.textContent=''}
+liked.addEventListener('pointerdown',e=>e.stopPropagation());
+liked.addEventListener('click',e=>{e.stopPropagation();if(!mounted)return;liked.classList.add('press');setTimeout(()=>liked.classList.remove('press'),140);
+  if(navigator.vibrate)navigator.vibrate(15);liked.classList.add('playing');startMusic()});
+function unmount(){lift();rest={...START};restR=-12;phone.classList.remove('snap');phone.classList.add('home');place(rest,restR);
+  hintText.textContent='drag me to the NFC tag on the phone holder';setTimeout(()=>hint.style.opacity=1,500);statusEl.textContent='vroom · opens with an NFC tag'}
+function goHome(){phone.classList.remove('snap');phone.classList.add('home');place(rest,restR)}
+// line boil, same rhythm as the portrait
+if(!reduce){const t=document.getElementById('turb');let s=1;setInterval(()=>{if(paused)return;s=s%3+1;t.setAttribute('seed',s)},450)}
+
+// off screen: everything holds still (video, radio timer, line boil, css animations); back on screen it carries on.
+// the video and the home screen only load once the demo comes near the screen.
+let paused=false,wasPlaying=false,loaded=false;
+function loadMedia(){if(loaded)return;loaded=true;v1.src=v1.dataset.src;v1.preload='auto';v2.src=v2.dataset.src}
+if('IntersectionObserver' in window){
+  new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))loadMedia()},{rootMargin:'600px 0px'}).observe(stage);
+  new IntersectionObserver(es=>{const on=es[0].isIntersecting;
+    if(!on&&!paused){paused=true;document.body.classList.add('paused');wasPlaying=!v1.paused&&!v1.ended;v1.pause()}
+    else if(on&&paused){paused=false;document.body.classList.remove('paused');if(wasPlaying&&mounted)v1.play().catch(()=>{})}
+  },{threshold:0}).observe(stage);
+}else loadMedia();
+</script>
+</body></html>

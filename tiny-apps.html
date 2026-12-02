@@ -83,6 +83,14 @@ ul.feats li.on .bar{opacity:1}
 .note{margin-top:56px;font-size:13px;font-weight:600;color:var(--faint)}
 
 .vroom{--c:var(--rust);--c2:var(--orange);--c3:var(--yellow);--c4:var(--green)}
+/* vroom: text up top (like workr), the demo full width under it. bullets are plain text now (no clips to drive) */
+.app.vroom{grid-template-columns:minmax(0,1fr);gap:36px}
+.vroom .head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:start}
+.vroom .head > :not(ul){grid-column:1}
+.vroom .head ul.feats{grid-column:2;grid-row:1 / span 3;margin-top:0}
+ul.feats.plain li{position:relative;padding:9px 0 11px 30px;font-size:16px;line-height:1.5;font-weight:600;color:var(--ink)}
+ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;border-radius:6px;background:var(--k)}
+.demo iframe{display:block;width:100%;aspect-ratio:1000/700;border:0;background:transparent;border-radius:22px}
 .spendr{--c:#1a6fd4;--c2:#e05c1a;--c3:#1a1a1a;--c4:#2d9e6b}
 .tutr{--c:#2952ff;--c2:#7b5cff;--c3:#1f9d6b;--c4:#e0453a}
 .workr{--c:#1a6fd4;--c2:#7b5cff;--c3:#e05c1a;--c4:#2d9e6b}
@@ -95,6 +103,8 @@ ul.feats li.on .bar{opacity:1}
   .phones{gap:96px}
   .desk-app .head{grid-template-columns:minmax(0,1fr)}
   .desk-app .head ul.feats{grid-column:1;grid-row:auto}
+  .vroom .head{grid-template-columns:minmax(0,1fr)}
+  .vroom .head ul.feats{grid-column:1;grid-row:auto}
 }
 @media (max-width:540px){ footer{flex-direction:column;gap:1rem;text-align:center;} }
 @media (prefers-reduced-motion:reduce){ .sticker::after{animation:none} }
@@ -109,7 +119,7 @@ ul.feats li.on .bar{opacity:1}
   <p class="intro">Small apps I built for my own day-to-day: driving, money, tutoring and work. Each one started because I wanted something simpler than what was out there. The clips below use made-up data.</p>
 
   <div class="phones">
-    <section class="app vroom" data-app="vroom">
+    <section class="app vroom" id="vroom">
       <div class="head">
         <div class="name">vroom</div>
         <div class="tagrow">
@@ -117,14 +127,15 @@ ul.feats li.on .bar{opacity:1}
           <div><b>Opens with an NFC tag</b><span>There's a tag on my car's phone mount. I tap my phone on it and vroom opens.</span></div>
         </div>
         <p class="line">A one-tap launcher for the car, so I'm not scrolling through apps while I'm about to drive.</p>
-        <ul class="feats">
-          <li><button type="button">My own audio as big tiles: liked songs, podcasts, Quran and athkar</button><span class="bar"><i></i></span></li>
-          <li><button type="button">Knows the time of day, so morning athkar comes up in the morning and Surat al Kahf on Fridays</button><span class="bar"><i></i></span></li>
-          <li><button type="button">Saved places underneath that open straight into driving directions</button><span class="bar"><i></i></span></li>
-          <li><button type="button">Opens straight from the tag with a short intro. No account, it all lives on my phone</button><span class="bar"><i></i></span></li>
+        <ul class="feats plain">
+          <li>My own audio as big tiles: liked songs, podcasts, Quran and athkar</li>
+          <li>Knows the time of day, so morning athkar comes up in the morning and Surat al Kahf on Fridays</li>
+          <li>Saved places underneath that open straight into driving directions</li>
+          <li>Opens straight from the tag with a short intro. No account, it all lives on my phone</li>
         </ul>
       </div>
-      <div class="screen"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/vroom-1.jpg" class="on"></video><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
+      <!-- the interactive NFC demo (demos/vroom-nfc): drag the phone onto the holder. it loads only when it comes near the screen -->
+      <div class="demo"><iframe src="demos/vroom-nfc/index.html" title="vroom demo: drag the phone onto the NFC tag on the phone holder" loading="lazy" allow="autoplay"></iframe></div>
     </section>
 
     <section class="app spendr" data-app="spendr">
@@ -231,6 +242,15 @@ ul.feats li.on .bar{opacity:1}
       });},{threshold:0.3}).observe(sec.querySelector('.screen,.desk'));
     }catch(e){visible=true;if(!REDUCE)vids[0].play();tick();}
   });
+</script>
+<script>
+// the demo's height follows its content (the drawing plus its control bar), whatever the width
+(function(){
+  var f=document.querySelector('.demo iframe'); if(!f) return;
+  function fit(){ try{ var w=f.contentDocument&&f.contentDocument.querySelector('.wrap'); if(w) f.style.height=Math.ceil(w.getBoundingClientRect().height+24)+'px'; }catch(e){} }
+  f.addEventListener('load',function(){ fit(); setTimeout(fit,300); try{ new ResizeObserver(fit).observe(f.contentDocument.querySelector('.wrap')); }catch(e){} });
+  window.addEventListener('resize',fit);
+})();
 </script>
 <script src="js/protect-images.js" defer></script>
 </body>
