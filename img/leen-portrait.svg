@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1A6FBF" opacity="0.1"/>
+    </pattern>
+    <clipPath id="hair-clip">
+      <path d="M200,78 C224,70 256,68 282,78 C308,88 330,106 344,130 C358,154 362,180 360,206 C358,230 350,252 344,274 C338,296 332,316 324,334 C316,350 305,364 292,374 L272,374 C262,354 242,340 200,336 C158,340 138,354 128,374 L108,374 C95,364 84,350 76,334 C68,316 62,296 56,274 C50,252 42,230 40,206 C38,180 42,154 56,130 C70,106 92,88 118,78 C144,68 176,70 200,78Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- ── BACKGROUND ── -->
+  <rect width="400" height="500" fill="#B8E4F9"/>
+  <rect width="400" height="500" fill="url(#dots)"/>
+
+  <!-- ── DECORATIVE CIRCUIT LINES ── -->
+  <!-- top left -->
+  <polyline points="14,38 58,38 58,72 38,72" stroke="#1A6FBF" stroke-width="1.4" fill="none" opacity="0.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="58" cy="38" r="2.8" fill="#1A6FBF" opacity="0.5"/>
+  <circle cx="58" cy="72" r="2.8" fill="#1A6FBF" opacity="0.5"/>
+  <!-- top right -->
+  <polyline points="386,52 356,52 356,80 372,80" stroke="#FFD166" stroke-width="1.4" fill="none" opacity="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="356" cy="52" r="2.8" fill="#FFD166" opacity="0.6"/>
+  <circle cx="356" cy="80" r="2.8" fill="#FFD166" opacity="0.6"/>
+  <!-- bottom left -->
+  <polyline points="14,398 14,430 42,430" stroke="#52B788" stroke-width="1.4" fill="none" opacity="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="14" cy="430" r="2.8" fill="#52B788" opacity="0.55"/>
+  <!-- bottom right -->
+  <polyline points="386,416 360,416 360,444" stroke="#E8722A" stroke-width="1.4" fill="none" opacity="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="360" cy="416" r="2.8" fill="#E8722A" opacity="0.55"/>
+
+  <!-- sparkle accents -->
+  <text x="364" y="152" font-size="13" fill="#FFD166" opacity="0.75" font-family="sans-serif">✦</text>
+  <text x="18"  y="298" font-size="10" fill="#52B788" opacity="0.65" font-family="sans-serif">✦</text>
+  <text x="374" y="310" font-size="8"  fill="#E8722A" opacity="0.5"  font-family="sans-serif">✦</text>
+
+  <!-- ── SHIRT ── -->
+  <path d="M 110,482 Q 152,452 200,444 Q 248,452 290,482 L 340,500 L 60,500 Z" fill="#2A1F1A"/>
+
+  <!-- ── HEADPHONES ── -->
+  <path d="M 116,368 Q 200,400 284,368" stroke="#2A1F1A" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <ellipse cx="112" cy="364" rx="24" ry="19" fill="#3A2F2A"/>
+  <ellipse cx="112" cy="364" rx="14" ry="11" fill="#2A1F1A"/>
+  <ellipse cx="288" cy="364" rx="24" ry="19" fill="#3A2F2A"/>
+  <ellipse cx="288" cy="364" rx="14" ry="11" fill="#2A1F1A"/>
+  <!-- small silver highlight on cups -->
+  <ellipse cx="106" cy="359" rx="5" ry="4" fill="#6A5A58" opacity="0.5"/>
+  <ellipse cx="282" cy="359" rx="5" ry="4" fill="#6A5A58" opacity="0.5"/>
+
+  <!-- ── NECK ── -->
+  <path d="M 166,366 Q 165,408 150,444 L 250,444 Q 235,408 234,366 Z" fill="#EFE9DE"/>
+
+  <!-- ── HAIR BASE (full silhouette) ── -->
+  <path d="
+    M 200,78
+    C 224,70 256,68 282,78
+    C 308,88 330,106 344,130
+    C 358,154 362,180 360,206
+    C 358,230 350,252 344,274
+    C 338,296 332,316 324,334
+    C 316,350 305,364 292,374
+    L 272,374
+    C 262,354 242,340 200,336
+    C 158,340 138,354 128,374
+    L 108,374
+    C 95,364 84,350 76,334
+    C 68,316 62,296 56,274
+    C 50,252 42,230 40,206
+    C 38,180 42,154 56,130
+    C 70,106 92,88 118,78
+    C 144,68 176,70 200,78 Z
+  " fill="#2A1F1A"/>
+
+  <!-- Hair curl texture strokes (inside hair mass) -->
+  <g opacity="0.38" stroke="#4A3830" stroke-width="1.8" fill="none" stroke-linecap="round">
+    <path d="M 72,170 Q 58,155 68,140 Q 78,126 70,112"/>
+    <path d="M 86,210 Q 72,196 78,180 Q 86,166 78,152"/>
+    <path d="M 84,255 Q 68,244 72,228 Q 78,212 68,200"/>
+    <path d="M 88,298 Q 72,288 76,272 Q 82,256 74,244"/>
+    <path d="M 328,170 Q 342,155 332,140 Q 322,126 330,112"/>
+    <path d="M 314,210 Q 328,196 322,180 Q 314,166 322,152"/>
+    <path d="M 316,255 Q 332,244 328,228 Q 322,212 332,200"/>
+    <path d="M 312,298 Q 328,288 324,272 Q 318,256 326,244"/>
+  </g>
+
+  <!-- Curl bumps — top arc of hair -->
+  <circle cx="200" cy="72"  r="20" fill="#2A1F1A"/>
+  <circle cx="176" cy="76"  r="17" fill="#2A1F1A"/>
+  <circle cx="152" cy="87"  r="16" fill="#2A1F1A"/>
+  <circle cx="130" cy="100" r="15" fill="#2A1F1A"/>
+  <circle cx="110" cy="118" r="15" fill="#2A1F1A"/>
+  <circle cx="224" cy="76"  r="17" fill="#2A1F1A"/>
+  <circle cx="248" cy="87"  r="16" fill="#2A1F1A"/>
+  <circle cx="270" cy="100" r="15" fill="#2A1F1A"/>
+  <circle cx="290" cy="118" r="15" fill="#2A1F1A"/>
+
+  <!-- Side curl bumps -->
+  <circle cx="44"  cy="195" r="17" fill="#2A1F1A"/>
+  <circle cx="42"  cy="234" r="16" fill="#2A1F1A"/>
+  <circle cx="45"  cy="272" r="16" fill="#2A1F1A"/>
+  <circle cx="52"  cy="310" r="15" fill="#2A1F1A"/>
+  <circle cx="356" cy="195" r="17" fill="#2A1F1A"/>
+  <circle cx="358" cy="234" r="16" fill="#2A1F1A"/>
+  <circle cx="355" cy="272" r="16" fill="#2A1F1A"/>
+  <circle cx="348" cy="310" r="15" fill="#2A1F1A"/>
+
+  <!-- Fringe / bangs curls (hang over forehead) -->
+  <circle cx="158" cy="162" r="22" fill="#2A1F1A"/>
+  <circle cx="180" cy="154" r="21" fill="#2A1F1A"/>
+  <circle cx="200" cy="152" r="22" fill="#2A1F1A"/>
+  <circle cx="220" cy="154" r="21" fill="#2A1F1A"/>
+  <circle cx="242" cy="162" r="22" fill="#2A1F1A"/>
+
+  <!-- ── FACE ── -->
+  <ellipse cx="200" cy="260" rx="100" ry="116" fill="#F7F3EC"/>
+
+  <!-- Cheek blush -->
+  <ellipse cx="148" cy="293" rx="25" ry="14" fill="#E8722A" opacity="0.12"/>
+  <ellipse cx="252" cy="293" rx="25" ry="14" fill="#E8722A" opacity="0.12"/>
+
+  <!-- ── EYEBROWS ── -->
+  <path d="M 136,232 C 149,221 164,219 180,224" stroke="#2A1F1A" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <path d="M 220,224 C 236,219 251,221 264,232" stroke="#2A1F1A" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+
+  <!-- ── GLASSES ── -->
+  <circle cx="168" cy="258" r="35" fill="rgba(184,228,249,0.15)" stroke="#2A1F1A" stroke-width="2.2"/>
+  <circle cx="232" cy="258" r="35" fill="rgba(184,228,249,0.15)" stroke="#2A1F1A" stroke-width="2.2"/>
+  <!-- bridge -->
+  <path d="M 203,259 Q 200,263 197,259" stroke="#2A1F1A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- arms -->
+  <line x1="133" y1="258" x2="114" y2="262" stroke="#2A1F1A" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="267" y1="258" x2="286" y2="262" stroke="#2A1F1A" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- ── EYES ── -->
+  <ellipse cx="168" cy="258" rx="10" ry="7" fill="#2A1F1A"/>
+  <ellipse cx="232" cy="258" rx="10" ry="7" fill="#2A1F1A"/>
+  <circle cx="173" cy="254" r="2.8" fill="white"/>
+  <circle cx="237" cy="254" r="2.8" fill="white"/>
+
+  <!-- ── NOSE ── -->
+  <path d="M 194,284 Q 200,297 206,284" stroke="#2A1F1A" stroke-width="1.6" fill="none" opacity="0.28" stroke-linecap="round"/>
+  <path d="M 190,295 Q 200,302 210,295" stroke="#2A1F1A" stroke-width="1.6" fill="none" opacity="0.2" stroke-linecap="round"/>
+
+  <!-- ── MOUTH ── -->
+  <path d="M 183,320 Q 200,333 217,320" stroke="#C94B2D" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+  <!-- ── COLOUR SWATCHES (bottom-left) ── -->
+  <rect x="16" y="462" width="11" height="11" rx="2" fill="#1A6FBF" opacity="0.85"/>
+  <rect x="31" y="462" width="11" height="11" rx="2" fill="#52B788" opacity="0.85"/>
+  <rect x="46" y="462" width="11" height="11" rx="2" fill="#FFD166" opacity="0.85"/>
+  <rect x="61" y="462" width="11" height="11" rx="2" fill="#E8722A" opacity="0.85"/>
+  <rect x="76" y="462" width="11" height="11" rx="2" fill="#C94B2D" opacity="0.85"/>
+
+</svg>

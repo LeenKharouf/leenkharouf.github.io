@@ -1,0 +1,677 @@
+{
+ "note": "made by tools/images/build-images.mjs — do not edit by hand",
+ "images": {
+  "Art/DSC_0278.JPG": {
+   "base": "images/art/dsc-0278",
+   "width": 2400,
+   "height": 1604,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "1b41e1dcbbe0f9cf"
+  },
+  "Art/Digital/4.background.jpg": {
+   "base": "images/art/digital/4.background",
+   "width": 2400,
+   "height": 1786,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "a80d6a2d26daf878"
+  },
+  "Art/Digital/IMG_0902.jpeg": {
+   "base": "images/art/digital/img-0902",
+   "width": 1448,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "455d234c730b9227"
+  },
+  "Art/Digital/IMG_0947.jpeg": {
+   "base": "images/art/digital/img-0947",
+   "width": 1448,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "7ece968043646dea"
+  },
+  "Art/Digital/IMG_0995.jpeg": {
+   "base": "images/art/digital/img-0995",
+   "width": 1448,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "358a2b481eb468ff"
+  },
+  "Art/Digital/IMG_1210.jpeg": {
+   "base": "images/art/digital/img-1210",
+   "width": 1448,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "66f9dd5de8c06ff8"
+  },
+  "Art/Digital/IMG_1482.jpeg": {
+   "base": "images/art/digital/img-1482",
+   "width": 1434,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "6f45c4ba5de0db78"
+  },
+  "Art/Digital/Untitled_Artwork-2.jpeg": {
+   "base": "images/art/digital/untitled-artwork-2",
+   "width": 1448,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "befb73122a5ed00d"
+  },
+  "Art/Digital/jenna.jpeg": {
+   "base": "images/art/digital/jenna",
+   "width": 1962,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "7fc2f247606ef5dd"
+  },
+  "Art/Watercolour/IMG_0491.jpeg": {
+   "base": "images/art/watercolour/img-0491",
+   "width": 1500,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "c96275a61f010843"
+  },
+  "Art/Watercolour/IMG_2029.jpeg": {
+   "base": "images/art/watercolour/img-2029",
+   "width": 2000,
+   "height": 1493,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "ea69e1a193c466c7"
+  },
+  "Art/Watercolour/IMG_5469.jpeg": {
+   "base": "images/art/watercolour/img-5469",
+   "width": 1411,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "14428d847910bb9a"
+  },
+  "Art/Watercolour/SHOES.jpeg": {
+   "base": "images/art/watercolour/shoes-jpeg",
+   "width": 2400,
+   "height": 1724,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "474ff727835ca133"
+  },
+  "Art/Watercolour/Untitled_Artwork 4.jpg": {
+   "base": "images/art/watercolour/untitled-artwork-4",
+   "width": 1499,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "cb81dfa1493419d5"
+  },
+  "Art/Watercolour/arrak.jpg": {
+   "base": "images/art/watercolour/arrak",
+   "width": 1500,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "3b882c89f6512f05"
+  },
+  "Art/Watercolour/shoes.png": {
+   "base": "images/art/watercolour/shoes-png",
+   "width": 2400,
+   "height": 1724,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "png",
+   "hash": "6a77bfc73eb8de72"
+  },
+  "Art/charcoals and pencils/Untitled_Artwork 4.jpg": {
+   "base": "images/art/charcoals-and-pencils/untitled-artwork-4",
+   "width": 1450,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "1364af61cbe63a80"
+  },
+  "Art/charcoals and pencils/razaan.jpeg": {
+   "base": "images/art/charcoals-and-pencils/razaan",
+   "width": 1301,
+   "height": 1792,
+   "widths": [
+    800,
+    1400,
+    1792
+   ],
+   "fallback": "jpg",
+   "hash": "a02163e9a54b1bb8"
+  },
+  "Art/eyee.jpg": {
+   "base": "images/art/eyee",
+   "width": 1500,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "b59c78352ad9ada4"
+  },
+  "Art/oils/HAND BULB.jpeg": {
+   "base": "images/art/oils/hand-bulb",
+   "width": 1559,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "12a6d18f7e513f0a"
+  },
+  "Art/oils/IMG_0657.jpeg": {
+   "base": "images/art/oils/img-0657",
+   "width": 1409,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "79c40672456816c3"
+  },
+  "Art/oils/IMG_0824.jpeg": {
+   "base": "images/art/oils/img-0824",
+   "width": 1500,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "03acdc128eb2db1f"
+  },
+  "Art/oils/dog.jpeg": {
+   "base": "images/art/oils/dog",
+   "width": 1493,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "7bfbb6d07703587c"
+  },
+  "Art/photography/000087000003.jpg": {
+   "base": "images/art/photography/000087000003",
+   "width": 2400,
+   "height": 1591,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "fb62cb7a05d9566a"
+  },
+  "Art/photography/000087000011.jpg": {
+   "base": "images/art/photography/000087000011",
+   "width": 2400,
+   "height": 1591,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "4feac34b34d9a31d"
+  },
+  "Art/photography/000087000012.jpg": {
+   "base": "images/art/photography/000087000012",
+   "width": 2400,
+   "height": 1591,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "e5f7bd5b2ab142f5"
+  },
+  "Art/photography/000087000017.jpg": {
+   "base": "images/art/photography/000087000017",
+   "width": 2400,
+   "height": 1591,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "6f3c16b92d5997b3"
+  },
+  "Art/photography/000087000019.jpg": {
+   "base": "images/art/photography/000087000019",
+   "width": 2400,
+   "height": 1591,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "e4b5a4c0bca20150"
+  },
+  "Art/photography/000087010006.jpg": {
+   "base": "images/art/photography/000087010006",
+   "width": 2400,
+   "height": 1591,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "943698c9b83e109d"
+  },
+  "Art/photography/r001-006.jpg": {
+   "base": "images/art/photography/r001-006",
+   "width": 1831,
+   "height": 1240,
+   "widths": [
+    800,
+    1400,
+    1831
+   ],
+   "fallback": "jpg",
+   "hash": "6e4f3adb0fc349fa"
+  },
+  "ECG/pcbPrev.png": {
+   "base": "images/ecg/pcbprev",
+   "width": 1224,
+   "height": 1224,
+   "widths": [
+    400,
+    800,
+    1224
+   ],
+   "fallback": "jpg",
+   "hash": "c4dcf8b5b71f2369"
+  },
+  "art-page/bump.png": {
+   "base": "images/art-page/bump",
+   "width": 190,
+   "height": 195,
+   "widths": [
+    195
+   ],
+   "fallback": "png",
+   "hash": "f4bd00ecd9c143c7"
+  },
+  "art-page/head.png": {
+   "base": "images/art-page/head",
+   "width": 169,
+   "height": 272,
+   "widths": [
+    272
+   ],
+   "fallback": "png",
+   "hash": "4a2306553caf1923"
+  },
+  "art-page/noperson-nobump.jpg": {
+   "base": "images/art-page/noperson-nobump",
+   "width": 2400,
+   "height": 1792,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2400
+   ],
+   "fallback": "jpg",
+   "hash": "9cc16d5d78f6cb91"
+  },
+  "error-404.jpg": {
+   "base": "images/error-404",
+   "width": 1600,
+   "height": 1060,
+   "widths": [
+    800,
+    1400,
+    1600
+   ],
+   "fallback": "jpg",
+   "hash": "4669e49e399b50f5"
+  },
+  "gallery/gallery-from-above.png": {
+   "base": "images/gallery/gallery-from-above",
+   "width": 2280,
+   "height": 1300,
+   "widths": [
+    800,
+    1400,
+    2000,
+    2280
+   ],
+   "fallback": "jpg",
+   "hash": "d67fc1b72a405483"
+  },
+  "img/cache.jpeg": {
+   "base": "images/img/cache",
+   "width": 600,
+   "height": 600,
+   "widths": [
+    400,
+    600
+   ],
+   "fallback": "jpg",
+   "hash": "ceb5c3e24c4601e5"
+  },
+  "img/cafe-hero.webp": {
+   "base": "images/img/cafe-hero",
+   "width": 2000,
+   "height": 1326,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "453961e7571a70c0"
+  },
+  "img/cup-001.webp": {
+   "base": "images/img/cup-001",
+   "width": 240,
+   "height": 257,
+   "widths": [
+    257
+   ],
+   "fallback": "png",
+   "hash": "66fbb371cf844c80"
+  },
+  "img/cups-poster.webp": {
+   "base": "images/img/cups-poster",
+   "width": 1918,
+   "height": 620,
+   "widths": [
+    800,
+    1400,
+    1918
+   ],
+   "fallback": "jpg",
+   "hash": "f22d4150e7d8ae23"
+  },
+  "img/cups/bottoms.webp": {
+   "base": "images/img/cups/bottoms",
+   "width": 1600,
+   "height": 1205,
+   "widths": [
+    800,
+    1400,
+    1600
+   ],
+   "fallback": "jpg",
+   "hash": "484c57cecb393226"
+  },
+  "img/cups/front-001.webp": {
+   "base": "images/img/cups/front-001",
+   "width": 1200,
+   "height": 1169,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "029e0d0a9f94f31f"
+  },
+  "img/cups/front-002.webp": {
+   "base": "images/img/cups/front-002",
+   "width": 1200,
+   "height": 1169,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "00b7cc14c1c38521"
+  },
+  "img/cups/front-003.webp": {
+   "base": "images/img/cups/front-003",
+   "width": 1200,
+   "height": 1169,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "a34cdbaaad42c07d"
+  },
+  "img/cups/front-004.webp": {
+   "base": "images/img/cups/front-004",
+   "width": 1200,
+   "height": 1169,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "049d6411a36cba29"
+  },
+  "img/cups/sides-wide.webp": {
+   "base": "images/img/cups/sides-wide",
+   "width": 2000,
+   "height": 1250,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "0934421a2e7f5272"
+  },
+  "img/cups/sides.webp": {
+   "base": "images/img/cups/sides",
+   "width": 1205,
+   "height": 1600,
+   "widths": [
+    800,
+    1400,
+    1600
+   ],
+   "fallback": "jpg",
+   "hash": "77cc1637f7370724"
+  },
+  "img/emperor.png": {
+   "base": "images/img/emperor",
+   "width": 1510,
+   "height": 824,
+   "widths": [
+    400,
+    800,
+    1400,
+    1510
+   ],
+   "fallback": "jpg",
+   "hash": "d4f6e281fd052751"
+  },
+  "img/favs/apps.webp": {
+   "base": "images/img/favs/apps",
+   "width": 900,
+   "height": 1200,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "6f2590c8bc06d749"
+  },
+  "img/favs/chair.webp": {
+   "base": "images/img/favs/chair",
+   "width": 900,
+   "height": 1200,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "41ada60ab2c7bf4b"
+  },
+  "img/favs/cups.webp": {
+   "base": "images/img/favs/cups",
+   "width": 900,
+   "height": 1200,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "beefcdf4a4db90c2"
+  },
+  "img/favs/research.webp": {
+   "base": "images/img/favs/research",
+   "width": 900,
+   "height": 1200,
+   "widths": [
+    800,
+    1200
+   ],
+   "fallback": "jpg",
+   "hash": "613b59df6e27e97e"
+  },
+  "img/gameOfLife.jpeg": {
+   "base": "images/img/gameoflife",
+   "width": 2000,
+   "height": 1299,
+   "widths": [
+    400,
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "0691506e79effb91"
+  },
+  "img/lego.png": {
+   "base": "images/img/lego",
+   "width": 1246,
+   "height": 1252,
+   "widths": [
+    400,
+    800,
+    1252
+   ],
+   "fallback": "jpg",
+   "hash": "9f9d37aef9cfd4e8"
+  },
+  "img/lunarlander.jpg": {
+   "base": "images/img/lunarlander",
+   "width": 2000,
+   "height": 1122,
+   "widths": [
+    400,
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "7c61b84de1b17a84"
+  },
+  "img/parallax.png": {
+   "base": "images/img/parallax",
+   "width": 1244,
+   "height": 1244,
+   "widths": [
+    400,
+    800,
+    1244
+   ],
+   "fallback": "jpg",
+   "hash": "33cf419134b7a823"
+  }
+ }
+}

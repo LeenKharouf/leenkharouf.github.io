@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>participant 001–004 · leen kharouf</title>
+<meta name="description" content="four hand-painted ceramic cups, each with a brain scan and a participant number.">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+/* images: web sizes + no casual saving */
+picture{display:contents;}
+img{height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--yellow:#FFD166;
+  --orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;--warm:#F7F3EC;--paper:#EFE9DE;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--warm);color:var(--ink);overflow-x:hidden;}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.05;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2.5rem;background:rgba(247,243,236,0.88);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.nav-name{font-size:1.15rem;font-weight:700;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);text-decoration:none;opacity:0.5;transition:opacity 0.15s;}
+.nav-links a:hover{opacity:1;}
+
+main{padding:3rem 2.5rem 5rem;max-width:1280px;margin:0 auto;}
+.back{
+  font-family:'DM Mono',monospace;font-size:1rem;letter-spacing:0.03em;
+  color:var(--blue);text-decoration:none;border-bottom:1.5px solid var(--blue);padding-bottom:2px;
+}
+.back:hover{color:var(--rust);border-color:var(--rust);}
+.head{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:end;margin:2.5rem 0 3.5rem;}
+h1{font-size:clamp(3rem,7vw,6.5rem);font-weight:800;line-height:0.9;letter-spacing:-0.02em;}
+.story{
+  font-family:'DM Mono',monospace;font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.8;
+  color:rgba(42,31,26,0.78);max-width:600px;
+}
+
+.fronts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+figure{margin:0;}
+figure img{
+  width:100%;height:auto;display:block;border-radius:10px;background:var(--paper);
+  aspect-ratio:4/5;object-fit:cover;object-position:50% 78%;
+}
+.wide{margin-top:1rem;}
+.sides{margin:0 0 1rem;}
+.fronts.last{margin-top:1rem;}
+.wide img{aspect-ratio:auto;object-position:50% 50%;}
+/* edge to edge, breaking out of the page column */
+.bleed{width:100vw;margin:3.5rem 0 0 calc(50% - 50vw);}
+.bleed img{aspect-ratio:16/10;border-radius:0;object-position:50% 50%;max-height:92vh;}
+
+/* 3d cups */
+.cups-frame{
+  position:relative;width:100%;height:min(72vh,700px);
+  border-radius:18px;overflow:hidden;background:var(--paper);
+  margin-bottom:1rem;
+}
+.cups-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.8s ease;cursor:grab;}
+.cups-canvas.over-cup{cursor:pointer;}
+.cups-canvas.dragging{cursor:grabbing;}
+.cups-frame.ready .cups-canvas{opacity:1;}
+.cups-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 0.8s ease;}
+.cups-frame.ready .cups-poster{opacity:0;pointer-events:none;}
+.cups-hint{
+  position:absolute;left:0;top:0;z-index:2;pointer-events:none;
+  font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.04em;white-space:nowrap;
+  color:var(--warm);background:var(--ink);padding:0.45rem 0.8rem;border-radius:999px;
+  opacity:0;transition:opacity 0.4s ease;
+}
+.cups-hint::after{content:'';position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:2px;}
+.cups-frame.ready .cups-hint{opacity:1;}
+.cups-frame.played .cups-hint{opacity:0;}
+.hint-touch{display:none;}
+@media (hover:none){ .hint-mouse{display:none;} .hint-touch{display:inline;} }
+.cups-bar{
+  position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);z-index:2;
+  display:flex;gap:4px;padding:5px;border-radius:999px;
+  background:rgba(247,243,236,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 4px 18px rgba(42,31,26,0.1),inset 0 0 0 1px rgba(42,31,26,0.08);
+  max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;
+  opacity:0;transition:opacity 0.6s ease;
+}
+.cups-bar::-webkit-scrollbar{display:none;}
+.cups-frame.ready .cups-bar{opacity:1;}
+.cups-bar button{
+  appearance:none;border:0;background:transparent;color:var(--ink);white-space:nowrap;cursor:pointer;
+  font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.03em;
+  padding:0.6rem 0.95rem;border-radius:999px;transition:background 0.2s,color 0.2s,transform 0.12s;
+}
+.cups-bar button:hover{background:rgba(42,31,26,0.07);}
+.cups-bar button:active{transform:scale(0.96);}
+.cups-bar button.on{background:var(--ink);color:var(--warm);}
+
+.details{
+  display:flex;flex-wrap:wrap;align-items:center;gap:1rem;
+  margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(42,31,26,0.12);
+  font-family:'DM Mono',monospace;font-size:0.95rem;letter-spacing:0.04em;color:rgba(42,31,26,0.6);
+}
+.tag{
+  font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.08em;
+  padding:0.35rem 0.85rem;border-radius:999px;color:var(--warm);background:var(--green);
+}
+.foot-back{margin-top:2.5rem;}
+
+.fade-in{opacity:0;transform:translateY(14px);transition:opacity 0.6s,transform 0.6s;}
+.fade-in.vis{opacity:1;transform:none;}
+@media (prefers-reduced-motion: reduce){ .fade-in{opacity:1;transform:none;transition:none;} }
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{gap:1.2rem;}
+  main{padding:2rem 1.5rem 4rem;}
+  .head{grid-template-columns:1fr;gap:1.5rem;}
+  .fronts{grid-template-columns:repeat(2,1fr);}
+  .cups-frame{height:68vh;border-radius:14px;}
+  .bleed{margin-top:2.5rem;}
+  .bleed img{aspect-ratio:4/3;}
+}
+/* nav on phones: name on one row, the links on the row under it, so four links fit */
+.nav-name,.nav-links a{white-space:nowrap;}
+@media(max-width:560px){
+  nav{flex-wrap:wrap;row-gap:.35rem;}
+  .nav-links{gap:1rem;}
+  nav .nav-links a{font-size:.85rem;letter-spacing:.06em;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-name" href="index_6.html">leen kharouf</a>
+  <ul class="nav-links">
+    <li><a href="index_6.html#featured">work</a></li>
+    <li><a href="tiny-apps.html">tiny apps</a></li>
+    <li><a href="index_6.html#statement">about</a></li>
+    <li><a href="index_6.html#about">contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <a class="back" href="index_6.html#ch-cups">← back to work</a>
+
+  <div class="head">
+    <h1 class="fade-in">participant<br>001–004</h1>
+    <p class="story fade-in">my friend jenna is a research assistant in a psychology lab. she works with MRI machines all day and is always telling me "i have a participant!" so i made her four of her own. each cup has a brain scan i painted by hand, and a participant number on the bottom.</p>
+  </div>
+
+  <div class="cups-frame fade-in" id="cups-frame">
+    <picture><source type="image/webp" srcset="images/img/cups-poster-800.webp 800w, images/img/cups-poster-1400.webp 1400w, images/img/cups-poster-1918.webp 1918w" sizes="(max-width: 1280px) 100vw, 1200px"><img src="images/img/cups-poster-1400.jpg" srcset="images/img/cups-poster-800.jpg 800w, images/img/cups-poster-1400.jpg 1400w, images/img/cups-poster-1918.jpg 1918w" sizes="(max-width: 1280px) 100vw, 1200px" width="1918" height="620" fetchpriority="high" decoding="async" class="cups-poster" alt="four glazed cups, each painted with a brain scan" draggable="false"></picture>
+    <span class="cups-hint" id="cups-hint" aria-hidden="true"><span class="hint-mouse">drag or tap a cup to flip it</span><span class="hint-touch">tap a cup to flip it</span></span>
+    <div class="cups-bar" role="group" aria-label="arrange the cups">
+      <button type="button" data-a="row" class="on">side by side</button>
+      <button type="button" data-a="backs">on their backs</button>
+      <button type="button" data-a="stack">stacked</button>
+      <button type="button" data-a="upside">upside down</button>
+    </div>
+  </div>
+
+  <figure class="wide fade-in sides"><picture><source type="image/webp" srcset="images/img/cups/sides-wide-800.webp 800w, images/img/cups/sides-wide-1400.webp 1400w, images/img/cups/sides-wide-2000.webp 2000w" sizes="(max-width: 1280px) 100vw, 1200px"><img src="images/img/cups/sides-wide-1400.jpg" srcset="images/img/cups/sides-wide-800.jpg 800w, images/img/cups/sides-wide-1400.jpg 1400w, images/img/cups/sides-wide-2000.jpg 2000w" sizes="(max-width: 1280px) 100vw, 1200px" width="2000" height="1250" loading="lazy" decoding="async" alt="all four cups lying on their sides on a wooden table"></picture></figure>
+
+  <figure class="wide fade-in"><picture><source type="image/webp" srcset="images/img/cups/bottoms-800.webp 800w, images/img/cups/bottoms-1400.webp 1400w, images/img/cups/bottoms-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1200px"><img src="images/img/cups/bottoms-1400.jpg" srcset="images/img/cups/bottoms-800.jpg 800w, images/img/cups/bottoms-1400.jpg 1400w, images/img/cups/bottoms-1600.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1200px" width="1600" height="1205" loading="lazy" decoding="async" alt="the bottoms of all four cups in a row, lettered participant 001 to 004"></picture></figure>
+
+  <div class="fronts last">
+    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-001-800.webp 800w, images/img/cups/front-001-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-001-1200.jpg" srcset="images/img/cups/front-001-800.jpg 800w, images/img/cups/front-001-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 001: a blue speckled cup with a blue and white brain scan"></picture></figure>
+    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-002-800.webp 800w, images/img/cups/front-002-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-002-1200.jpg" srcset="images/img/cups/front-002-800.jpg 800w, images/img/cups/front-002-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 002: a glossy black cup with a red-outlined brain scan"></picture></figure>
+    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-003-800.webp 800w, images/img/cups/front-003-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-003-1200.jpg" srcset="images/img/cups/front-003-800.jpg 800w, images/img/cups/front-003-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 003: a beige cup with an orange brain scan outlined in purple"></picture></figure>
+    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-004-800.webp 800w, images/img/cups/front-004-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-004-1200.jpg" srcset="images/img/cups/front-004-800.jpg 800w, images/img/cups/front-004-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 004: a speckled olive cup with a green and teal brain scan"></picture></figure>
+  </div>
+
+  <div class="details fade-in">
+    <span>ceramic · glaze · hand-painted</span>
+    <span class="tag">made</span>
+  </div>
+
+  <div class="foot-back"><a class="back" href="index_6.html#ch-cups">← back to work</a></div>
+</main>
+
+<script>
+const io = new IntersectionObserver(es => es.forEach((e, i) => {
+  if (e.isIntersecting) { setTimeout(() => e.target.classList.add('vis'), i * 70); io.unobserve(e.target); }
+}), { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+// 3d cups at the top
+(async () => {
+  const frame = document.getElementById('cups-frame');
+  try {
+    const { mountCups } = await import('./js/cups.js');
+    const cups = await mountCups(frame, {
+      hint: document.getElementById('cups-hint'),
+      onFirstInteract: () => frame.classList.add('played')
+    });
+    frame.classList.add('ready');
+    const bar = frame.querySelector('.cups-bar');
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button[data-a]');
+      if (!b) return;
+      cups.goTo(b.dataset.a);
+      bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    });
+  } catch (err) {
+    console.warn('cups scene did not load', err);  // the still photo stays
+  }
+})();
+</script>
+<script src="js/protect-images.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>art — leen kharouf</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--mint:#D8F3DC;
+  --yellow:#FFD166;--orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;
+  --warm:#F7F3EC;--paper:#EFE9DE;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--warm);color:var(--ink);overflow-x:hidden;cursor:none;}
+*{cursor:none !important;}
+
+/* CUSTOM CURSOR */
+#cursor-dot{
+  position:fixed;pointer-events:none;z-index:99999;
+  width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:width 0.15s,height 0.15s,background 0.25s;
+  will-change:left,top;
+}
+#cursor-ring{
+  position:fixed;pointer-events:none;z-index:99998;
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid rgba(42,31,26,0.55);
+  background:transparent;
+  transform:translate(-50%,-50%);
+  transition:width 0.18s,height 0.18s,border-color 0.25s,opacity 0.2s;
+  will-change:left,top;
+}
+body.cursor-hover #cursor-dot{width:10px;height:10px;}
+body.cursor-hover #cursor-ring{width:52px;height:52px;border-color:rgba(42,31,26,0.25);}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+img{pointer-events:none;user-select:none;-webkit-user-drag:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;z-index:500;background:transparent;pointer-events:none;transition:background 0.3s;}
+nav.scrolled{background:rgba(42,31,26,0.88);backdrop-filter:blur(14px);}
+nav>*{pointer-events:all;}
+.nav-name{font-size:1.1rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:0.01em;transition:color 0.3s;}
+nav.scrolled .nav-name{color:var(--warm);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(42,31,26,0.6);text-decoration:none;letter-spacing:0.1em;transition:color 0.15s;}
+nav.scrolled .nav-links a{color:rgba(247,243,236,0.75);}
+.nav-links a:hover{color:var(--orange);}
+nav.scrolled .nav-links a:hover{color:var(--yellow);}
+.nav-links a.current{opacity:1;color:var(--ink);}
+nav.scrolled .nav-links a.current{color:var(--warm);}
+
+/* PAGE HEADER */
+.page-header{
+  min-height:55vh;background:var(--orange);
+  padding:9rem 2.5rem 4rem;border-bottom:1.5px solid rgba(42,31,26,0.12);
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.page-header::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px;mix-blend-mode:multiply;}
+.page-eyebrow{font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;color:rgba(247,243,236,0.7);margin-bottom:0.5rem;position:relative;z-index:1;}
+.page-h1{font-size:clamp(4rem,9vw,8rem);font-weight:800;line-height:0.88;letter-spacing:-0.02em;position:relative;z-index:1;color:var(--warm);}
+.page-h1 .blue{color:var(--ink);}
+.page-h1 .outline{-webkit-text-stroke:3px var(--warm);color:transparent;}
+.page-sub{font-family:'DM Mono',monospace;font-size:0.78rem;font-style:italic;color:rgba(247,243,236,0.7);line-height:1.85;margin-top:1.5rem;max-width:400px;position:relative;z-index:1;}
+
+/* MEDIUM TABS */
+.medium-nav{
+  padding:1.2rem 2.5rem;border-bottom:1.5px solid rgba(42,31,26,0.08);
+  display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;
+  position:sticky;top:0;background:rgba(247,243,236,0.94);backdrop-filter:blur(12px);z-index:100;
+}
+.mtab{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;padding:0.35rem 0.85rem;border:1px solid rgba(42,31,26,0.18);border-radius:100px;background:transparent;color:rgba(42,31,26,0.45);cursor:crosshair;transition:all 0.15s;}
+.mtab:hover,.mtab.active{background:var(--ink);color:var(--warm);border-color:var(--ink);}
+
+/* GALLERY */
+.gallery-section{padding:4rem 2.5rem;border-bottom:1px solid rgba(42,31,26,0.07);}
+.gallery-section:last-of-type{border-bottom:none;}
+.gal-header{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:0.8rem;}
+.gal-title{font-size:clamp(2rem,4vw,3.5rem);font-weight:800;line-height:1;}
+.gal-title .accent{color:var(--orange);}
+.gal-count{font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(42,31,26,0.55);letter-spacing:0.1em;font-weight:700;}
+.gal-note{font-family:'DM Mono',monospace;font-size:0.78rem;font-style:italic;color:rgba(42,31,26,0.62);line-height:1.7;margin-bottom:2.5rem;max-width:480px;}
+
+/* MASONRY */
+.masonry{columns:4;column-gap:1rem;}
+.masonry-item{break-inside:avoid;margin-bottom:1rem;border-radius:6px;overflow:hidden;position:relative;cursor:crosshair;}
+.masonry-item img{width:100%;display:block;filter:saturate(0.88) contrast(1.03);transition:transform 0.3s,filter 0.2s;}
+.masonry-item:hover img{transform:scale(1.03);filter:saturate(1.05) contrast(1.05);}
+.masonry-label{position:absolute;bottom:0;left:0;right:0;background:rgba(42,31,26,0.7);color:var(--warm);font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.08em;padding:0.45rem 0.7rem;opacity:0;transition:opacity 0.15s;backdrop-filter:blur(4px);}
+.masonry-item:hover .masonry-label{opacity:1;}
+
+/* PHOTO GRID (for even-ratio collections like film scans) */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.photo-grid .masonry-item{margin-bottom:0;}
+.photo-grid .masonry-item img{aspect-ratio:3/2;object-fit:cover;}
+@media(max-width:900px){.photo-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:400px){.photo-grid{grid-template-columns:1fr;}}
+
+/* DRAW BANNER */
+.draw-banner{
+  background:var(--green);padding:4rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+  border-top:1.5px solid rgba(42,31,26,0.1);
+}
+.draw-text h3{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:800;color:var(--warm);line-height:1;margin-bottom:0.8rem;}
+.draw-text h3 .yellow{color:var(--yellow);}
+.draw-text p{font-family:'DM Mono',monospace;font-size:1.2rem;font-style:italic;color:white;line-height:1.8;max-width:380px;}
+.draw-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 1.8rem;background:var(--warm);color:var(--ink);font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-decoration:none;border-radius:100px;border:none;cursor:crosshair;transition:background 0.15s;flex-shrink:0;}
+.draw-btn:hover{background:var(--yellow);}
+
+/* LIGHTBOX */
+#lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(42,31,26,0.92);align-items:center;justify-content:center;cursor:crosshair;backdrop-filter:blur(8px);}
+#lightbox.open{display:flex;}
+#lightbox-inner{position:relative;max-width:88vw;max-height:88vh;}
+#lightbox img{max-width:88vw;max-height:88vh;object-fit:contain;border-radius:4px;box-shadow:0 32px 80px rgba(0,0,0,0.5);pointer-events:none;}
+#lightbox-close{position:fixed;top:1.5rem;right:2rem;font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:rgba(247,243,236,0.45);cursor:crosshair;transition:color 0.15s;background:none;border:none;}
+#lightbox-close:hover{color:var(--warm);}
+#lightbox-caption{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.62rem;font-style:italic;color:rgba(247,243,236,0.4);letter-spacing:0.08em;white-space:nowrap;}
+
+/* CANVAS MODAL */
+#canvas-modal{display:none;position:fixed;inset:0;z-index:9500;background:rgba(42,31,26,0.96);flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+#canvas-modal.open{display:flex;}
+.canvas-toolbar{
+  display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;justify-content:center;
+  margin-bottom:1rem;
+  background:rgba(247,243,236,0.06);
+  padding:0.7rem 1.5rem;border-radius:100px;
+  border:1px solid rgba(247,243,236,0.1);
+}
+.canvas-toolbar label{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;color:rgba(247,243,236,0.5);}
+#brush-size{
+  width:80px;height:3px;accent-color:var(--yellow);
+  cursor:crosshair;vertical-align:middle;
+}
+#size-display{font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(247,243,236,0.4);min-width:24px;}
+.canvas-clear-btn{
+  font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;
+  padding:0.4rem 1rem;background:transparent;
+  border:1px solid rgba(247,243,236,0.2);border-radius:100px;
+  color:rgba(247,243,236,0.5);cursor:crosshair;transition:all 0.15s;
+}
+.canvas-clear-btn:hover{background:var(--rust);border-color:var(--rust);color:var(--warm);}
+.canvas-close-btn{
+  font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;
+  padding:0.4rem 1rem;background:transparent;
+  border:1px solid rgba(247,243,236,0.2);border-radius:100px;
+  color:rgba(247,243,236,0.5);cursor:crosshair;transition:all 0.15s;
+}
+.canvas-close-btn:hover{border-color:rgba(247,243,236,0.5);color:var(--warm);}
+#draw-canvas{
+  border-radius:8px;
+  cursor:crosshair;
+  display:block;
+  border:1px solid rgba(247,243,236,0.08);
+  touch-action:none;
+}
+.canvas-hint{font-family:'DM Mono',monospace;font-size:0.6rem;font-style:italic;color:rgba(247,243,236,0.2);margin-top:0.8rem;letter-spacing:0.06em;}
+
+/* FOOTER */
+footer{background:var(--blue);padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid rgba(42,31,26,0.15);}
+.foot-name{font-size:1.1rem;font-weight:800;color:var(--warm);}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(184,228,249,0.55);text-decoration:none;transition:color 0.15s;letter-spacing:0.08em;}
+.foot-links a:hover{color:var(--yellow);}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+@media(max-width:900px){.masonry{columns:3;}}
+@media(max-width:650px){.masonry{columns:2;}.page-header,.gallery-section,.medium-nav,.draw-banner{padding-left:1.5rem;padding-right:1.5rem;}footer{flex-direction:column;gap:1rem;}}
+@media(max-width:400px){.masonry{columns:1;}}
+</style>
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<nav id="art-nav">
+  <a class="nav-name" href="index.html">leen kharouf</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">about</a></li>
+    <li><a href="index.html#work">work</a></li>
+    <li><a href="art.html" class="current">art</a></li>
+    <li><a href="index.html#contact">contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow fade-in">art & sketchbooks</div>
+  <h1 class="page-h1 fade-in">the <span class="blue">wall</span></h1>
+</div>
+
+<div class="medium-nav">
+  <button class="mtab active" onclick="showMedium('all',this)">all</button>
+  <button class="mtab" onclick="showMedium('oils',this)">oils</button>
+  <button class="mtab" onclick="showMedium('watercolour',this)">watercolour</button>
+  <button class="mtab" onclick="showMedium('charcoal',this)">charcoal & pencil</button>
+  <button class="mtab" onclick="showMedium('digital',this)">digital</button>
+  <button class="mtab" onclick="showMedium('photography',this)">photography</button>
+</div>
+
+<!-- OILS -->
+<div class="gallery-section fade-in" data-medium="oils">
+  <div class="gal-header">
+    <h2 class="gal-title">oils <span class="accent">&</span> acrylics</h2>
+    <span class="gal-count">7 pieces</span>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item" onclick="openLightbox('images/art/oils/img-0657-1400.jpg','oils · 2024')">
+      <img src="images/art/oils/img-0657-1400.jpg" alt="oil painting" draggable="false">
+      <div class="masonry-label">oils · 2019</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/oils/img-0824-1400.jpg','oils · 2024')">
+      <img src="images/art/oils/img-0824-1400.jpg" alt="oil painting" draggable="false">
+      <div class="masonry-label">oils · 2021</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('Art/oils/IMG_8703.jpeg','oils · 2023')">
+      <img src="images/art/oils/dog-1400.jpg" alt="oil painting" draggable="false">
+      <div class="masonry-label">oils · 2020</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('Art/oils/razaan.jpeg','portrait · oils · 2024')">
+      <img src="images/art/oils/hand-bulb-1400.jpg" alt="portrait" draggable="false">
+      <div class="masonry-label">portrait · oils · 2019</div>
+    </div>
+  </div>
+</div>
+
+<!-- WATERCOLOUR -->
+<div class="gallery-section fade-in" data-medium="watercolour">
+  <div class="gal-header">
+    <h2 class="gal-title">water<span class="accent">colour</span></h2>
+    <span class="gal-count">4 pieces</span>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item" onclick="openLightbox('images/art/watercolour/img-0491-1400.jpg','watercolour · 2024')">
+      <img src="images/art/watercolour/img-0491-1400.jpg" alt="watercolour" draggable="false">
+      <div class="masonry-label">watercolour · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/watercolour/img-2029-1400.jpg','watercolour · 2023')">
+      <img src="images/art/watercolour/img-2029-1400.jpg" alt="watercolour" draggable="false">
+      <div class="masonry-label">watercolour · 2023</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/watercolour/img-5469-1400.jpg','watercolour · 2024')">
+      <img src="images/art/watercolour/img-5469-1400.jpg" alt="watercolour" draggable="false">
+      <div class="masonry-label">watercolour · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/watercolour/untitled-artwork-4-1400.jpg','watercolour · 2023')">
+      <img src="images/art/watercolour/untitled-artwork-4-1400.jpg" alt="watercolour" draggable="false">
+      <div class="masonry-label">watercolour · 2023</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHARCOAL -->
+<!-- <div class="gallery-section fade-in" data-medium="charcoal">
+  <div class="gal-header">
+    <h2 class="gal-title">charcoal <span class="accent">&</span> pencil</h2>
+    <span class="gal-count">5 pieces</span>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item" onclick="openLightbox('images/art/charcoals-and-pencils/razaan-1400.jpg','portrait · charcoal · 2024')">
+      <img src="images/art/charcoals-and-pencils/razaan-1400.jpg" alt="charcoal portrait" draggable="false">
+      <div class="masonry-label">portrait · charcoal · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('Art/charcoals and pencils/HAND BULB.jpeg','hand study · charcoal · 2024')">
+      <img src="Art/charcoals and pencils/HAND BULB.jpeg" alt="hand study" draggable="false">
+      <div class="masonry-label">hand study · charcoal · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('Art/charcoals and pencils/IMG_0657.jpeg','charcoal · 2023')">
+      <img src="Art/charcoals and pencils/IMG_0657.jpeg" alt="charcoal" draggable="false">
+      <div class="masonry-label">charcoal · 2023</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('Art/charcoals and pencils/IMG_0824.jpeg','pencil study · 2024')">
+      <img src="Art/charcoals and pencils/IMG_0824.jpeg" alt="pencil study" draggable="false">
+      <div class="masonry-label">pencil study · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('Art/charcoals and pencils/IMG_8703.jpeg','charcoal · 2023')">
+      <img src="Art/charcoals and pencils/IMG_8703.jpeg" alt="charcoal" draggable="false">
+      <div class="masonry-label">charcoal · 2023</div>
+    </div>
+  </div>
+</div> -->
+
+<!-- DIGITAL -->
+<div class="gallery-section fade-in" data-medium="digital">
+  <div class="gal-header">
+    <h2 class="gal-title"><span class="accent">digital</span></h2>
+    <span class="gal-count">8 pieces</span>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item" onclick="openLightbox('images/art/digital/img-0902-1400.jpg','digital · 2024')">
+      <img src="images/art/digital/img-0902-1400.jpg" alt="digital art" draggable="false">
+      <div class="masonry-label">digital · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/digital/img-0947-1400.jpg','digital · 2024')">
+      <img src="images/art/digital/img-0947-1400.jpg" alt="digital art" draggable="false">
+      <div class="masonry-label">digital · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/digital/img-0995-1400.jpg','digital · 2024')">
+      <img src="images/art/digital/img-0995-1400.jpg" alt="digital art" draggable="false">
+      <div class="masonry-label">digital · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/digital/img-1210-1400.jpg','digital · 2024')">
+      <img src="images/art/digital/img-1210-1400.jpg" alt="digital art" draggable="false">
+      <div class="masonry-label">digital · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/digital/img-1482-1400.jpg','digital · 2023')">
+      <img src="images/art/digital/img-1482-1400.jpg" alt="digital art" draggable="false">
+      <div class="masonry-label">digital · 2023</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/digital/untitled-artwork-2-1400.jpg','digital · 2024')">
+      <img src="images/art/digital/untitled-artwork-2-1400.jpg" alt="digital art" draggable="false">
+      <div class="masonry-label">digital · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('Art/Digital/Untitled_Artwork.jpeg','digital · 2024')">
+      <img src="Art/Digital/Untitled_Artwork.jpeg" alt="digital art" draggable="false">
+      <div class="masonry-label">digital · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/digital/4.background-1400.jpg','digital · 2024')">
+      <img src="images/art/digital/4.background-1400.jpg" alt="digital background" draggable="false">
+      <div class="masonry-label">digital · 2024</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTOGRAPHY -->
+<div class="gallery-section fade-in" data-medium="photography">
+  <div class="gal-header">
+    <h2 class="gal-title">photo<span class="accent">graphy</span></h2>
+    <span class="gal-count">6 pieces</span>
+  </div>
+  <div class="photo-grid">
+    <div class="masonry-item" onclick="openLightbox('images/art/photography/000087000003-1400.jpg','new york city · 2024')">
+      <img src="images/art/photography/000087000003-1400.jpg" alt="photography" draggable="false">
+      <div class="masonry-label">new york city · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/photography/000087000011-1400.jpg','new york city · 2024')">
+      <img src="images/art/photography/000087000011-1400.jpg" alt="photography" draggable="false">
+      <div class="masonry-label">new york city · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/photography/000087000012-1400.jpg','new york city · 2024')">
+      <img src="images/art/photography/000087000012-1400.jpg" alt="photography" draggable="false">
+      <div class="masonry-label">new york city · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/photography/000087000017-1400.jpg','new york city · 2024')">
+      <img src="images/art/photography/000087000017-1400.jpg" alt="photography" draggable="false">
+      <div class="masonry-label">new york city · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/photography/000087000019-1400.jpg','new york city · 2024')">
+      <img src="images/art/photography/000087000019-1400.jpg" alt="photography" draggable="false">
+      <div class="masonry-label">new york city · 2024</div>
+    </div>
+    <div class="masonry-item" onclick="openLightbox('images/art/photography/000087010006-1400.jpg','new york city · 2024')">
+      <img src="images/art/photography/000087010006-1400.jpg" alt="photography" draggable="false">
+      <div class="masonry-label">new york city · 2024</div>
+    </div>
+  </div>
+</div>
+
+<!-- DRAW BANNER -->
+<div class="draw-banner">
+  <div class="draw-text">
+    <h3>draw something<br><span class="yellow">right now.</span></h3>
+    <p>here's a blank canvas - don't worry, no one's watching...</p>
+  </div>
+  <button class="draw-btn" onclick="openCanvas()">open canvas →</button>
+</div>
+
+<footer>
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
+    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button id="lightbox-close" onclick="closeLightbox()">esc to close</button>
+  <div id="lightbox-inner">
+    <img id="lightbox-img" src="" alt="" draggable="false">
+  </div>
+  <div id="lightbox-caption"></div>
+</div>
+
+<!-- CANVAS MODAL -->
+<div id="canvas-modal">
+  <div class="canvas-toolbar">
+    <label>brush</label>
+    <input type="range" id="brush-size" min="2" max="40" value="20">
+    <span id="size-display">20</span>
+    <button class="canvas-clear-btn" onclick="clearCanvas()">clear</button>
+    <button class="canvas-close-btn" onclick="closeCanvas()">close ✕</button>
+  </div>
+  <canvas id="draw-canvas"></canvas>
+  <div class="canvas-hint">drag to draw · rainbow brush · esc to close</div>
+</div>
+
+<script>
+// no right-click on images
+document.addEventListener('contextmenu', e => { if(e.target.tagName === 'IMG') e.preventDefault(); });
+
+// fade-in
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// nav scroll
+const artNav = document.getElementById('art-nav');
+window.addEventListener('scroll', () => {
+  artNav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// medium filter
+function showMedium(med, btn) {
+  document.querySelectorAll('.mtab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-section').forEach(sec => {
+    sec.style.display = (med === 'all' || sec.dataset.medium === med) ? '' : 'none';
+  });
+}
+
+// lightbox
+function openLightbox(src, caption) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-caption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// canvas modal
+let hue = 0, painting = false, lastX = 0, lastY = 0;
+let canvasReady = false;
+
+function openCanvas() {
+  const modal = document.getElementById('canvas-modal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (!canvasReady) initCanvas();
+}
+function closeCanvas() {
+  document.getElementById('canvas-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function initCanvas() {
+  canvasReady = true;
+  const canvas = document.getElementById('draw-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const maxW = Math.min(window.innerWidth * 0.9, 900);
+    const maxH = Math.min(window.innerHeight * 0.7, 600);
+    canvas.width = maxW;
+    canvas.height = maxH;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', () => { if(canvasReady) resize(); });
+
+  const sizeSlider = document.getElementById('brush-size');
+  const sizeDisplay = document.getElementById('size-display');
+  sizeSlider.addEventListener('input', () => { sizeDisplay.textContent = sizeSlider.value; });
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    if (e.touches) {
+      return [(e.touches[0].clientX - rect.left) * scaleX, (e.touches[0].clientY - rect.top) * scaleY];
+    }
+    return [(e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY];
+  }
+
+  function draw(e) {
+    if (!painting) return;
+    e.preventDefault();
+    const [x, y] = getPos(e);
+    const size = parseInt(sizeSlider.value);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(x, y);
+    ctx.lineWidth = size;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = `hsl(${hue}, 90%, 65%)`;
+    ctx.stroke();
+    hue = (hue + 1.5) % 360;
+    [lastX, lastY] = [x, y];
+  }
+
+  canvas.addEventListener('mousedown', e => { painting = true; [lastX, lastY] = getPos(e); });
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', () => painting = false);
+  canvas.addEventListener('mouseleave', () => painting = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); painting = true; [lastX, lastY] = getPos(e); }, { passive: false });
+  canvas.addEventListener('touchmove', draw, { passive: false });
+  canvas.addEventListener('touchend', () => painting = false);
+}
+
+function clearCanvas() {
+  const canvas = document.getElementById('draw-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeLightbox();
+    closeCanvas();
+  }
+});
+
+// custom cursor
+(function(){
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  const colours = ['#1A6FBF','#E8722A','#52B788','#FFD166','#C94B2D','#B8E4F9'];
+  let ci = 0, rx = window.innerWidth/2, ry = window.innerHeight/2, mx = rx, my = ry;
+
+  dot.style.background = colours[0];
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener('click', () => { ci = (ci+1) % colours.length; dot.style.background = colours[ci]; });
+  document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
+
+  document.querySelectorAll('a,button,.masonry-item,.mtab,.draw-btn,.photo-grid .masonry-item').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  function loop() {
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+<script src="js/nav-contrast.js"></script>
+</body>
+</html>

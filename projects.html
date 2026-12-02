@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>projects — leen kharouf</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--mint:#D8F3DC;
+  --yellow:#FFD166;--orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;
+  --warm:#F7F3EC;--paper:#EFE9DE;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--warm);color:var(--ink);overflow-x:hidden;cursor:crosshair;}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+img{pointer-events:none;user-select:none;-webkit-user-drag:none;}
+
+nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;z-index:500;background:var(--green);backdrop-filter:blur(14px);pointer-events:none;}
+nav>*{pointer-events:all;}
+.nav-name{font-size:1.1rem;font-weight:800;color:var(--warm);text-decoration:none;letter-spacing:0.01em;transition:opacity 0.15s;}
+.nav-name:hover{opacity:0.7;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:1rem;color:white;text-decoration:none;letter-spacing:0.1em;transition:color 0.15s;}
+.nav-links a:hover{color:var(--yellow);}
+
+.page-header{
+  padding:9rem 2.5rem 4rem;background:var(--green);
+  border-bottom:1.5px solid rgba(247,243,236,0.07);position:relative;overflow:hidden;
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.page-eyebrow{font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.18em;color:rgba(247,243,236,0.3);margin-bottom:0.5rem;position:relative;z-index:1;}
+.page-h1{font-size:clamp(3.5rem,8vw,7.5rem);font-weight:800;line-height:0.88;letter-spacing:-0.02em;position:relative;z-index:1;color:var(--warm);}
+.page-h1 .blue{color:var(--blue);}
+.page-sub{font-family:'DM Mono',monospace;font-size:0.78rem;font-style:italic;color:rgba(247,243,236,0.35);line-height:1.85;margin-top:1.5rem;max-width:440px;position:relative;z-index:1;}
+
+.filter-bar{
+  padding:1.2rem 2.5rem;border-bottom:1.5px solid rgba(42,31,26,0.08);
+  display:flex;gap:0.6rem;flex-wrap:wrap;position:sticky;top:0;
+  background:rgba(247,243,236,0.94);backdrop-filter:blur(12px);z-index:100;
+}
+.ftab{
+  font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.12em;
+  padding:0.35rem 0.85rem;border:1px solid rgba(42,31,26,0.18);border-radius:100px;
+  background:transparent;color:rgba(42,31,26,0.45);cursor:crosshair;transition:all 0.15s;
+}
+.ftab:hover,.ftab.active{background:var(--ink);color:var(--warm);border-color:var(--ink);}
+
+.projects-section{padding:4rem 2.5rem;position:relative;}
+.cat-label{font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.2em;color: var(--blue);;margin-bottom:2rem;position:relative;z-index:1;}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative;z-index:1;margin-bottom:5rem;}
+
+.pcard{
+  border-radius:10px;overflow:hidden;border:1px solid rgba(42,31,26,0.09);
+  background:var(--paper);text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;
+  transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;cursor:crosshair;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(42,31,26,0.12);border-color:rgba(42,31,26,0.18);}
+.pcard-img{height:180px;overflow:hidden;position:relative;}
+.pcard-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(0.85) contrast(1.03);transition:transform 0.3s,filter 0.2s;}
+.pcard:hover .pcard-img img{transform:scale(1.04);filter:saturate(1) contrast(1.05);}
+.pcard-img-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;}
+.bg-blue{background:var(--blue);}.bg-sky{background:var(--sky);}.bg-green{background:var(--green);}
+.bg-orange{background:var(--orange);}.bg-rust{background:var(--rust);}.bg-yellow{background:var(--yellow);}
+.bg-mint{background:var(--mint);}
+
+.pcard-body{padding:1.3rem 1.4rem 0.5rem;}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.8rem;}
+.ptag{font-family:'DM Mono',monospace;font-size:0.54rem;letter-spacing:0.1em;padding:0.2rem 0.55rem;border:1px solid rgba(42,31,26,0.14);border-radius:100px;color:rgba(42,31,26,0.4);}
+.pcard-title{font-size:1.1rem;font-weight:700;line-height:1.15;margin-bottom:0.6rem;}
+.pcard-desc{font-family:'DM Mono',monospace;font-size:0.7rem;line-height:1.85;color:rgba(42,31,26,0.5);}
+.pcard-footer{margin-top:auto;padding:0.9rem 1.4rem;border-top:1px solid rgba(42,31,26,0.07);display:flex;align-items:center;justify-content:space-between;}
+.pcard-year{font-family:'DM Mono',monospace;font-size:0.58rem;color:rgba(42,31,26,0.28);letter-spacing:0.08em;}
+.pcard-arrow{font-size:0.9rem;color:rgba(42,31,26,0.18);transition:color 0.15s,transform 0.15s;}
+.pcard:hover .pcard-arrow{color:var(--orange);transform:translate(2px,-2px);}
+
+footer{background:var(--blue);padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid rgba(42,31,26,0.15);}
+.foot-name{font-size:1.1rem;font-weight:800;color:var(--warm);}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(184,228,249,0.55);text-decoration:none;transition:color 0.15s;letter-spacing:0.08em;}
+.foot-links a:hover{color:var(--yellow);}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.fade-in.visible{opacity:1;transform:none;}
+
+@media(max-width:900px){.projects-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.projects-grid{grid-template-columns:1fr;}.page-header,.projects-section,.filter-bar{padding-left:1.5rem;padding-right:1.5rem;}footer{flex-direction:column;gap:1rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="index.html">leen kharouf</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">about</a></li>
+    <li><a href="projects.html">projects</a></li>
+    <li><a href="art.html">art</a></li>
+    <li><a href="index.html#contact">contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-eyebrow fade-in">all projects</div>
+  <h1 class="page-h1 fade-in">featured <span class="blue">projects</span></h1>
+</div>
+
+<div class="filter-bar">
+  <button class="ftab active" onclick="filter('all',this)">all</button>
+  <button class="ftab" onclick="filter('systems',this)">systems & hardware</button>
+  <button class="ftab" onclick="filter('ml',this)">ml & ai</button>
+  <button class="ftab" onclick="filter('creative',this)">creative & interactive</button>
+  <button class="ftab" onclick="filter('design',this)">design & engineering</button>
+</div>
+
+<div class="projects-section">
+
+
+  <div class="cat-label fade-in" id="cat-creative">— creative & interactive</div>
+  <div class="projects-grid" id="grid-creative">
+
+    <a class="pcard fade-in" href="https://carnation-eyeliner-5f1.notion.site/Self-avoiding-walk-3D-77c576d10d5e4682a9a81cc86a502660?pvs=4" target="_blank" rel="noopener" data-cat="ml">
+      <div class="pcard-img"><img src="img/3dWalk.jpeg" alt="3D self-avoiding walk" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">unity</span><span class="ptag">c#</span><span class="ptag">3d</span><span class="ptag">simulation</span></div>
+        <div class="pcard-title">3d self-avoiding walk</div>
+        <div class="pcard-desc">3D simulation of a self-avoiding random walk in Unity — a polymer model from statistical physics. Beautiful when it fails.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2023</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="Parallax/parallax.html" data-cat="creative">
+      <div class="pcard-img"><img src="images/img/parallax-1244.jpg" alt="parallax" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">html/css</span><span class="ptag">javascript</span><span class="ptag">animation</span></div>
+        <div class="pcard-title">parallax</div>
+        <div class="pcard-desc">A layered parallax scrolling scene built purely with CSS and vanilla JS. An experiment in depth and motion.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2022</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="https://leen265.itch.io/emperors-new-clothes" target="_blank" rel="noopener" data-cat="creative">
+      <div class="pcard-img"><img src="images/img/emperor-1400.jpg" alt="the emperor's new clothes" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">twine</span><span class="ptag">narrative</span><span class="ptag">interactive fiction</span></div>
+        <div class="pcard-title">the emperor's new clothes</div>
+        <div class="pcard-desc">An interactive retelling of the classic fairy tale where your choices determine whose side you're really on. Built in Twine.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2024</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="https://leen265.itch.io/gameoflife" target="_blank" rel="noopener" data-cat="creative">
+      <div class="pcard-img"><img src="images/img/gameoflife-1400.jpg" alt="game of life in colour" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">p5.js</span><span class="ptag">creative coding</span><span class="ptag">cellular automata</span></div>
+        <div class="pcard-title">game of life: a life in colour</div>
+        <div class="pcard-desc">Conway's Game of Life, but each cell inherits a blended colour from its neighbours. The result is unexpectedly beautiful.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2023</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="Spanish/index.html" data-cat="design">
+      <div class="pcard-img"><img src="img/madrid_square.jpg" alt="madrid" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">documentary</span><span class="ptag">study abroad</span><span class="ptag">madrid</span></div>
+        <div class="pcard-title">spanish dossier</div>
+        <div class="pcard-desc">Journalling my experience in Spain and my progression with the language</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2024</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+  </div>
+
+  <div class="cat-label fade-in" id="cat-systems">— systems & hardware</div>
+  <div class="projects-grid" id="grid-systems">
+
+    <a class="pcard fade-in" href="LunarLander/index.html" data-cat="ml">
+      <div class="pcard-img"><img src="images/img/lunarlander-1400.jpg" alt="lunar lander RL" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">reinforcement learning</span><span class="ptag">python</span><span class="ptag">openai gym</span></div>
+        <div class="pcard-title">lunar lander</div>
+        <div class="pcard-desc">Trained a RL agent to land a spacecraft using Deep Q-Learning. Before and after training comparison included.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2024</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="ECG/index.html" data-cat="systems">
+      <div class="pcard-img"><img src="images/ecg/pcbprev-1224.jpg" alt="ECG circuit design" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">pcb</span><span class="ptag">hardware</span><span class="ptag">biomed</span></div>
+        <div class="pcard-title">ecg circuit design</div>
+        <div class="pcard-desc">Designed and fabricated a PCB-based electrocardiogram circuit — schematic, layout, and physical board.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2023</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="Engineering/M5 stack/index.html" data-cat="systems">
+      <div class="pcard-img"><img src="img/m5stack.png" alt="fall detection M5Stack" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">embedded</span><span class="ptag">m5stack</span><span class="ptag">c++</span><span class="ptag">sensors</span></div>
+        <div class="pcard-title">fall detection device</div>
+        <div class="pcard-desc">Embedded fall detection using an M5Stack and IMU sensor. Detects sudden orientation changes and triggers an alert.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2024</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="https://github.com/LeenKharouf/cacheSim" target="_blank" rel="noopener" data-cat="systems">
+      <div class="pcard-img"><img src="images/img/cache-600.jpg" alt="cache simulator" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">c++</span><span class="ptag">systems</span><span class="ptag">architecture</span></div>
+        <div class="pcard-title">cache simulator</div>
+        <div class="pcard-desc">Simulates cache memory hierarchy in C++. Configurable associativity, replacement policies, and write strategies.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2024</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="https://drive.google.com/file/d/1WmbATi2RjhX6P3ns7bTPRXXEekUx0nl5/view?usp=sharing" target="_blank" rel="noopener" data-cat="systems">
+      <div class="pcard-img"><img src="img/embedded.png" alt="embedded messenger" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">arduino</span><span class="ptag">c++</span><span class="ptag">serial</span></div>
+        <div class="pcard-title">embedded messenger</div>
+        <div class="pcard-desc">Arduino-based two-way messaging device using serial communication. Physical buttons encode and transmit messages in real time.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2023</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+    <a class="pcard fade-in" href="https://github.com/LeenKharouf/Flight.git" target="_blank" rel="noopener" data-cat="systems">
+      <div class="pcard-img"><img src="img/flight.png" alt="flight reservation system" draggable="false"></div>
+      <div class="pcard-body">
+        <div class="pcard-tags"><span class="ptag">c++</span><span class="ptag">data structures</span><span class="ptag">oop</span></div>
+        <div class="pcard-title">flight reservation system</div>
+        <div class="pcard-desc">Full flight booking system with seat management, passenger records, and search — custom data structures in C++.</div>
+      </div>
+      <div class="pcard-footer"><span class="pcard-year">2023</span><span class="pcard-arrow">↗</span></div>
+    </a>
+
+  </div>
+
+
+</div>
+
+<footer>
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
+    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('contextmenu', e => { if(e.target.tagName === 'IMG') e.preventDefault(); });
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+function filter(cat, btn) {
+  document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cats = ['systems','ml','creative','design'];
+  cats.forEach(c => {
+    const show = cat === 'all' || cat === c;
+    document.getElementById('cat-' + c).style.display = show ? '' : 'none';
+    document.getElementById('grid-' + c).style.display = show ? '' : 'none';
+  });
+}
+</script>
+<script src="js/nav-contrast.js"></script>
+</body>
+</html>

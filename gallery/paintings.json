@@ -1,0 +1,404 @@
+[
+  {
+    "id": "p01",
+    "slot": 2,
+    "image": "Art/oils/IMG_0657.jpeg",
+    "pixels": [
+      1409,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "oil",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/oils/img-0657"
+  },
+  {
+    "id": "p02",
+    "slot": 1,
+    "image": "Art/oils/IMG_0824.jpeg",
+    "pixels": [
+      1500,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "oil",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/oils/img-0824"
+  },
+  {
+    "id": "p03",
+    "slot": 5,
+    "image": "Art/oils/dog.jpeg",
+    "pixels": [
+      1493,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "oil",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/oils/dog"
+  },
+  {
+    "id": "p04",
+    "slot": 3,
+    "image": "Art/oils/HAND BULB.jpeg",
+    "pixels": [
+      1559,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "oil",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/oils/hand-bulb"
+  },
+  {
+    "id": "p05",
+    "slot": 10,
+    "image": "Art/Watercolour/IMG_0491.jpeg",
+    "pixels": [
+      1500,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "watercolour",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/watercolour/img-0491"
+  },
+  {
+    "id": "p06",
+    "slot": 4,
+    "image": "Art/Watercolour/IMG_2029.jpeg",
+    "pixels": [
+      2000,
+      1493
+    ],
+    "title": "",
+    "year": "",
+    "medium": "watercolour",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/watercolour/img-2029"
+  },
+  {
+    "id": "p07",
+    "slot": 9,
+    "image": "Art/Watercolour/IMG_5469.jpeg",
+    "pixels": [
+      1411,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "watercolour",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/watercolour/img-5469"
+  },
+  {
+    "id": "p08",
+    "slot": 8,
+    "image": "Art/Watercolour/Untitled_Artwork 4.jpg",
+    "pixels": [
+      1499,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "watercolour",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/watercolour/untitled-artwork-4"
+  },
+  {
+    "id": "p09",
+    "slot": 6,
+    "image": "Art/charcoals and pencils/razaan.jpeg",
+    "pixels": [
+      1301,
+      1792
+    ],
+    "title": "",
+    "year": "",
+    "medium": "charcoal",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/charcoals-and-pencils/razaan"
+  },
+  {
+    "id": "p10",
+    "slot": 7,
+    "image": "Art/charcoals and pencils/Untitled_Artwork 4.jpg",
+    "pixels": [
+      1450,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "charcoal",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/charcoals-and-pencils/untitled-artwork-4"
+  },
+  {
+    "id": "p11",
+    "slot": null,
+    "image": "Art/Digital/IMG_0902.jpeg",
+    "pixels": [
+      1448,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/img-0902"
+  },
+  {
+    "id": "p12",
+    "slot": null,
+    "image": "Art/Digital/IMG_0947.jpeg",
+    "pixels": [
+      1448,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/img-0947"
+  },
+  {
+    "id": "p13",
+    "slot": null,
+    "image": "Art/Digital/IMG_0995.jpeg",
+    "pixels": [
+      1448,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/img-0995"
+  },
+  {
+    "id": "p14",
+    "slot": null,
+    "image": "Art/Digital/IMG_1210.jpeg",
+    "pixels": [
+      1448,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/img-1210"
+  },
+  {
+    "id": "p15",
+    "slot": null,
+    "image": "Art/Digital/IMG_1482.jpeg",
+    "pixels": [
+      1434,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/img-1482"
+  },
+  {
+    "id": "p16",
+    "slot": null,
+    "image": "Art/Digital/Untitled_Artwork-2.jpeg",
+    "pixels": [
+      1448,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/untitled-artwork-2"
+  },
+  {
+    "id": "p17",
+    "slot": null,
+    "image": "Art/Digital/4.background.jpg",
+    "pixels": [
+      2400,
+      1786
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/4.background"
+  },
+  {
+    "id": "p18",
+    "slot": null,
+    "image": "Art/photography/000087000003.jpg",
+    "pixels": [
+      2400,
+      1591
+    ],
+    "title": "",
+    "year": "",
+    "medium": "photograph",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/photography/000087000003"
+  },
+  {
+    "id": "p19",
+    "slot": null,
+    "image": "Art/photography/000087000011.jpg",
+    "pixels": [
+      2400,
+      1591
+    ],
+    "title": "",
+    "year": "",
+    "medium": "photograph",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/photography/000087000011"
+  },
+  {
+    "id": "p20",
+    "slot": null,
+    "image": "Art/photography/000087000012.jpg",
+    "pixels": [
+      2400,
+      1591
+    ],
+    "title": "",
+    "year": "",
+    "medium": "photograph",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/photography/000087000012"
+  },
+  {
+    "id": "p21",
+    "slot": null,
+    "image": "Art/photography/000087000017.jpg",
+    "pixels": [
+      2400,
+      1591
+    ],
+    "title": "",
+    "year": "",
+    "medium": "photograph",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/photography/000087000017"
+  },
+  {
+    "id": "p22",
+    "slot": null,
+    "image": "Art/photography/000087000019.jpg",
+    "pixels": [
+      2400,
+      1591
+    ],
+    "title": "",
+    "year": "",
+    "medium": "photograph",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/photography/000087000019"
+  },
+  {
+    "id": "p23",
+    "slot": null,
+    "image": "Art/photography/000087010006.jpg",
+    "pixels": [
+      2400,
+      1591
+    ],
+    "title": "",
+    "year": "",
+    "medium": "photograph",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/photography/000087010006"
+  },
+  {
+    "id": "p24",
+    "slot": 11,
+    "image": "Art/Watercolour/arrak.jpg",
+    "pixels": [
+      1500,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "watercolour",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/watercolour/arrak"
+  },
+  {
+    "id": "screen-parallax",
+    "slot": 16,
+    "type": "screen",
+    "image": "img/parallax.png",
+    "opens": "Parallax/parallax.html",
+    "title": "parallax",
+    "year": "2023",
+    "medium": "interactive · javascript · procreate",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "pixels": [
+      1244,
+      1244
+    ],
+    "web": "images/img/parallax"
+  }
+]

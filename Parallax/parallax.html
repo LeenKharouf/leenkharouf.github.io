@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>parallax — leen kharouf</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--mint:#D8F3DC;
+  --yellow:#FFD166;--orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;
+  --warm:#F7F3EC;--paper:#EFE9DE;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--warm);color:var(--ink);overflow-x:hidden;cursor:none;}
+*{cursor:none !important;}
+
+/* GRAIN */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+
+/* CUSTOM CURSOR */
+#cursor-dot{
+  position:fixed;pointer-events:none;z-index:99999;
+  width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:width 0.15s,height 0.15s,background 0.25s;
+  will-change:left,top;
+  background:#1A6FBF;
+}
+#cursor-ring{
+  position:fixed;pointer-events:none;z-index:99998;
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid rgba(42,31,26,0.55);
+  background:transparent;
+  transform:translate(-50%,-50%);
+  transition:width 0.18s,height 0.18s,border-color 0.25s,opacity 0.2s;
+  will-change:left,top;
+}
+body.cursor-hover #cursor-dot{width:10px;height:10px;}
+body.cursor-hover #cursor-ring{width:52px;height:52px;border-color:rgba(42,31,26,0.25);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2.5rem;z-index:500;
+  background:transparent;pointer-events:none;
+  transition:background 0.3s;
+}
+nav.scrolled{background:rgba(42,31,26,0.88);backdrop-filter:blur(14px);}
+nav>*{pointer-events:all;}
+.nav-name{font-size:1.1rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:0.01em;transition:color 0.3s;}
+nav.scrolled .nav-name{color:var(--warm);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(42,31,26,0.6);text-decoration:none;letter-spacing:0.1em;transition:color 0.15s;}
+nav.scrolled .nav-links a{color:rgba(247,243,236,0.75);}
+.nav-links a:hover{color:var(--orange);}
+
+/* PAGE HEADER */
+.page-header{
+  min-height:55vh;background:var(--sky);
+  padding:9rem 2.5rem 4rem;
+  border-bottom:1.5px solid rgba(42,31,26,0.12);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.page-eyebrow{
+  font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.5);margin-bottom:0.6rem;position:relative;z-index:1;
+}
+.page-h1{
+  font-size:clamp(4rem,9vw,8rem);font-weight:800;line-height:0.88;
+  letter-spacing:-0.02em;position:relative;z-index:1;color:var(--ink);
+}
+.page-h1 .outline{-webkit-text-stroke:3px var(--ink);color:transparent;}
+.page-tags{
+  display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.8rem;position:relative;z-index:1;
+}
+.tag{
+  font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;
+  padding:0.3rem 0.8rem;border-radius:3px;
+  border:1px solid rgba(42,31,26,0.2);color:rgba(42,31,26,0.55);
+}
+
+/* MAIN CONTENT */
+.project-body{
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  gap:5rem;
+  padding:5rem 2.5rem;
+  align-items:start;
+  border-bottom:1.5px solid rgba(42,31,26,0.08);
+  position:relative;
+}
+.project-body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+
+/* LEFT: text */
+.project-info{position:relative;z-index:1;position:sticky;top:6rem;}
+.section-label{
+  font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.35);margin-bottom:2rem;
+}
+.project-info h2{
+  font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;line-height:1;
+  margin-bottom:1.4rem;
+}
+.project-info h2 em{color:var(--blue);font-style:italic;}
+.project-info p{
+  font-family:'DM Mono',monospace;font-size:1rem;line-height:1.9;
+  color:rgba(42,31,26,0.58);margin-bottom:1rem;font-style:italic;
+}
+.how-label{
+  font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.14em;
+  color:rgba(42,31,26,0.35);margin-top:2rem;margin-bottom:0.5rem;
+}
+.how-steps{list-style:none;padding:0;}
+.how-steps li{
+  font-family:'DM Mono',monospace;font-size:1rem;
+  color:rgba(42,31,26,0.55);padding:0.55rem 0;
+  border-bottom:1px solid rgba(42,31,26,0.07);
+  display:flex;align-items:baseline;gap:0.6rem;
+}
+.how-steps li::before{content:'→';color:var(--blue);flex-shrink:0;}
+
+/* RIGHT: canvas */
+.project-canvas{position:relative;z-index:1;}
+.canvas-wrap{
+  position:relative;
+  border-radius:6px;overflow:hidden;
+  border:1px solid rgba(42,31,26,0.1);
+  box-shadow:0 20px 60px rgba(42,31,26,0.1);
+}
+#canvas{
+  display:block;width:100%;height:auto;
+}
+.loading-screen{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--paper);
+  font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;
+  color:rgba(42,31,26,0.4);
+  transition:opacity 0.5s;
+}
+.loading-screen.hidden{opacity:0;pointer-events:none;}
+.canvas-hint{
+  font-family:'DM Mono',monospace;font-size:0.62rem;font-style:italic;
+  color:rgba(42,31,26,0.35);letter-spacing:0.06em;
+  margin-top:0.8rem;text-align:center;
+}
+
+/* BACKGROUND SECTION */
+.project-background{
+  background:var(--paper);
+  padding:5rem 2.5rem;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:5rem;
+  border-bottom:1.5px solid rgba(42,31,26,0.08);
+  position:relative;
+}
+.project-background::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.bg-label{
+  font-family:'DM Mono',monospace;font-size:1rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.35);position:relative;z-index:1;padding-top:0.4rem;
+}
+.bg-text{position:relative;z-index:1;}
+.bg-text h3{
+  font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:800;
+  line-height:1;margin-bottom:1.4rem;
+}
+.bg-text h3 em{color:var(--orange);font-style:italic;}
+.bg-text p{
+  font-family:'DM Mono',monospace;font-size:1rem;
+  line-height:1.9;color:rgba(42,31,26,0.58);
+  margin-bottom:0.9rem;font-style:italic;
+}
+
+/* FOOTER */
+footer{
+  background:var(--blue);
+  padding:1.8rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1.5px solid rgba(42,31,26,0.15);
+}
+.foot-name{font-size:1.2rem;font-weight:700;color:var(--warm);}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{
+  font-family:'DM Mono',monospace;font-size:0.62rem;
+  color:rgba(184,228,249,0.55);text-decoration:none;
+  transition:color 0.15s;letter-spacing:0.08em;
+}
+.foot-links a:hover{color:var(--yellow);}
+
+.fade-in{opacity:0;transform:translateY(14px);transition:opacity 0.5s,transform 0.5s;}
+.fade-in.vis{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  .project-body{grid-template-columns:1fr;gap:3rem;}
+  .project-info{position:static;}
+  .project-background{grid-template-columns:1fr;gap:2rem;}
+  nav{padding:1rem 1.5rem;}
+}
+@media(max-width:540px){
+  .page-header,.project-body,.project-background{padding-left:1.5rem;padding-right:1.5rem;}
+  footer{flex-direction:column;gap:1rem;}
+}
+</style>
+</head>
+<body>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<nav id="proj-nav">
+  <a class="nav-name" href="../index.html">leen kharouf</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#statement">about</a></li>
+    <li><a href="../index.html#work">work</a></li>
+    <li><a href="../art.html">art</a></li>
+    <li><a href="../index.html#about">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow fade-in">interactive art · javascript · procreate</div>
+  <h1 class="page-h1 fade-in">parallax<br><span class="outline">effect.</span></h1>
+  <div class="page-tags fade-in">
+    <span class="tag">canvas api</span>
+    <span class="tag">javascript</span>
+    <span class="tag">procreate</span>
+    <span class="tag">2023</span>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="project-body">
+  <div class="project-info fade-in">
+    <div class="section-label">the project</div>
+    <h2>layers that <em>move</em> with you.</h2>
+    <p>An illustration painted in Procreate, split into depth layers and brought to life in the browser. Drag or tilt to explore the 3D parallax effect — each layer responds at a different speed.</p>
+    <p>On mobile, the gyroscope drives the movement. On desktop, click and drag.</p>
+
+    <div class="how-label">how it works</div>
+    <ul class="how-steps">
+      <li>Illustrated in Procreate using separate depth layers</li>
+      <li>Each layer exported as a PNG with transparency</li>
+      <li>Canvas API composites layers at runtime</li>
+      <li>Mouse / touch offset mapped to per-layer parallax speed via z-index</li>
+      <li>Gyroscope events drive motion on mobile</li>
+    </ul>
+  </div>
+
+  <div class="project-canvas fade-in">
+    <div class="canvas-wrap">
+      <canvas id="canvas" width="900" height="1200"></canvas>
+      <div class="loading-screen" id="loading">loading layers…</div>
+    </div>
+    <p class="canvas-hint">click & drag to explore · tilt on mobile</p>
+  </div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="project-background">
+  <div class="bg-label fade-in">background</div>
+  <div class="bg-text fade-in">
+    <h3>art meets <em>engineering.</em></h3>
+    <p>This project was my first attempt at closing that gap between my art practice and my technical skills.</p>
+    <p>The parallax effect felt like the right bridge: it's rooted in perception and physics, but expressed through colour and illustration. The result is something you can touch, not just look at.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="../index.html">home</a>
+    <a href="../art.html">art</a>
+    <a href="mailto:leenkharouf@nyu.edu" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+
+<script src="../main.js"></script>
+<script>
+// nav scroll
+const nav = document.getElementById('proj-nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+// fade-in
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(() => e.target.classList.add('vis'), i*80); });
+}, {threshold:0.05});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// custom cursor
+(function(){
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  const colours = ['#1A6FBF','#E8722A','#52B788','#FFD166','#C94B2D','#B8E4F9'];
+  let ci = 0, rx = window.innerWidth/2, ry = window.innerHeight/2, mx = rx, my = ry;
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener('click', () => { ci = (ci+1) % colours.length; dot.style.background = colours[ci]; });
+  document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
+
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  function loop() {
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+<script src="../js/nav-contrast.js"></script>
+</body>
+</html>

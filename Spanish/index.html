@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dossier de idiomas — leen kharouf</title>
+<link rel="icon" type="image/x-icon" href="../img/LK_logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--mint:#D8F3DC;
+  --yellow:#FFD166;--orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;
+  --warm:#F7F3EC;--paper:#EFE9DE;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Raleway',sans-serif;background:var(--warm);color:var(--ink);overflow-x:hidden;cursor:none;}
+*{cursor:none !important;}
+
+/* GRAIN */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+
+/* CUSTOM CURSOR */
+#cursor-dot{
+  position:fixed;pointer-events:none;z-index:99999;
+  width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:width 0.15s,height 0.15s,background 0.25s;
+  will-change:left,top;background:#1A6FBF;
+}
+#cursor-ring{
+  position:fixed;pointer-events:none;z-index:99998;
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid rgba(42,31,26,0.55);background:transparent;
+  transform:translate(-50%,-50%);
+  transition:width 0.18s,height 0.18s,border-color 0.25s,opacity 0.2s;
+  will-change:left,top;
+}
+body.cursor-hover #cursor-dot{width:10px;height:10px;}
+body.cursor-hover #cursor-ring{width:52px;height:52px;border-color:rgba(42,31,26,0.25);}
+
+img{user-select:none;-webkit-user-drag:none;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2.5rem;z-index:500;
+  background:transparent;pointer-events:none;transition:background 0.3s;
+}
+nav.scrolled{background:rgba(42,31,26,0.88);backdrop-filter:blur(14px);}
+nav>*{pointer-events:all;}
+.nav-name{font-size:1.1rem;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:0.01em;transition:color 0.3s;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'DM Mono',monospace;font-size:1rem;color:rgba(42,31,26,0.6);text-decoration:none;letter-spacing:0.1em;transition:color 0.15s;}
+.nav-links a:hover{color:var(--orange);}
+
+/* PAGE HEADER */
+.page-header{
+  min-height:55vh;background:var(--yellow);
+  padding:9rem 2.5rem 4rem;
+  border-bottom:1.5px solid rgba(42,31,26,0.12);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.page-eyebrow{
+  font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.5);margin-bottom:0.6rem;position:relative;z-index:1;
+}
+.page-h1{
+  font-size:clamp(3.4rem,8vw,7rem);font-weight:800;line-height:0.88;
+  letter-spacing:-0.02em;position:relative;z-index:1;color:var(--ink);
+}
+.page-h1 .outline{-webkit-text-stroke:3px var(--ink);color:transparent;}
+.page-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1.8rem;position:relative;z-index:1;}
+.tag{
+  font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;
+  padding:0.3rem 0.8rem;border-radius:3px;
+  border:1px solid rgba(42,31,26,0.25);color:rgba(42,31,26,0.6);
+}
+
+/* INTRO */
+.project-body{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;
+  padding:5rem 2.5rem;align-items:start;
+  border-bottom:1.5px solid rgba(42,31,26,0.08);position:relative;
+}
+.project-body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.project-info{position:relative;z-index:1;position:sticky;top:6rem;}
+.section-label{
+  font-family:'DM Mono',monospace;font-size:0.8rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.35);margin-bottom:2rem;
+}
+.project-info h2{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;line-height:1;margin-bottom:1.4rem;}
+.project-info h2 em{color:var(--blue);font-style:italic;}
+.project-info p{
+  font-family:'DM Mono',monospace;font-size:1rem;line-height:1.9;
+  color:rgba(42,31,26,0.58);margin-bottom:1rem;font-style:italic;
+}
+.lang-switch{
+  display:inline-block;margin-top:0.5rem;
+  font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;
+  color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:1px;
+}
+.lang-switch:hover{color:var(--rust);border-color:var(--rust);}
+.project-media{position:relative;z-index:1;}
+.media-frame{
+  position:relative;border-radius:6px;overflow:hidden;
+  border:1px solid rgba(42,31,26,0.1);box-shadow:0 20px 60px rgba(42,31,26,0.1);
+}
+.media-frame img{display:block;width:100%;height:auto;filter:saturate(0.9) contrast(1.03);}
+.media-hint{
+  font-family:'DM Mono',monospace;font-size:0.62rem;font-style:italic;
+  color:rgba(42,31,26,0.35);letter-spacing:0.06em;margin-top:0.8rem;text-align:center;
+}
+
+/* HIGHLIGHT CARDS */
+.cards-section{padding:5rem 2.5rem;background:var(--paper);position:relative;border-bottom:1.5px solid rgba(42,31,26,0.08);}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative;z-index:1;}
+.dcard{
+  border-radius:10px;overflow:hidden;border:1px solid rgba(42,31,26,0.09);
+  background:var(--warm);display:flex;flex-direction:column;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(42,31,26,0.12);}
+.dcard-img{height:190px;overflow:hidden;}
+.dcard-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(0.88) contrast(1.03);transition:transform 0.3s;}
+.dcard:hover .dcard-img img{transform:scale(1.04);}
+.dcard-body{padding:1.4rem;display:flex;flex-direction:column;gap:0.7rem;flex:1;}
+.dcard-title{font-size:1.05rem;font-weight:800;letter-spacing:0.02em;}
+.dcard-desc{font-family:'DM Mono',monospace;font-size:0.72rem;line-height:1.85;color:rgba(42,31,26,0.5);}
+.btn{
+  display:inline-flex;align-items:center;gap:0.4rem;align-self:flex-start;margin-top:auto;
+  padding:0.65rem 1.3rem;background:var(--ink);color:var(--warm);
+  font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;
+  text-decoration:none;border-radius:3px;border:none;transition:background 0.15s;
+}
+.btn:hover{background:var(--blue);}
+
+/* TRIP BANNER */
+.trip-section{
+  padding:5rem 2.5rem;display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;
+  align-items:start;border-bottom:1.5px solid rgba(42,31,26,0.08);position:relative;
+}
+
+/* GALLERIES */
+.gallery-section{padding:4.5rem 2.5rem;position:relative;}
+.gallery-section.alt{background:var(--paper);}
+.gal-header{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:2.5rem;position:relative;z-index:1;}
+.gal-title{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;line-height:1;}
+.gal-title .accent{color:var(--blue);}
+.gal-count{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;color:rgba(42,31,26,0.35);}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;position:relative;z-index:1;}
+.photo-grid.three{grid-template-columns:repeat(3,1fr);}
+.pitem{
+  position:relative;border-radius:8px;overflow:hidden;
+  border:1px solid rgba(42,31,26,0.09);background:var(--warm);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.pitem:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(42,31,26,0.12);}
+.pitem img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:saturate(0.9) contrast(1.03);}
+.pitem-cap{
+  font-family:'DM Mono',monospace;font-size:0.66rem;letter-spacing:0.06em;
+  color:rgba(42,31,26,0.5);padding:0.8rem 1rem;border-top:1px solid rgba(42,31,26,0.07);
+}
+
+/* LIGHTBOX (video + photos) */
+#lightbox{
+  position:fixed;inset:0;z-index:9999;background:rgba(42,31,26,0.94);
+  display:none;align-items:center;justify-content:center;padding:3rem;
+}
+#lightbox.open{display:flex;}
+#lightbox video,#lightbox img{max-width:92vw;max-height:82vh;border-radius:4px;}
+#lightbox-close{
+  position:fixed;top:1.6rem;right:2rem;font-family:'DM Mono',monospace;
+  font-size:0.8rem;letter-spacing:0.12em;color:rgba(247,243,236,0.7);
+  background:none;border:none;
+}
+#lightbox-caption{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-family:'DM Mono',monospace;font-size:0.66rem;font-style:italic;
+  color:rgba(247,243,236,0.45);letter-spacing:0.08em;
+}
+
+/* FOOTER */
+footer{
+  background:var(--blue);padding:1.8rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1.5px solid rgba(42,31,26,0.15);
+}
+.foot-name{font-size:1.2rem;font-weight:700;color:var(--warm);}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{
+  font-family:'DM Mono',monospace;font-size:0.62rem;
+  color:rgba(184,228,249,0.55);text-decoration:none;
+  transition:color 0.15s;letter-spacing:0.08em;
+}
+.foot-links a:hover{color:var(--yellow);}
+
+.fade-in{opacity:0;transform:translateY(14px);transition:opacity 0.5s,transform 0.5s;}
+.fade-in.vis{opacity:1;transform:none;}
+
+@media(max-width:900px){
+  .project-body,.trip-section{grid-template-columns:1fr;gap:3rem;}
+  .project-info{position:static;}
+  .cards-grid{grid-template-columns:1fr;}
+  .photo-grid,.photo-grid.three{grid-template-columns:repeat(2,1fr);}
+  nav{padding:1rem 1.5rem;}
+}
+@media(max-width:540px){
+  .page-header,.project-body,.trip-section,.cards-section,.gallery-section{padding-left:1.5rem;padding-right:1.5rem;}
+  .photo-grid,.photo-grid.three{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1rem;}
+}
+</style>
+</head>
+<body>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<nav id="proj-nav">
+  <a class="nav-name" href="../index.html">leen kharouf</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#statement">about</a></li>
+    <li><a href="../projects.html">projects</a></li>
+    <li><a href="../art.html">art</a></li>
+    <li><a href="../index.html#about">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="page-eyebrow fade-in">dossier de idiomas · español · nyuad</div>
+  <h1 class="page-h1 fade-in">dossier de<br><span class="outline">español.</span></h1>
+  <div class="page-tags fade-in"><span class="tag">madrid</span><span class="tag">granada</span><span class="tag">toledo</span><span class="tag">mayo 2023</span></div>
+</div>
+
+<!-- INTRO -->
+<div class="project-body">
+  <div class="project-info fade-in">
+    <div class="section-label">bienvenidos</div>
+    <h2>hola, ¡bienvenidos a mi <em>dossier</em> de español!</h2>
+    <p>Esto es un resumen de mi viaje con el idioma español, es una parte importante de quien soy. Aunque quizás no sea muy hábil todavía, disfruto mucho aprendiendo nuevos idiomas.</p>
+    <p>Tenga un buen dia,<br>Leen</p>
+    <a class="lang-switch" href="index_english.html">(click here if you have no idea what this says)</a>
+  </div>
+  <div class="project-media fade-in">
+    <div class="media-frame">
+      <img src="../img/madrid_square.jpg" alt="madrid" draggable="false">
+    </div>
+    <p class="media-hint">madrid</p>
+  </div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<div class="cards-section">
+  <div class="cards-grid">
+    <div class="dcard fade-in">
+      <div class="dcard-img"><img src="../img/arte.jpeg" alt="arte callejero" draggable="false"></div>
+      <div class="dcard-body">
+        <div class="dcard-title">ARTE CALLEJERO</div>
+        <div class="dcard-desc">¡Mira mi presentación oral sobre el Arte Urbano!</div>
+        <button class="btn" onclick="openVideo()">haz clic para ver</button>
+      </div>
+    </div>
+    <div class="dcard fade-in">
+      <div class="dcard-img"><img src="../img/passport.jpg" alt="pasaporte de idiomas" draggable="false"></div>
+      <div class="dcard-body">
+        <div class="dcard-title">PASAPORTE DE IDIOMAS</div>
+        <div class="dcard-desc">Revisa mi pasaporte lingüístico actualizado</div>
+        <a class="btn" href="NYUAD Language Passport .pdf" target="_blank" rel="noopener">abrir pasaporte ↗</a>
+      </div>
+    </div>
+    <div class="dcard fade-in">
+      <div class="dcard-img"><img src="../img/reflection.png" alt="reflexión final" draggable="false"></div>
+      <div class="dcard-body">
+        <div class="dcard-title">REFLEXIÓN FINAL</div>
+        <div class="dcard-desc">Lee acerca de mi trayecto con el idioma español (elementary spanish 2)</div>
+        <a class="btn" href="Reflexión_Final.pdf" target="_blank" rel="noopener">leer aquí ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRIP -->
+<div class="trip-section">
+  <div class="project-info fade-in">
+    <div class="section-label">mayo 2023</div>
+    <h2>¡un viaje a <em>españa</em>!</h2>
+    <p>¡Hola! Escribiendo desde Madrid, solo quiero decir que los españoles hablan rápido, muy rápido. Pero es increíble poder comunicarse y poner en práctica todo lo que he aprendido — ¿quién iba a pensar que realmente necesitaría saber cómo negociar en una tienda o comprar ajo en un supermercado...</p>
+    <p>¡Mira algunos de mis recuerdos abajo!</p>
+    <a class="lang-switch" href="index_english.html">(click here if you have no idea what this says)</a>
+  </div>
+  <div class="project-media fade-in">
+    <div class="media-frame">
+      <img src="granada.png" alt="granada" draggable="false">
+    </div>
+    <p class="media-hint">granada</p>
+  </div>
+</div>
+
+<div class="gallery-section">
+  <div class="gal-header fade-in">
+    <h2 class="gal-title">madrid</h2>
+    <span class="gal-count">4 recuerdos</span>
+  </div>
+<div class="photo-grid fade-in">
+  <div class="pitem" onclick="openPhoto('subway.JPEG','arte mural: el metro')">
+    <img src="subway.JPEG" alt="arte mural: el metro" draggable="false">
+    <div class="pitem-cap">arte mural: el metro</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('IMG_3955.png','encuentro con palomas')">
+    <img src="IMG_3955.png" alt="encuentro con palomas" draggable="false">
+    <div class="pitem-cap">encuentro con palomas</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('IMG_0266.png','pantalones en balcones!')">
+    <img src="IMG_0266.png" alt="pantalones en balcones!" draggable="false">
+    <div class="pitem-cap">pantalones en balcones!</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('IMG_9675.png','haciendo la colada')">
+    <img src="IMG_9675.png" alt="haciendo la colada" draggable="false">
+    <div class="pitem-cap">haciendo la colada</div>
+  </div>
+</div>
+</div>
+<div class="gallery-section alt">
+  <div class="gal-header fade-in">
+    <h2 class="gal-title">cosas que <span class="accent">comí</span></h2>
+    <span class="gal-count">4 platos</span>
+  </div>
+<div class="photo-grid fade-in">
+  <div class="pitem" onclick="openPhoto('IMG_9597.png','bocadillos de calamares')">
+    <img src="IMG_9597.png" alt="bocadillos de calamares" draggable="false">
+    <div class="pitem-cap">bocadillos de calamares</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('IMG_9931.png','pizza')">
+    <img src="IMG_9931.png" alt="pizza" draggable="false">
+    <div class="pitem-cap">pizza</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('pickled.png','gildas (mariscos en vinagre)')">
+    <img src="pickled.png" alt="gildas (mariscos en vinagre)" draggable="false">
+    <div class="pitem-cap">gildas (mariscos en vinagre)</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('atun.png','empanadas de atún')">
+    <img src="atun.png" alt="empanadas de atún" draggable="false">
+    <div class="pitem-cap">empanadas de atún</div>
+  </div>
+</div>
+</div>
+<div class="gallery-section">
+  <div class="gal-header fade-in">
+    <h2 class="gal-title">granada y el <span class="accent">palacio de la alhambra</span></h2>
+    <span class="gal-count">4 recuerdos</span>
+  </div>
+<div class="photo-grid fade-in">
+  <div class="pitem" onclick="openPhoto('IMG_0317.png','salas antiguas en el palacio de la Alhambra')">
+    <img src="IMG_0317.png" alt="salas antiguas en el palacio de la Alhambra" draggable="false">
+    <div class="pitem-cap">salas antiguas en el palacio de la Alhambra</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('IMG_0323.png','vista desde el palacio')">
+    <img src="IMG_0323.png" alt="vista desde el palacio" draggable="false">
+    <div class="pitem-cap">vista desde el palacio</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('IMG_0369.png','caligrafía islámica')">
+    <img src="IMG_0369.png" alt="caligrafía islámica" draggable="false">
+    <div class="pitem-cap">caligrafía islámica</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('green.png','jardín del palacio')">
+    <img src="green.png" alt="jardín del palacio" draggable="false">
+    <div class="pitem-cap">jardín del palacio</div>
+  </div>
+</div>
+</div>
+<div class="gallery-section alt">
+  <div class="gal-header fade-in">
+    <h2 class="gal-title">¡toledo<span class="accent">!</span></h2>
+    <span class="gal-count">3 recuerdos</span>
+  </div>
+<div class="photo-grid three fade-in">
+  <div class="pitem" onclick="openPhoto('oldToledo.png','casas antiguas de Toledo')">
+    <img src="oldToledo.png" alt="casas antiguas de Toledo" draggable="false">
+    <div class="pitem-cap">casas antiguas de Toledo</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('toledo.png','muuuucha lluvia')">
+    <img src="toledo.png" alt="muuuucha lluvia" draggable="false">
+    <div class="pitem-cap">muuuucha lluvia</div>
+  </div>
+  <div class="pitem" onclick="openPhoto('church.png','iglesias')">
+    <img src="church.png" alt="iglesias" draggable="false">
+    <div class="pitem-cap">iglesias</div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="../index.html">home</a>
+    <a href="../projects.html">projects</a>
+    <a href="mailto:leenkharouf@nyu.edu" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">close ✕</button>
+  <img id="lightbox-img" src="" alt="" style="display:none;">
+  <video id="lightbox-video" controls style="display:none;">
+    <source src="spanish_presentation.mp4" type="video/mp4">
+  </video>
+  <div id="lightbox-caption"></div>
+</div>
+
+<script>const LB_VIDEO_CAPTION = 'arte callejero · presentación oral';</script>
+
+<script>
+const nav = document.getElementById('proj-nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(() => e.target.classList.add('vis'), i*80); });
+}, {threshold:0.05});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+document.addEventListener('contextmenu', e => { if(e.target.tagName === 'IMG') e.preventDefault(); });
+
+// lightbox — plays the presentation, and opens photos full size
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightbox-img');
+const lbVid = document.getElementById('lightbox-video');
+const lbCap = document.getElementById('lightbox-caption');
+
+function openVideo(){
+  lbImg.style.display = 'none';
+  lbVid.style.display = 'block';
+  lbCap.textContent = LB_VIDEO_CAPTION;
+  lb.classList.add('open');
+  lbVid.play();
+}
+function openPhoto(src, caption){
+  lbVid.pause();
+  lbVid.style.display = 'none';
+  lbImg.src = src;
+  lbImg.style.display = 'block';
+  lbCap.textContent = caption;
+  lb.classList.add('open');
+}
+function closeLightbox(){
+  lb.classList.remove('open');
+  lbVid.pause();
+  lbVid.currentTime = 0;
+}
+lb.addEventListener('click', e => { if(e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+// custom cursor
+(function(){
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  const colours = ['#1A6FBF','#E8722A','#52B788','#FFD166','#C94B2D','#B8E4F9'];
+  let ci = 0, rx = window.innerWidth/2, ry = window.innerHeight/2, mx = rx, my = ry;
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener('click', () => { ci = (ci+1) % colours.length; dot.style.background = colours[ci]; });
+  document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
+
+  document.querySelectorAll('a,button,.pitem,.dcard').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  function loop() {
+    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+<script src="../js/nav-contrast.js"></script>
+
+</body>
+</html>

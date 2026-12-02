@@ -1,0 +1,164 @@
+{
+ "art-page/noperson-nobump.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ]
+ },
+ "img/parallax.png": {
+  "widths": [
+   400,
+   800,
+   1400,
+   2000
+  ]
+ },
+ "img/lunarlander.jpg": {
+  "widths": [
+   400,
+   800,
+   1400,
+   2000
+  ]
+ },
+ "ECG/pcbPrev.png": {
+  "widths": [
+   400,
+   800,
+   1400,
+   2000
+  ]
+ },
+ "img/emperor.png": {
+  "widths": [
+   400,
+   800,
+   1400,
+   2000
+  ]
+ },
+ "img/gameOfLife.jpeg": {
+  "widths": [
+   400,
+   800,
+   1400,
+   2000
+  ]
+ },
+ "img/cache.jpeg": {
+  "widths": [
+   400,
+   800,
+   1400,
+   2000
+  ]
+ },
+ "img/lego.png": {
+  "widths": [
+   400,
+   800,
+   1400,
+   2000
+  ]
+ },
+ "Art/DSC_0278.JPG": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ]
+ },
+ "Art/Digital/4.background.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ]
+ },
+ "Art/Watercolour/SHOES.jpeg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ]
+ },
+ "Art/Watercolour/shoes.png": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ]
+ },
+ "Art/photography/000087000003.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ],
+  "quality": 90
+ },
+ "Art/photography/000087000011.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ],
+  "quality": 90
+ },
+ "Art/photography/000087000012.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ],
+  "quality": 90
+ },
+ "Art/photography/000087000017.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ],
+  "quality": 90
+ },
+ "Art/photography/000087000019.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ],
+  "quality": 90
+ },
+ "Art/photography/000087010006.jpg": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2400
+  ],
+  "quality": 90
+ },
+ "Art/photography/r001-006.jpg": {
+  "quality": 90
+ },
+ "gallery/gallery-from-above.png": {
+  "widths": [
+   800,
+   1400,
+   2000,
+   2280
+  ],
+  "quality": 88
+ }
+}
