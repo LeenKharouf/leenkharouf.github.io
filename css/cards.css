@@ -27,9 +27,10 @@
 .card-line{margin:0;color:rgba(42,31,26,.62);font-size:.98rem;line-height:1.5;}
 
 
-/* phone screenshots shown whole, as phones (tiny apps) */
-.card-img.phones{display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,2vw,1.4rem);padding:clamp(1rem,3vw,2rem);background:#B8E4F9;}
-.card-img.phones img{height:100%;width:auto;max-width:30%;object-fit:contain;border-radius:clamp(10px,1.4vw,18px);
-  border:clamp(3px,.45vw,6px) solid #1d1b22;background:#1d1b22;box-shadow:0 10px 24px rgba(42,31,26,.18);}
-.card-img.phones img:nth-child(2){transform:translateY(-4%);}
+/* phone screen stills (tiny apps): shown whole, no device frame, slightly overlapping, rounded + soft shadow */
+.card-img.phones{display:flex;align-items:center;justify-content:center;padding:clamp(1rem,3vw,2rem);background:#B8E4F9;}
+.card-img.phones img{height:100%;width:auto;max-width:34%;object-fit:contain;border-radius:clamp(14px,2vw,28px);
+  box-shadow:0 14px 30px rgba(42,31,26,.22),0 2px 6px rgba(42,31,26,.08);position:relative;}
+.card-img.phones img + img{margin-left:-5%;}
+.card-img.phones img:nth-child(2){z-index:2;transform:translateY(-4%);}
 .card-img.contain img{object-fit:contain;}

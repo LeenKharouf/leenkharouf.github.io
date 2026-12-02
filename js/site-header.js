@@ -10,7 +10,7 @@
     home: 'index_6.html',
     links: [
       { label: 'built',    href: 'built.html',    also: ['ECG/', 'LunarLander/', 'Parallax/', 'built/', 'tiny-apps.html', 'projects.html'] },
-      { label: 'handmade', href: 'handmade.html', also: ['cups.html', 'art-new.html', 'art.html'] },
+      { label: 'craft',    href: 'craft.html',    also: ['cups.html', 'art-new.html', 'art.html'] },
       { label: 'about',    href: 'about.html' }
     ]
   };

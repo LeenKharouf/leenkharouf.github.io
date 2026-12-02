@@ -9,6 +9,7 @@
       p.tags.map(function (t) { return '<li class="tag t-' + esc(t) + '">' + esc(t) + '</li>'; }).join('') + '</ul>';
   };
   var live = function () { return (window.PROJECTS || []).filter(function (p) { return !p.draft; }); };
+  var onBuilt = function () { return live().filter(function (p) { return p.onBuilt !== false; }); };
 
   function card(p) {
     var img = p.phones
@@ -28,8 +29,8 @@
   }
 
   window.renderProjects = {
-    big: function (el) { el.innerHTML = live().filter(function (p) { return p.size === 'big'; }).map(card).join(''); },
-    small: function (el) { el.innerHTML = live().filter(function (p) { return p.size !== 'big'; }).map(row).join(''); },
+    big: function (el) { el.innerHTML = onBuilt().filter(function (p) { return p.size === 'big'; }).map(card).join(''); },
+    small: function (el) { el.innerHTML = onBuilt().filter(function (p) { return p.size !== 'big'; }).map(row).join(''); },
     home: function (el) {
       el.innerHTML = live().filter(function (p) { return p.home; })
         .sort(function (a, b) { return a.home - b.home; }).map(card).join('');

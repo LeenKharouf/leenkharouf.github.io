@@ -70,18 +70,19 @@ ul.feats li.on .bar{opacity:1}
 .tagrow b{display:block;font-size:16px;font-weight:900;color:var(--rust);letter-spacing:-.01em}
 .tagrow span{font-size:14px;font-weight:600;color:var(--dim);line-height:1.4}
 
-.screen{position:relative;height:min(82vh,780px);aspect-ratio:390/844;border-radius:44px;overflow:hidden;background:#fff;
-        box-shadow:0 1px 2px rgba(42,31,26,.05),0 30px 60px rgba(42,31,26,.14);border:1px solid var(--line)}
+.screen{position:relative;height:min(82vh,780px);aspect-ratio:390/844;border-radius:28px;overflow:hidden;background:#fff;
+        box-shadow:0 1px 2px rgba(42,31,26,.05),0 30px 60px rgba(42,31,26,.14)}
 .screen video,.desk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#fff;opacity:0;transition:opacity .45s ease}
 .screen video.on,.desk video.on{opacity:1}
 .desk-app{margin-top:160px;display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
 .desk-app .head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:start}
 .desk-app .head .name,.desk-app .head .line{grid-column:1}
 .desk-app .head ul.feats{grid-column:2;grid-row:1 / span 2;margin-top:0}
-.desk{position:relative;width:100%;aspect-ratio:1280/800;border-radius:22px;overflow:hidden;background:#fff;
-      box-shadow:0 1px 2px rgba(42,31,26,.05),0 30px 60px rgba(42,31,26,.14);border:1px solid var(--line)}
+.desk{position:relative;width:100%;aspect-ratio:1280/800;border-radius:16px;overflow:hidden;background:#fff;
+      box-shadow:0 1px 2px rgba(42,31,26,.05),0 30px 60px rgba(42,31,26,.14)}
 .note{margin-top:56px;font-size:13px;font-weight:600;color:var(--faint)}
 
+[id]{scroll-margin-top:90px}
 .vroom{--c:var(--rust);--c2:var(--orange);--c3:var(--yellow);--c4:var(--green)}
 /* vroom: text up top (like workr), the demo full width under it. bullets are plain text now (no clips to drive) */
 .app.vroom{grid-template-columns:minmax(0,1fr);gap:36px}
@@ -138,7 +139,7 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
       <div class="demo"><iframe src="demos/vroom-nfc/index.html" title="vroom demo: drag the phone onto the NFC tag on the phone holder" loading="lazy" allow="autoplay"></iframe></div>
     </section>
 
-    <section class="app spendr" data-app="spendr">
+    <section class="app spendr" id="spendr" data-app="spendr">
       <div class="head">
         <div class="name">spendr</div>
         <p class="line">A spending tracker built around one monthly budget and one savings goal.</p>
@@ -152,7 +153,7 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
       <div class="screen"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/spendr-1.jpg" class="on"></video><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
     </section>
 
-    <section class="app tutr" data-app="tutr">
+    <section class="app tutr" id="tutr" data-app="tutr">
       <div class="head">
         <div class="name">tutr</div>
         <p class="line">Everything for my tutoring in one place: students, sessions and getting paid.</p>
@@ -167,7 +168,7 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
     </section>
   </div>
 
-  <section class="desk-app workr" data-app="workr">
+  <section class="desk-app workr" id="workr" data-app="workr">
     <div class="head">
       <div class="name">workr</div>
       <p class="line">My desktop task app, built to help me start on time and keep going.</p>

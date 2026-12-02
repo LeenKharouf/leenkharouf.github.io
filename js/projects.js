@@ -7,10 +7,13 @@
    url     path from the site root, or a full https:// link
    size    'big' (large card) or 'small' (one line in the compact list)
    draft   true = hidden everywhere (built page, homepage) until you set it to false
-   home    a number puts it in "selected" on the homepage, in that order (big projects only)
+   home    a number puts it in the homepage index, in that order
+   year    shown on the right of its homepage row (status shows instead, if it has one)
+   preview hover preview on the homepage: { video: '…mp4', image: '…jpg' } (image is used for reduced motion too)
+   onBuilt false = only in the homepage index, not on the built page (the four tiny apps, which live on tiny-apps.html)
    status  optional small label on the card, e.g. 'in progress'
    fit     optional 'contain' to show the whole image (no crop), on the colour in bg
-   phones  optional list of phone screenshots: shown whole, side by side as phones (instead of image)
+   phones  optional list of phone screen stills: shown whole, side by side, slightly overlapping (instead of image)
 
    Projects left out on purpose (their files are still there): flight reservation system,
    cache simulator, lego design project, spanish dossier. */
@@ -18,27 +21,42 @@ window.PROJECTS = [
   // ---- big ----
   { title: 'mybird platform', line: 'designed and built end to end. sole engineer.',
     tags: ['products', 'engineering'], image: '', url: 'built/mybird-platform.html',
-    size: 'big', draft: true, home: 1, status: 'in progress' },
+    size: 'big', draft: true, home: 1, status: 'in progress', year: '' },
   { title: 'mybird brand', line: '',
     tags: ['products'], image: '', url: 'built/mybird-brand.html',
-    size: 'big', draft: true, home: 2 },
+    size: 'big', draft: true },
   { title: 'tiny apps', line: 'Small apps I built for my own day-to-day: driving, money, tutoring and work.',
     tags: ['products', 'engineering'], image: 'media/tiny-apps/vroom-1.jpg', url: 'tiny-apps.html',
     phones: ['media/tiny-apps/vroom-1.jpg', 'media/tiny-apps/spendr-1.jpg', 'media/tiny-apps/tutr-1.jpg'],
-    size: 'big', draft: false, home: 3 },
+    size: 'big', draft: false },
   { title: 'ecg circuit', line: 'Designed and fabricated a PCB-based electrocardiogram circuit: schematic, layout, and physical board.',
     tags: ['engineering'], image: 'images/ecg/pcbprev-1224.jpg', url: 'ECG/index.html',
     fit: 'contain', bg: '#3C6A27',
-    size: 'big', draft: false, home: 4 },
+    size: 'big', draft: false, home: 9, year: '2024', preview: { image: 'images/ecg/pcbprev-800.jpg' } },
   { title: 'research', line: '',
     tags: ['research'], image: '', url: 'built/research.html',
-    size: 'big', draft: true },
+    size: 'big', draft: true, home: 5, year: '' },
   { title: 'otto', line: '',
     tags: ['products'], image: '', url: 'built/otto.html',
-    size: 'big', draft: true },
+    size: 'big', draft: true, home: 3, year: '' },
   { title: 'fertai', line: '',
     tags: ['products'], image: '', url: 'built/fertai.html',
-    size: 'big', draft: true },
+    size: 'big', draft: true, home: 4, year: '' },
+
+  // ---- the four tiny apps: rows in the homepage index only (they live on tiny-apps.html) ----
+  // year: fill in when you like; until then the row shows no year
+  { title: 'vroom', line: "A one-tap launcher for the car, so I'm not scrolling through apps while I'm about to drive.",
+    tags: ['products'], url: 'tiny-apps.html#vroom', onBuilt: false, draft: false, home: 2, year: '',
+    preview: { video: 'media/tiny-apps/vroom-1.mp4', image: 'media/tiny-apps/vroom-1.jpg' } },
+  { title: 'spendr', line: 'A spending tracker built around one monthly budget and one savings goal.',
+    tags: ['products'], url: 'tiny-apps.html#spendr', onBuilt: false, draft: false, home: 6, year: '',
+    preview: { video: 'media/tiny-apps/spendr-1.mp4', image: 'media/tiny-apps/spendr-1.jpg' } },
+  { title: 'tutr', line: 'Everything for my tutoring in one place: students, sessions and getting paid.',
+    tags: ['products'], url: 'tiny-apps.html#tutr', onBuilt: false, draft: false, home: 7, year: '',
+    preview: { video: 'media/tiny-apps/tutr-1.mp4', image: 'media/tiny-apps/tutr-1.jpg' } },
+  { title: 'workr', line: 'My desktop task app, built to help me start on time and keep going.',
+    tags: ['products'], url: 'tiny-apps.html#workr', onBuilt: false, draft: false, home: 8, year: '',
+    preview: { video: 'media/tiny-apps/workr-1.mp4', image: 'media/tiny-apps/workr-1.jpg' } },
 
   // ---- small ----
   { title: 'lunar lander', line: 'Trained a RL agent to land a spacecraft using Deep Q-Learning.',
