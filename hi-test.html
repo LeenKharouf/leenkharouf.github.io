@@ -84,7 +84,7 @@ i'm</span></span><span class="name"></span></div>
 
   // the real handwritten name, borrowed from the homepage as it is
   try {
-    const html = await (await fetch('index_6.html')).text();
+    const html = await (await fetch('index.html')).text();
     const svg = new DOMParser().parseFromString(html, 'text/html').getElementById('name');
     if (svg) { svg.removeAttribute('id'); svg.style.filter = 'none'; document.querySelectorAll('.name').forEach(n => n.appendChild(svg.cloneNode(true))); }
   } catch (e) {}

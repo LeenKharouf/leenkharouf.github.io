@@ -7,7 +7,7 @@
 (function () {
   var SITE_NAV = {
     label: 'Leen Kharouf',      // the hand-written name's accessible name
-    home: 'index_6.html',
+    home: 'index.html',
     links: [
       { label: 'build',    href: 'built.html',    also: ['ECG/', 'LunarLander/', 'Parallax/', 'built/', 'tiny-apps.html', 'projects.html'] },
       { label: 'craft',    href: 'craft.html',    also: ['cups.html', 'wood.html', 'art-new.html', 'art.html'] },

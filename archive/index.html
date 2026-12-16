@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>leen kharouf</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blue:#1A6FBF;
+  --sky:#B8E4F9;
+  --green:#52B788;
+  /* --green:#678a66; */
+  --mint:#D8F3DC;
+  --mint:#ffff;
+
+  --yellow:#FFD166;
+  --orange:#E8722A;
+  --rust:#C94B2D;
+  --ink:#2A1F1A;
+  --warm:#F7F3EC;
+  --paper:#EFE9DE;
+  --yellow2: #ead776;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Raleway',sans-serif;
+  background:var(--warm);
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:none;
+}
+*{cursor:none !important;}
+
+/* CUSTOM CURSOR */
+#cursor-dot{
+  position:fixed;pointer-events:none;z-index:99999;
+  width:14px;height:14px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition:width 0.15s,height 0.15s,background 0.25s;
+  will-change:left,top;
+}
+#cursor-ring{
+  position:fixed;pointer-events:none;z-index:99998;
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid rgba(42,31,26,0.55);
+  background:transparent;
+  transform:translate(-50%,-50%);
+  transition:width 0.18s,height 0.18s,border-color 0.25s,opacity 0.2s;
+  will-change:left,top;
+}
+body.cursor-hover #cursor-dot{width:10px;height:10px;}
+body.cursor-hover #cursor-ring{width:52px;height:52px;border-color:rgba(42,31,26,0.25);}
+
+/* grain overlay */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:9998;
+  opacity:0.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+  mix-blend-mode:multiply;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2.5rem;
+  z-index:500;
+  background:transparent;
+  pointer-events:none;
+}
+nav > * {pointer-events:all;}
+.nav-name{
+  font-size:1.15rem;font-weight:700;
+  color:var(--ink);text-decoration:none;
+  letter-spacing:0.01em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:1rem;color:white;
+  text-decoration:none;letter-spacing:0.1em;
+  opacity:0.45;transition:opacity 0.15s;
+}
+.nav-links a:hover{opacity:1;}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  background:var(--sky);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1.5px solid rgba(42,31,26,0.12);
+}
+#hero::before{
+  content:'';
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.hero-left{
+  padding:9rem 3rem 4rem;
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.45);
+  margin-bottom:1.2rem;
+}
+.hero-h1{
+  font-size:clamp(4.5rem,9.5vw,9rem);
+  font-weight:800;line-height:0.88;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+}
+.hero-h1 .blue{color:var(--blue);}
+.hero-h1 .outline{-webkit-text-stroke:2px var(--ink);color:transparent;}
+.hero-sub{
+  font-family:'DM Mono',monospace;
+  font-size:0.78rem;font-style:italic;
+  color:rgba(42,31,26,0.5);
+  line-height:1.85;max-width:340px;
+  margin-top:2rem;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  color:var(--blue);
+  font-size:1rem;font-weight:600;
+  text-decoration:none;
+  margin-top:2rem;align-self:flex-start;
+  border-bottom:2px solid var(--blue);
+  padding-bottom:1px;
+  transition:color 0.15s,border-color 0.15s;
+}
+.hero-cta:hover{color:var(--rust);border-color:var(--rust);}
+
+.hero-right{
+  position:relative;z-index:2;
+  overflow:hidden;
+  border-left:1.5px solid rgba(42,31,26,0.1);
+}
+.hero-right img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  display:block;
+  filter:contrast(1.06) saturate(0.82) sepia(0.06);
+}
+.hero-label{
+  position:absolute;bottom:1.5rem;left:1.5rem;
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.12em;
+  color:rgba(42,31,26,0.5);
+  transform:rotate(-1deg);
+}
+
+/* INTRO SECTION */
+#intro{
+  background:var(--warm);
+  padding:6rem 2.5rem;
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:5rem;
+  align-items:start;
+  border-bottom:1.5px solid rgba(42,31,26,0.1);
+  position:relative;
+}
+#intro::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.intro-label{
+  font-family:'DM Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.35);
+  position:relative;z-index:1;
+  padding-top:0.5rem;
+}
+.intro-text{position:relative;z-index:1;}
+.intro-text h2{
+  font-size:clamp(2.2rem,4vw,3.8rem);
+  font-weight:800;line-height:1;
+  margin-bottom:1.8rem;
+  color:var(--ink);
+}
+.intro-text h2 em{color:var(--orange);font-style:italic;}
+.intro-text p{
+  font-family:'DM Mono',monospace;
+  font-size:100%;line-height:2;
+  color:rgba(42,31,26,0.6);
+  max-width:580px;
+  margin-bottom:1.2rem;
+}
+.intro-text p:last-of-type{margin-bottom:0;}
+.intro-ctas{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem;}
+.btn-resume{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.65rem 1.4rem;
+  background:var(--yellow);color:var(--ink);
+  font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;
+  text-decoration:none;border-radius:3px;
+  transition:background 0.15s,color 0.15s;
+}
+.btn-resume:hover{background:var(--orange);border-color:var(--blue);}
+.btn-contact{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.65rem 1.4rem;
+  background:transparent;color:var(--ink);
+  font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;
+  text-decoration:none;border-radius:3px;
+  color: var(--yellow);
+  border:1.5px solid var(--yellow);
+  transition:border-color 0.15s,color 0.15s;
+}
+.btn-contact:hover{border-color:var(--orange);color:var(--orange);}
+#statement .intro-text{
+  max-width:580px;
+  padding-left: 10%;
+}
+#statement .intro-text p{
+  color:rgba(255,255,255,0.75);
+  max-width:100%;
+}
+
+/* WORK */
+#work{
+  background:var(--paper);
+  padding:5rem 2.5rem;
+  border-bottom:1.5px solid rgba(42,31,26,0.1);
+  position:relative;
+}
+#work::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.sec-eyebrow{
+  font-family:'DM Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.18em;
+  color:rgba(42,31,26,0.35);
+  margin-bottom:0.5rem;
+  position:relative;z-index:1;
+}
+.sec-head{
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  font-weight:800;line-height:0.9;
+  margin-bottom:3.5rem;
+  position:relative;z-index:1;
+}
+.sec-head .orange{color:var(--orange);}
+.sec-head .blue{color:var(--blue);}
+
+.work-list{
+  display:flex;flex-direction:column;
+  position:relative;z-index:1;
+}
+a.witem{text-decoration:none;color:inherit;display:flex;}
+.witem{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 0;
+  border-top:1px solid rgba(42,31,26,0.1);
+  gap:1.5rem;
+  cursor:crosshair;
+  transition:padding-left 0.2s;
+}
+.witem:last-child{border-bottom:1px solid rgba(42,31,26,0.1);}
+.witem:hover{padding-left:0.8rem;}
+.witem-left{display:flex;align-items:center;gap:1.5rem;flex:1;}
+.witem-num{
+  font-family:'DM Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;
+  color:rgba(42,31,26,0.25);width:22px;flex-shrink:0;
+}
+.witem-thumb{
+  width:64px;height:48px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex-shrink:0;
+  transition:transform 0.15s;
+  border:1px solid rgba(42,31,26,0.1);
+}
+.witem:hover .witem-thumb{transform:rotate(-4deg) scale(1.1);}
+.t-blue{background:var(--blue);}
+.t-green{background:var(--green);}
+.t-sky{background:var(--sky);}
+.t-orange{background:var(--orange);}
+.t-yellow{background:var(--yellow2);}
+.witem-title{
+  font-size:clamp(1.2rem,2.4vw,1.9rem);
+  font-weight:700;line-height:1;
+  transition:color 0.15s;
+}
+.witem:hover .witem-title{color:var(--orange);}
+.witem-tag{
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;color:rgba(42,31,26,0.38);
+  margin-top:0.3rem;font-style:italic;
+}
+.witem-year{
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;color:rgba(42,31,26,0.3);letter-spacing:0.08em;
+}
+.witem-arrow{
+  font-size:1.1rem;color:rgba(42,31,26,0.2);
+  transition:color 0.15s,transform 0.15s;
+}
+.witem:hover .witem-arrow{color:var(--orange);transform:translate(3px,-3px);}
+
+/* STATEMENT */
+#statement{
+  background:var(--blue);
+  padding:6rem 2.5rem;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:4rem;
+}
+#statement::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.stmt{
+  position:relative;z-index:1;
+  font-size:clamp(4rem,9vw,8rem);
+  font-weight:800;color:var(--warm);
+  line-height:0.88;
+  flex-shrink:0;
+}
+.stmt .sky{color:var(--sky);}
+.stmt .green{color:var(--green);}
+.stmt .yellow{color:var(--yellow);}
+.stmt .orange{color:var(--orange);}
+.stmt .outline{-webkit-text-stroke:2.5px var(--sky);color:transparent;}
+.stmt-note{
+  position:absolute;right:2.5rem;bottom:2.5rem;z-index:1;
+  font-family:'DM Mono',monospace;
+  font-size:0.65rem;font-style:italic;
+  color:rgba(184,228,249,0.35);
+  text-align:right;line-height:1.8;max-width:160px;
+}
+
+/* ART WALL */
+#art{
+  background:var(--mint);
+  padding:5rem 2.5rem 7rem;
+  position:relative;
+  border-top:1.5px solid rgba(42,31,26,0.08);
+}
+#art::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.wall-note{
+  font-family:'DM Mono',monospace;
+  font-size:1.2rem;letter-spacing:0.12em;
+  color: var(--green); 
+  font-style:italic;
+  margin-top:0.5rem;
+  margin-bottom:4rem;
+  position:relative;z-index:1;
+}
+
+/* gallery grid — 4 preview items */
+.art-wall{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.2rem;
+  position:relative;z-index:1;
+}
+.poster{
+  border-radius:4px;
+  overflow:hidden;
+  position:relative;
+  cursor:crosshair;
+  aspect-ratio:3/4;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.poster img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  filter:saturate(0.88) contrast(1.04);
+}
+.poster-inner{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:1rem;
+}
+.poster:hover{
+  transform:scale(1.02);
+  box-shadow:0 12px 40px rgba(42,31,26,0.18);
+  z-index:5;
+}
+
+/* poster label on hover */
+.poster-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(42,31,26,0.72);
+  color:var(--warm);
+  font-family:'DM Mono',monospace;
+  font-size:0.62rem;letter-spacing:0.08em;
+  padding:0.5rem 0.8rem;
+  opacity:0;transition:opacity 0.15s;
+  backdrop-filter:blur(3px);
+}
+.poster:hover .poster-label{opacity:1;}
+
+/* hide posters beyond the first 3 (shoes spans 2, filling the 4th slot) */
+.p4,.p5,.p6,.p7,.p8,.p9,.p10,.p11{display:none;}
+.p3{grid-column:span 2; aspect-ratio:3/2;}
+
+/* poster colours / content */
+.pc-blue{background:var(--blue);}
+.pc-sky{background:var(--sky);}
+.pc-green{background:var(--green);}
+.pc-orange{background:var(--orange);}
+.pc-rust{background:var(--rust);}
+.pc-yellow{background:var(--yellow);}
+.pc-mint{background:var(--mint);}
+.pc-paper{background:var(--paper);border:1px solid rgba(42,31,26,0.15);}
+
+.poster-title{
+  font-size:1.6rem;font-weight:800;
+  color:var(--warm);text-align:center;
+  line-height:1;
+}
+.poster-title.dark{color:var(--ink);}
+.poster-sub{
+  font-family:'DM Mono',monospace;
+  font-size:0.58rem;letter-spacing:0.1em;
+  color:rgba(247,243,236,0.65);
+  margin-top:0.5rem;text-align:center;
+}
+.poster-sub.dark{color:rgba(42,31,26,0.5);}
+.poster-emoji{font-size:3rem;line-height:1;}
+.poster-emoji.sm{font-size:2rem;}
+
+/* pin dot — decorative */
+.pin{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:10px;height:10px;border-radius:50%;
+  background:var(--yellow);
+  box-shadow:0 2px 4px rgba(0,0,0,0.25);
+  z-index:2;
+}
+
+/* ABOUT */
+#about{
+  background:var(--paper);
+  padding:5rem 2.5rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+  border-top:1.5px solid rgba(42,31,26,0.1);
+  position:relative;
+}
+#about::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;mix-blend-mode:multiply;
+}
+.about-photo{position:relative;z-index:1;}
+.about-photo img{
+  width:100%;border-radius:4px;
+  display:block;
+  filter:contrast(1.07) saturate(0.8) sepia(0.08);
+  border:1px solid rgba(42,31,26,0.12);
+}
+.photo-note{
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.1em;
+  color:rgba(42,31,26,0.35);
+  margin-top:0.7rem;
+  transform:rotate(-0.8deg);
+  display:inline-block;
+  font-style:italic;
+}
+.about-text{position:relative;z-index:1;}
+.about-text h2{
+  font-size:clamp(2.4rem,4.5vw,4.2rem);
+  font-weight:800;line-height:0.92;
+  margin-bottom:1.5rem;
+}
+.about-text h2 em{color:var(--orange);font-style:italic;}
+.about-text p{
+  font-family:'DM Mono',monospace;
+  font-size:0.78rem;line-height:1.95;
+  color:rgba(42,31,26,0.55);
+  margin-bottom:0.9rem;font-style:italic;
+}
+.skills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.2rem;}
+.skill{
+  font-family:'DM Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.06em;
+  padding:0.3rem 0.8rem;
+  border-radius:3px;
+  border:1px solid rgba(42,31,26,0.2);
+  color:rgba(42,31,26,0.55);
+  background:transparent;
+  transition:background 0.12s,color 0.12s,border-color 0.12s;
+  cursor:crosshair;
+}
+.skill:hover,.skill.on{background:var(--orange);color:var(--warm);border-color:var(--orange);}
+
+/* contact link */
+.contact-line{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  color:var(--orange);
+  font-size:0.95rem;font-weight:600;
+  text-decoration:none;
+  border-bottom:1.5px solid var(--orange);
+  padding-bottom:1px;
+  margin-top:1.5rem;
+  transition:color 0.15s,border-color 0.15s;
+}
+.contact-line:hover{color:var(--rust);border-color:var(--rust);}
+
+/* FOOTER */
+footer{
+  background:var(--blue);
+  padding:1.8rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1.5px solid rgba(42,31,26,0.15);
+}
+.foot-name{
+  font-size:1.2rem;font-weight:700;
+  color:var(--warm);
+}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{
+  font-family:'DM Mono',monospace;
+  font-size:0.62rem;color:rgba(184,228,249,0.55);
+  text-decoration:none;transition:color 0.15s;letter-spacing:0.08em;
+}
+.foot-links a:hover{color:var(--yellow);}
+
+.fade-in{opacity:0;transform:translateY(14px);transition:opacity 0.5s,transform 0.5s;}
+.fade-in.vis{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-h1{font-size:clamp(3.5rem,13vw,6rem);}
+
+  #statement{flex-direction:column;align-items:flex-start;gap:2rem;padding:4rem 1.5rem;}
+  .stmt{font-size:clamp(3rem,12vw,6rem);}
+  #statement .intro-text{max-width:100%; padding-left: 0%}
+
+  #intro{grid-template-columns:1fr;gap:2rem;padding:4rem 1.5rem;}
+  .intro-text p{font-size:0.88rem;}
+
+  #work{padding:3.5rem 1.5rem;}
+  #art{padding:3.5rem 1.5rem 5rem;}
+  .art-wall{grid-template-columns:repeat(2,1fr);}
+  .p3{grid-column:span 2;aspect-ratio:3/2;}
+
+  #about{grid-template-columns:1fr;gap:2.5rem;padding:4rem 1.5rem;}
+
+  nav{padding:1rem 1.5rem;}
+}
+
+@media(max-width:540px){
+  #statement .intro-text{
+    padding-left: 0%;
+  }
+  .hero-h1{font-size:clamp(2.8rem,16vw,4.5rem);}
+  .stmt{font-size:clamp(2.5rem,14vw,4rem);}
+  .intro-text p{font-size:0.82rem;line-height:1.85;}
+  .sec-head{font-size:clamp(2rem,10vw,3.5rem);}
+  .art-wall{grid-template-columns:1fr;}
+  .p3{grid-column:span 1;aspect-ratio:3/4;}
+  .intro-ctas{flex-direction:column;}
+  .btn-resume,.btn-contact{justify-content:center;}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <a class="nav-name" href="index.html">leen kharouf</a>
+  <ul class="nav-links">
+    <li><a href="#intro">about</a></li>
+    <!-- <li><a href="#work">work</a></li> -->
+    <li><a href="projects.html">projects</a></li>
+    <li><a href="art.html">art</a></li>
+    <li><a href="#about">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-eyebrow">engineer · maker · artist — nyuad</div>
+      <div class="hero-h1">
+        hi,<br>
+        i'm<br>
+        <span class="blue">leen.</span><br>
+        <h6>
+        <span class="outline">(come in,</span><br>
+        <span class="outline">don't be shy)</span>
+        </h6>
+      </div>
+    </div>
+    <a href="#statement" class="hero-cta">get to know me ↓</a>
+  </div>
+  <div class="hero-right">
+    <img src="cafe.jpg" alt="leen kharouf" draggable="false">
+    <div class="hero-label">leen, probably thinking about fonts</div>
+  </div>
+</div>
+
+
+<!-- STATEMENT -->
+<section id="statement">
+  <div class="stmt fade-in">
+    i<br>
+    <span class="green">like</span><br>
+    to<br>
+    <span class="yellow">make</span><br>
+    <span class="outline">things.</span>
+  </div>
+  <div class="intro-text fade-in">
+    <p>hey! i'm leen — a computer engineering graduate from NYU Abu Dhabi. i work across hardware, systems, machine learning, and interactive media. i came to engineering because i wanted to understand how things work at the lowest level.</p>
+    <p>i'm also an artist. oil paintings, watercolours, charcoal, digital. i think the best work sits right at the edge of technical and human.</p>
+    <p>when i'm not at a screen you'll find me with friends or playing a sport.</p>
+    <div class="intro-ctas">
+      <a class="btn-resume" target="_blank" href="Leen_Kharouf_2026.pdf" download>↓ resume</a>
+      <a class="btn-contact" href="mailto:me@leenkharouf.com">say hello →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="sec-eyebrow fade-in">selected projects</div>
+  <div class="sec-head fade-in"><span class="orange">things i made</span></div>
+  <div class="work-list fade-in">
+    <a class="witem" href="Parallax/parallax.html">
+      <div class="witem-left">
+        <span class="witem-num">01</span>
+        <div class="witem-thumb t-sky" style="overflow:hidden;"><img src="images/img/parallax-1244.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></div>
+        <div>
+          <div class="witem-title">parallax effect</div>
+          <div class="witem-tag">interactive art · javascript · procreate</div>
+        </div>
+      </div>
+      <span class="witem-year">2023</span>
+      <span class="witem-arrow">↗</span>
+    </a>
+    <a class="witem" href="LunarLander/index.html">
+      <div class="witem-left">
+        <span class="witem-num">02</span>
+        <div class="witem-thumb t-sky" style="overflow:hidden;"><img src="images/img/lunarlander-1400.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></div>
+        <div>
+          <div class="witem-title">lunar lander</div>
+          <div class="witem-tag">reinforcement learning · python · openai gym</div>
+        </div>
+      </div>
+      <span class="witem-year">2024</span>
+      <span class="witem-arrow">↗</span>
+    </a>
+    <a class="witem" href="ECG/index.html">
+      <div class="witem-left">
+        <span class="witem-num">03</span>
+        <div class="witem-thumb t-green" style="overflow:hidden;"><img src="images/ecg/pcbprev-1224.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></div>
+        <div>
+          <div class="witem-title">ecg circuit design</div>
+          <div class="witem-tag">pcb design · hardware · biomed</div>
+        </div>
+      </div>
+      <span class="witem-year">2023</span>
+      <span class="witem-arrow">↗</span>
+    </a>
+    <a class="witem" href="https://leen265.itch.io/emperors-new-clothes" target="_blank" rel="noopener">
+      <div class="witem-left">
+        <span class="witem-num">04</span>
+        <div class="witem-thumb t-orange" style="overflow:hidden;"><img src="images/img/emperor-1400.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></div>
+        <div>
+          <div class="witem-title">the emperor's new clothes</div>
+          <div class="witem-tag">interactive fiction · twine · narrative design</div>
+        </div>
+      </div>
+      <span class="witem-year">2024</span>
+      <span class="witem-arrow">↗</span>
+    </a>
+    <a class="witem" href="https://leen265.itch.io/gameoflife" target="_blank" rel="noopener">
+      <div class="witem-left">
+        <span class="witem-num">05</span>
+        <div class="witem-thumb t-blue" style="overflow:hidden;"><img src="images/img/gameoflife-1400.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></div>
+        <div>
+          <div class="witem-title">game of life: a life in colour</div>
+          <div class="witem-tag">creative coding · p5.js · cellular automata</div>
+        </div>
+      </div>
+      <span class="witem-year">2023</span>
+      <span class="witem-arrow">↗</span>
+    </a>
+    <a class="witem" href="https://github.com/LeenKharouf/cacheSim" target="_blank" rel="noopener">
+      <div class="witem-left">
+        <span class="witem-num">06</span>
+        <div class="witem-thumb t-rust" style="overflow:hidden;"><img src="images/img/cache-600.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></div>
+        <div>
+          <div class="witem-title">cache simulator</div>
+          <div class="witem-tag">systems programming · c++ · computer architecture</div>
+        </div>
+      </div>
+      <span class="witem-year">2024</span>
+      <span class="witem-arrow">↗</span>
+    </a>
+    <a class="witem" href="Engineering/index.html">
+      <div class="witem-left">
+        <span class="witem-num">07</span>
+        <div class="witem-thumb t-yellow" style="overflow:hidden;"><img src="images/img/lego-1252.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.8);pointer-events:none;"></div>
+        <div>
+          <div class="witem-title">lego design project</div>
+          <div class="witem-tag">engineering design · mechanical · team</div>
+        </div>
+      </div>
+      <span class="witem-year">2023</span>
+      <span class="witem-arrow">↗</span>
+    </a>
+  </div>
+  <div style="margin-top:2rem;position:relative;z-index:1;">
+    <a href="projects.html" style="font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:1px;">see all projects →</a>
+  </div>
+</section>
+
+<!-- ART WALL -->
+<section id="art">
+  <div class="sec-eyebrow fade-in">art & illustration</div>
+  <div class="sec-head fade-in"><span class="blue">the wall</span></div>
+
+  <div class="art-wall fade-in">
+
+    <div class="poster p1 pc-blue">
+      <div class="pin"></div>
+      <img src="images/art/oils/dog-1400.jpg" alt="oil painting" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">oils · 2020</div>
+    </div>
+
+    <div class="poster p2 pc-yellow">
+      <div class="pin"></div>
+      <img src="images/art/digital/jenna-1400.jpg" alt="digital art" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">digital · 2022</div>
+    </div>
+
+    <div class="poster p3 pc-sky">
+      <div class="pin"></div>
+      <img src="images/art/watercolour/shoes-png-1400.png" alt="watercolour" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">watercolour · 2019</div>
+    </div>
+
+    <div class="poster p5 pc-green">
+      <div class="pin"></div>
+      <img src="images/art/digital/img-1210-1400.jpg" alt="digital art" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">digital · 2024</div>
+    </div>
+
+    <div class="poster p6 pc-orange">
+      <div class="pin"></div>
+      <img src="Art/oils/SHOES.jpeg" alt="shoes study" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">shoes · oils · 2024</div>
+    </div>
+
+    <div class="poster p7 pc-blue">
+      <div class="pin"></div>
+      <img src="Art/Digital/Untitled_Artwork.jpeg" alt="digital art" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">digital · 2024</div>
+    </div>
+
+    <div class="poster p8 pc-sky">
+      <div class="pin"></div>
+      <img src="images/art/digital/img-0947-1400.jpg" alt="digital art" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">digital · 2024</div>
+    </div>
+
+    <div class="poster p9 pc-mint">
+      <div class="pin"></div>
+      <img src="images/art/watercolour/img-5469-1400.jpg" alt="watercolour" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">watercolour · 2024</div>
+    </div>
+
+    <div class="poster p10 pc-yellow">
+      <div class="pin"></div>
+      <img src="images/art/oils/img-0824-1400.jpg" alt="oil painting" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">oils · 2024</div>
+    </div>
+
+    <div class="poster p11 pc-green">
+      <div class="pin"></div>
+      <img src="Art/charcoals and pencils/HAND BULB.jpeg" alt="charcoal" draggable="false" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
+      <div class="poster-label">charcoal · 2024</div>
+    </div>
+
+  </div>
+  <div style="margin-top:3rem;text-align:center;position:relative;z-index:1;">
+    <a href="art.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 2rem;background:var(--ink);color:var(--warm);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;text-decoration:none;border-radius:4px;transition:background 0.15s;" onmouseover="this.style.background='var(--blue)'" onmouseout="this.style.background='var(--ink)'">view all art →</a>
+  </div>
+</section>
+
+<!-- ABOUT / CONTACT -->
+<div id="about">
+  <div class="about-photo fade-in">
+    <!-- <img src="img/human.png" alt="illustration" draggable="false" style="mix-blend-mode:multiply;"> -->
+    <img src="images/error-404-1400.jpg" alt="illustration" draggable="false" style="mix-blend-mode:multiply;">
+    <div class="photo-note">↑ let's make something good</div>
+  </div>
+  <div class="about-text fade-in">
+    <h2>let's make<br>something <em>together.</em></h2>
+    <p>i'm open to freelance work, research collab, or just having a chat. <br>if you've got an idea — big or small - or would like to offer me a cookie, reach out! </p>
+    <p>based in abu dhabi. working everywhere.</p>
+    <div class="skills">
+      <span class="skill on">c / c++</span>
+      <span class="skill on">python</span>
+      <span class="skill">machine learning</span>
+      <span class="skill on">pcb design</span>
+      <span class="skill">embedded systems</span>
+      <span class="skill on">adobe photoshop</span>
+      <span class="skill on">adobe illustrator</span>
+      <span class="skill on">figma</span>
+      <span class="skill">unity</span>
+      <span class="skill">p5.js</span>
+    </div>
+    <a href="mailto:me@leenkharouf.com" class="contact-line">say hello →</a>
+  </div>
+</div>
+
+<footer>
+  <span class="foot-name">leen kharouf</span>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
+    <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*80);});
+},{threshold:0.05});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+<script>
+// no right-click on images
+document.addEventListener('contextmenu', e => { if(e.target.tagName === 'IMG') e.preventDefault(); });
+// witem links cursor fix
+document.querySelectorAll('.witem[href]').forEach(el => { el.style.textDecoration = 'none'; el.style.color = 'inherit'; });
+</script>
+<script>
+// custom cursor
+(function(){
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  const colours = ['#1A6FBF','#E8722A','#52B788','#FFD166','#C94B2D','#B8E4F9'];
+  let ci = 0, rx = window.innerWidth/2, ry = window.innerHeight/2, mx = rx, my = ry;
+
+  dot.style.background = colours[0];
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  document.addEventListener('click', () => { ci = (ci+1) % colours.length; dot.style.background = colours[ci]; });
+  document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
+
+  document.querySelectorAll('a,button,.witem,.poster,.skill').forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+
+  // dot snaps instantly, ring lags behind with lerp
+  function loop() {
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+<script src="js/nav-contrast.js"></script>
+</body>
+</html>
