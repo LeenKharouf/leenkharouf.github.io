@@ -867,9 +867,13 @@ footer{
 .flip-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
 .flip-shadow{position:absolute;z-index:0;margin-top:16px;background:rgba(70,48,30,.3);filter:blur(22px);pointer-events:none;will-change:transform;}
 /* the html stays in place, unseen: js/art-side.js prints it onto the paper. only the button is really there */
-.flip.on .side{position:absolute;inset:0;min-height:0;background:none;box-shadow:none;overflow:visible;}
+.flip.on .side{position:absolute;inset:0;min-height:0;background:#FDFBF6;transition:opacity .35s ease;}
+.flip.on:not(.gl) .flip-cv,.flip.on:not(.gl) .flip-shadow{visibility:hidden;}
+.flip.on:not(.gl):not(.over) .side.back,.flip.on.over:not(.gl) .side.front{opacity:0;}
+.flip:not(.gl) .side.back .drawing,.flip:not(.gl) .side.back .drawing img{mix-blend-mode:multiply;}
+.flip.gl .side{background:none;box-shadow:none;overflow:visible;transition:none;}
 .flip.on .side.front{cursor:pointer;}
-.flip.on .side.front > *,.flip.on .side.back .drawing{opacity:0;}
+.flip.gl .side.front > *,.flip.gl .side.back .drawing{opacity:0;}
 .flip.on .flip-arrow svg{animation:none;}
 .flip.on .side.back{pointer-events:none;}
 .flip.on .flip-go{opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .45s cubic-bezier(.2,1.7,.4,1),background .15s;}
@@ -1469,7 +1473,7 @@ const BOIL = (function(){
 
 
 </script>
-<script src="js/art-side.js?v=5"></script>
+<script src="js/art-side.js?v=7"></script>
 <script src="js/work.js?v=45"></script>
 <script src="js/scenes.js?v=6"></script>
 <script src="js/folder.js?v=5"></script>

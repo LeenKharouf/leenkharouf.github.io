@@ -1,8 +1,10 @@
-/* The art side (homepage): a sheet of paper says "the art side". Scrolling lifts its corner; a little further and it turns
-   itself over, bending as it goes, the way a hand turns a page: the bottom right corner leads, the rest follows, and it
-   settles. On its back is one piece and the way to the craft page.
+/* The art side (homepage): a sheet of paper says "the art side". Scrolling turns it over: the page is
+   wherever the scroll is (half a scroll, half a turn, and back again), bending the way a hand turns a page: the bottom right
+   corner leads and the rest follows. Tapping it does the scrolling for you. On its back is one piece and the way to the craft page.
    The words, the arrow and the picture are ordinary html (so they can be read and laid out normally); here they are printed
    onto the two faces of a small bendable mesh (webgl). To change the picture, change the <img> in index.html.
+   The html only hides (.gl) once the paper has really been drawn with ink on it. If the phone takes the drawing away (iphones
+   do, when memory is short or after switching apps) the html is simply there again, on a plain sheet that still changes sides.
    Reduced motion, no webgl or no JS: the two sides simply sit one under the other. */
 (function () {
   var sec = document.querySelector('#craft.flip');
@@ -36,16 +38,24 @@
     'float l=dot(n,normalize(vec3(-0.45,-0.4,0.8)));' +
     'float s=clamp(1.0+(l-0.799)*0.42,0.66,1.015);' +
     'gl_FragColor=vec4(c.rgb*mix(vec3(0.80,0.71,0.61),vec3(1.0),clamp((s-0.5)*2.0,0.0,1.03)),c.a);}'   // warm shade, like paper in a room, never grey;
+  var U, bp, bn, aniso, tex, ok = false, ink = false;
   function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  function setup() {
   var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
   function buf(name, size, data, use) { var b = gl.createBuffer(), l = gl.getAttribLocation(pr, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, use); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); return b; }
-  var bp = buf('p', 3, pos, gl.DYNAMIC_DRAW), bn = buf('n', 3, nor, gl.DYNAMIC_DRAW); buf('t', 2, uv, gl.STATIC_DRAW);
+  bp = buf('p', 3, pos, gl.DYNAMIC_DRAW); bn = buf('n', 3, nor, gl.DYNAMIC_DRAW); buf('t', 2, uv, gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-  var U = {}; ['res', 'mid', 'd', 'A', 'B'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+  U = {}; ['res', 'mid', 'd', 'A', 'B'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
   gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
-  var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
-  var tex = [gl.createTexture(), gl.createTexture()];
+  aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  tex = [gl.createTexture(), gl.createTexture()];
+  ok = gl.getProgramParameter(pr, gl.LINK_STATUS) && !gl.isContextLost();
+  }
+  setup();
+  function plain() { ok = false; sec.classList.remove('gl'); }
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); plain(); });
+  cv.addEventListener('webglcontextrestored', function () { setup(); made = ''; measure(); kick(); });
 
   // ---- the paper: warm white, a fine tooth, a few fibres, and an edge that isn't perfectly straight
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -75,8 +85,18 @@
     g.fillStyle = g.createPattern(tooth, 'repeat'); g.fillRect(0, 0, w, h);
     seed = flip ? 99 : 41; g.lineWidth = .6;
     for (i = 0; i < w * h / 5200; i++) { var x = rnd() * w, y = rnd() * h, a = rnd() * 6.3, l = 4 + rnd() * 11; g.strokeStyle = 'rgba(120,96,66,' + (.05 + rnd() * .1).toFixed(3) + ')'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l, y + Math.sin(a) * l, x + Math.cos(a + .7) * l * 1.6, y + Math.sin(a + .7) * l * 1.6); g.stroke(); }
-    g.restore(); outline(g, w, h, flip); g.strokeStyle = 'rgba(110,88,62,.2)'; g.lineWidth = 1; g.stroke();
+    g.restore();
+    if (!flip) ink = inked(c, k, r);
+    outline(g, w, h, flip); g.strokeStyle = 'rgba(110,88,62,.2)'; g.lineWidth = 1; g.stroke();
     return c;
+  }
+  // did the words really land on the paper? (dark pixels where the title is)
+  function inked(c, k, r) {
+    try {
+      var b = h2.getBoundingClientRect(), d = c.getContext('2d').getImageData(Math.max(0, (b.left - r.left) * k), Math.max(0, (b.top - r.top) * k), Math.max(1, b.width * k), Math.max(1, b.height * k)).data, n = 0, i;
+      for (i = 0; i < d.length; i += 64) if (d[i] < 90 && d[i + 3] > 200) n++;
+      return n > d.length / 64 * .04;
+    } catch (e) { return false; }
   }
   function upload(n, c) {
     gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, tex[n]);
@@ -95,7 +115,7 @@
       var s = n.textContent.trim().toUpperCase(); if (!s) continue;
       rg.selectNodeContents(n); var b = rg.getBoundingClientRect(), m = g.measureText(s);
       g.fillStyle = getComputedStyle(n.parentNode).color;
-      g.fillText(s, b.left - r.left, b.top - r.top + m.fontBoundingBoxAscent);
+      g.fillText(s, b.left - r.left, b.top - r.top + (m.fontBoundingBoxAscent || m.actualBoundingBoxAscent));
     }
     var a = arrow.getBoundingClientRect(), svg = arrow.querySelector('svg'), k = a.width / 140;
     g.save(); g.translate(a.left - r.left, a.top - r.top); g.scale(k, k); g.strokeStyle = getComputedStyle(arrow).color; g.lineWidth = 6; g.lineCap = g.lineJoin = 'round';
@@ -117,7 +137,7 @@
     shadow.style.width = w + 'px'; shadow.style.height = h + 'px'; shadow.style.left = (mx - w / 2) + 'px'; shadow.style.top = (my - h / 2) + 'px';
     print(0); print(1); shown = '';
   }
-  function print(n) { if (w) upload(n, n ? face(true, picture) : face(false, words)); shown = ''; kick(); }
+  function print(n) { if (w && ok) upload(n, n ? face(true, picture) : face(false, words)); shown = ''; kick(); }
 
   // ---- bending. q is how far the turn has got (0 flat, 1 over). every point along the sheet turns through half a circle, but
   // not together: the right edge goes first and the bottom before the top, so the sheet curls over itself
@@ -131,7 +151,6 @@
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         var th = Math.PI * t * t * (3 - 2 * t);
         th -= vel * .09 * Math.sin(s * Math.PI) * Math.sin(th);           // the air holds its middle back a little
-        if (q > 1) th += (q - 1) * 2.2 * (1 - s);                          // and the last edge down bounces once
         if (i) { x += Math.cos(th) * ds; z += Math.sin(th) * ds; }
         k = (j * (NX + 1) + i) * 3; pos[k] = x; pos[k + 1] = (v - .5) * h; pos[k + 2] = z; sumx += x; if (z > maxz) maxz = z;
       }
@@ -148,6 +167,8 @@
   }
   var shown = '';
   function draw(q, vel) {
+    if (ok && gl.isContextLost()) plain();
+    if (!ok) return;
     var key = q.toFixed(4) + vel.toFixed(2); if (key === shown) return; shown = key;
     var e = bend(q, vel), lift = e[2] / w, far = 1 / (1 + .62 * e[2] / (Math.max(w, h) * 2.4));   // far: how much smaller the sheet looks while it's back there
     gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
@@ -155,29 +176,35 @@
     gl.uniform2f(U.res, W, H); gl.uniform2f(U.mid, mx, my); gl.uniform1f(U.d, Math.max(w, h) * 2.4);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+    if (!sec.classList.contains('gl') && ink) {     // first picture: look at it before trusting it
+      var px = new Uint8Array(4); gl.readPixels(Math.round(mx * D), Math.round((H - my) * D), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      if (px[3] > 200) sec.classList.add('gl');
+    }
     // its shadow on the page: as wide as the sheet looks, softer and further down the higher it lifts
     shadow.style.transform = 'translate(' + ((e[0] + e[1]) / 2 + lift * 26).toFixed(1) + 'px,' + (lift * 46).toFixed(1) + 'px) scale(' + ((e[1] - e[0]) / w * far).toFixed(3) + ',' + (far * .98).toFixed(3) + ')';
     shadow.style.opacity = (1 - lift * .75).toFixed(3);
   }
 
-  // ---- the turn: scrolling only lifts the corner. past a point it goes over by itself, at its own pace, and comes back the same way
-  var q = .1, vel = 0, over = false, running = false, last = 0, seen = false;
+  // ---- the turn: tied to the scroll. a short stretch at either end where it lies flat, and the turn itself in between
+  var REST = .1, DONE = .9, q = .1, vel = 0, running = false, last = 0, seen = false;
   function progress() { var p = (scrollY - top) / len; return p < 0 ? 0 : p > 1 ? 1 : p; }
+  function turned() { var u = (progress() - REST) / (1 - 2 * REST); return u < 0 ? 0 : u > 1 ? 1 : u; }
+  function aim(u) { return u + .1 * Math.pow(1 - u, 3); }                 // lying there its corner is already a little up
   function tick(now) {
     var dt = Math.min(.034, (now - last) / 1000 || .016); last = now;
-    var p = progress(); over = over ? p > .2 : p > .3;
-    var to = over ? 1 : .1 + .15 * p / .3 + (p < .12 ? .022 * Math.sin(now / 620) : 0);   // waiting, its corner breathes
-    for (var i = 0; i < 2; i++) { vel += ((to - q) * 21 - vel * 7.2) * dt / 2; q += vel * dt / 2; }
-    var still = Math.abs(to - q) < .0004 && Math.abs(vel) < .002; if (still) { q = to; vel = 0; }
-    draw(q, vel);
-    sec.classList.toggle('over', q > .95);
-    if (seen && (!still || (!over && p < .12))) requestAnimationFrame(tick); else running = false;
+    var u = turned(), idle = Math.max(0, 1 - u * 8), to = aim(u) + idle * .022 * Math.sin(now / 620);   // waiting, its corner breathes
+    // close behind the finger, just soft enough to smooth out the steps of a mouse wheel; never past it
+    for (var i = 0; i < 4; i++) { vel += ((to - q) * 260 - vel * 32) * dt / 4; q += vel * dt / 4; }
+    var still = Math.abs(to - q) < .0004 && Math.abs(vel) < .004; if (still) { q = to; vel = 0; }
+    draw(Math.min(1, q), Math.max(-1.6, Math.min(1.6, vel)));
+    sec.classList.toggle('over', q > (sec.classList.contains('gl') ? DONE : .5));
+    if (seen && (!still || idle)) requestAnimationFrame(tick); else running = false;
   }
   function kick() { if (!running && seen) { running = true; last = performance.now(); requestAnimationFrame(tick); } }
-  function turn() { scrollTo({ top: top + len * .6, behavior: 'smooth' }); }
+  function turn() { scrollTo({ top: top + len * .96, behavior: 'smooth' }); }
 
   front.addEventListener('click', turn);                                          // tapping the sheet turns it too
-  link.addEventListener('focus', function () { if (progress() < .31) turn(); });  // and so does reaching the link with the keyboard
+  link.addEventListener('focus', function () { if (turned() < DONE) turn(); });  // and so does reaching the link with the keyboard
   addEventListener('scroll', kick, { passive: true });
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); kick(); }, 120); });
   if (window.ResizeObserver) new ResizeObserver(function () { measure(); kick(); }).observe(document.body);
@@ -185,6 +212,9 @@
   img.addEventListener('load', function () { print(1); });
   document.fonts.load('100px "Leen Cut"', 'ART').then(function () { print(0); }, function () {});
   document.fonts.ready.then(function () { print(0); });
+  // back from another app or page: the canvas may have been emptied meanwhile, so draw it again
+  function again() { if (!document.hidden) { shown = ''; kick(); } }
+  document.addEventListener('visibilitychange', again); addEventListener('pageshow', again);
   measure();
-  if (progress() > .3) { q = 1; over = true; }
+  q = aim(turned());
 })();
