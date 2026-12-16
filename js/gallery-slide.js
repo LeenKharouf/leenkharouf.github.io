@@ -55,7 +55,7 @@
       var th = title.offsetHeight, ty = nav + 22 + th / 2;
       title.style.setProperty('--ty', ty + 'px');
       arrow.style.setProperty('--ar', '90deg');
-      arrow.style.setProperty('--ax', (edge + 6) + 'px');
+      arrow.style.setProperty('--ax', (document.documentElement.clientWidth - aw) / 2 + 'px');
       var ay = ty + th / 2 + 14 + aw / 2;
       arrow.style.setProperty('--ay', ay + 'px');
       fy0 = Math.round(Math.max(vh * .34, ay + aw / 2 + 26));

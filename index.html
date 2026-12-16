@@ -873,7 +873,20 @@ footer{
 .flip:not(.gl) .side.back .drawing,.flip:not(.gl) .side.back .drawing img{mix-blend-mode:multiply;}
 .flip.gl .side{background:none;box-shadow:none;overflow:visible;transition:none;}
 .flip.on .side.front{cursor:pointer;}
-.flip.gl .side.front > *,.flip.gl .side.back .drawing{opacity:0;}
+.flip.gl .sheet .side.front > *,.flip.gl .sheet .side.back .drawing{opacity:0;}
+/* without webgl (phones): the same html cut into strips that bend one after another */
+.flip-strips{position:absolute;z-index:1;pointer-events:none;}
+.flip-strips *{pointer-events:none !important;}
+.strip-root{position:absolute;inset:0;transform-origin:50% 50%;}
+.strip{position:absolute;top:0;left:0;height:100%;transform-origin:50% 50%;}
+.strip-root{-webkit-transform-style:preserve-3d;transform-style:preserve-3d;}
+.strip-face{position:absolute;top:0;left:0;height:100%;overflow:hidden;background:#FDFBF6;}
+.strip-face.b{transform:scaleX(-1);}
+.strip-face > i{position:absolute;inset:0;background:#5a3c1e;opacity:0;}
+.strip-page{position:absolute;top:0;}
+.strip-page > b{position:absolute;inset:0;background-size:128px;}
+.strip-page .flip-go{visibility:hidden;}
+.strip-page .drawing,.strip-page .drawing img{mix-blend-mode:multiply;}
 .flip.on .flip-arrow svg{animation:none;}
 .flip.on .side.back{pointer-events:none;}
 .flip.on .flip-go{opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .45s cubic-bezier(.2,1.7,.4,1),background .15s;}
@@ -1473,7 +1486,7 @@ const BOIL = (function(){
 
 
 </script>
-<script src="js/art-side.js?v=7"></script>
+<script src="js/art-side.js?v=8"></script>
 <script src="js/work.js?v=45"></script>
 <script src="js/scenes.js?v=6"></script>
 <script src="js/folder.js?v=5"></script>
