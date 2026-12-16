@@ -45,7 +45,7 @@
         setTimeout(function () { if (cv.parentNode) cv.remove(); }, 5000);   // never stuck up
       }
     } catch (e) {}
-    var pw = document.createElement('script'); pw.src = url('js/page-walk.js?v=4'); pw.async = true; document.head.appendChild(pw);
+    var pw = document.createElement('script'); pw.src = url('js/page-walk.js?v=6'); pw.async = true; document.head.appendChild(pw);
   })();
 
   var css = document.createElement('style');

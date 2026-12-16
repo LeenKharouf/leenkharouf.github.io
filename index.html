@@ -19,6 +19,7 @@
 <style>
 /* images: web sizes + no casual saving */
 picture{display:contents;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}   /* iphones enlarge some lines of text by themselves otherwise */
 img{height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -523,13 +524,16 @@ a.witem{text-decoration:none;color:inherit;display:flex;}
   font-style:italic;
 }
 .about-text{position:relative;z-index:1;}
-/* the heading across the top; the lines and "say hello" on the left, the cookie jar standing beside them on the right */
+/* the heading, the lines and "say hello" on the left, the cookie jar beside them on the right, level with their middle */
+.txt-link{color:var(--blue);text-decoration:none;transition:color .15s;}
+.txt-link:hover{color:var(--rust);}
+.txt-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px;}
 @media (min-width:901px){
-  .about-text{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr;column-gap:2.5rem;}
-  .about-text h2{grid-column:1/-1;}
+  .about-text{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:2.5rem;}
+  .about-text h2{grid-column:1;}
   .about-text > p,.about-text > .contact-line{grid-column:1;}
   .about-text > .contact-line{justify-self:start;align-self:start;}
-  .about-text > .jar-stage{grid-column:2;grid-row:2/6;align-self:end;margin-top:-6rem;}
+  .about-text > .jar-stage{grid-column:2;grid-row:1/4;align-self:center;margin:0;position:relative;top:-3.5rem;}   /* up by half the empty space kept above the lid, so the jar itself is level with the text */
 }
 .about-text h2{
   font-size:clamp(2.4rem,4.5vw,4.2rem);
@@ -830,39 +834,60 @@ footer{
 #craft{background:var(--warm);padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(2rem,4vw,3rem);}
 .sec-title{font-family:'Raleway',sans-serif;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:800;line-height:.92;letter-spacing:-.02em;margin:0 0 1.6rem;color:#1d1b22;}
 .sec-title span{color:var(--blue);}
-.cr-pic{display:block;width:100%;border-radius:16px;overflow:hidden;aspect-ratio:2430/1330;}   /* the full content width, lined up with the header; no frame */
-.cr-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
 #craft .sec-title{margin:1.6rem 0 0;text-align:center;}
-.cr-pic:hover img{transform:scale(1.015);}
-.cr-pic:focus-visible{outline:3px solid var(--blue);outline-offset:4px;}
 .solid-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;margin-top:1.4rem;font:700 1.1rem 'Raleway',sans-serif;letter-spacing:.01em;color:#fff;background:var(--blue);border:0;border-radius:12px;padding:.9rem 1.7rem;text-decoration:none;box-shadow:0 2px 0 #13508C,0 6px 18px rgba(26,111,191,.25);transition:background .15s,transform .12s,box-shadow .12s;}
 .solid-btn:hover{background:#155A9C;}
 .solid-btn:active{transform:translateY(2px);box-shadow:0 0 0 #13508C,0 3px 10px rgba(26,111,191,.2);}
 .solid-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
-@media (prefers-reduced-motion: reduce){ .cr-pic img{transition:none;} .cr-pic:hover img{transform:none;} }
 
-/* GALLERY WALK: the section pins while you scroll; the picture grows to the full screen and the camera
-   drops from above the room, through the doorway, up to the orange art. wall; then "walk in" pops up */
-.walk-cv,.walk-poster{display:none;}
-#craft.walk.on{padding:0;}   /* beats the shared #craft side padding so the walk can go edge to edge */
-.walk.on .walk-track{height:var(--walk-len,340vh);position:relative;}
-.walk.on .walk-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;}
-.walk.on .cr-pic{display:none;}
-.walk.on .walk-frame{position:absolute;inset:0;background:#e9e7e3;clip-path:inset(var(--ci,0) round var(--cr,0));}   /* the live 3D fills the screen; the growing rounded box is a clip */
-.walk.on .walk-poster,.walk.on .walk-cv{display:block;position:absolute;inset:0;width:100%;height:100%;}
-.walk.on .walk-poster{object-fit:cover;}
-.walk.on .walk-cv{opacity:0;transition:opacity .5s ease;outline:none;}
-.walk.on.live .walk-cv{opacity:1;}
-.walk.on .walk-title{position:absolute;left:var(--edge);right:var(--edge);text-align:center;top:var(--tt,6rem);margin:0;z-index:2;opacity:var(--to,1);transform:translateY(var(--ty,0));will-change:opacity,transform;}
-.walk.on .walk-go{position:absolute;left:50%;top:50%;margin:0;z-index:3;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .45s cubic-bezier(.2,1.7,.4,1);font-size:1.25rem;padding:1.05rem 2rem;}
-.walk.on .walk-go.up,.walk.on .walk-go:focus-visible{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;}
-/* just inside the doorway: the room blurs behind the button, and the whole picture is the way in */
-.walk.on .walk-poster,.walk.on .walk-cv{transition:opacity .5s ease,filter .6s ease;}
-.walk.on.arrived .walk-poster,.walk.on.arrived .walk-cv{filter:blur(12px) saturate(1.05);}
-.walk.on .walk-frame::after{content:'';position:absolute;inset:0;background:rgba(20,16,12,.18);opacity:0;transition:opacity .6s ease;pointer-events:none;}
-.walk.on.arrived .walk-frame::after{opacity:1;}
-.walk.on.arrived .walk-frame{cursor:pointer;}
-@media (prefers-reduced-motion: reduce){ .walk.on .walk-go{transition:none;} }
+/* THE ART SIDE (js/art-side.js): a sheet of paper that turns over as you scroll; a drawing is on its back */
+.sheet{display:grid;gap:1.5rem;}
+.side{position:relative;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 2px rgba(42,31,26,.08),0 24px 60px rgba(42,31,26,.13);box-sizing:border-box;}
+.side.front{display:flex;align-items:center;justify-content:space-between;gap:4vw;padding:clamp(1.6rem,5vw,5rem);min-height:min(60svh,520px);}
+#craft .side .sec-title{margin:0;text-align:left;font-size:clamp(3.6rem,10.5vw,10.5rem);line-height:.88;}
+.side .sec-title span{display:block;white-space:nowrap;}
+.flip-arrow{flex:none;width:clamp(90px,15vw,230px);color:var(--blue);}
+.flip-arrow svg{display:block;width:100%;height:auto;overflow:visible;animation:flip-nudge 1.5s ease-in-out infinite;}
+@keyframes flip-nudge{0%,100%{transform:translateX(0);}50%{transform:translateX(16px);}}
+.side.back{display:flex;align-items:center;justify-content:center;gap:clamp(1rem,5vw,5rem);padding:clamp(1rem,2.5vw,2rem);}
+.side.back .drawing{display:block;min-width:0;}
+.side.back .drawing img{display:block;width:auto;max-width:100%;height:min(68svh,720px);object-fit:contain;}
+.side.back .flip-go{flex:none;margin:0;font-size:1.25rem;padding:1.05rem 2rem;}
+@media (max-width:767px){
+  .side.front{flex-direction:column;align-items:flex-start;justify-content:center;gap:2.2rem;}
+  #craft .side .sec-title{font-size:clamp(2.8rem,16.5vw,6.5rem);}
+  .flip-arrow{width:120px;}
+  .side.back{flex-direction:column;gap:1.2rem;}
+  .side.back .drawing img{height:auto;width:100%;}
+}
+#craft.flip.on{padding:0;}
+.flip.on .flip-track{height:220vh;}
+.flip.on .flip-stage{position:sticky;top:0;height:100vh;height:100svh;box-sizing:border-box;padding:calc(64px + 2.4vh) var(--edge) 4.5vh;overflow:hidden;display:grid;align-items:center;}
+.flip.on .sheet{position:relative;z-index:2;display:block;width:100%;height:100%;}
+.flip-cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+.flip-shadow{position:absolute;z-index:0;margin-top:16px;background:rgba(70,48,30,.3);filter:blur(22px);pointer-events:none;will-change:transform;}
+/* the html stays in place, unseen: js/art-side.js prints it onto the paper. only the button is really there */
+.flip.on .side{position:absolute;inset:0;min-height:0;background:none;box-shadow:none;overflow:visible;}
+.flip.on .side.front{cursor:pointer;}
+.flip.on .side.front > *,.flip.on .side.back .drawing{opacity:0;}
+.flip.on .flip-arrow svg{animation:none;}
+.flip.on .side.back{pointer-events:none;}
+.flip.on .flip-go{opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .45s cubic-bezier(.2,1.7,.4,1),background .15s;}
+.flip.on.over .flip-go{opacity:1;transform:none;}
+.flip.on.over .flip-go:active{transform:translateY(2px);}
+.flip.on.over .side.back > *{pointer-events:auto;}
+.flip.on.over .side.front{pointer-events:none;}
+/* the boots: one lace runs off the picture's left edge, so the picture starts at the paper's edge and the lace runs off the sheet */
+.flip.on .side.back{justify-content:flex-start;padding:0;gap:0;}
+.flip.on .side.back .drawing{flex:none;width:min(76%,calc((100svh - 64px - 7vh) * 1.36));}
+.flip.on .side.back .drawing img{width:100%;height:auto;}
+.flip.on .side.back .flip-go{margin:0 auto;}
+@media (max-width:767px){
+  .flip.on .sheet{height:min(100%,140vw);}   /* a sheet of paper, not a tall strip */
+  .flip.on .side.back{justify-content:center;gap:1.4rem;}
+  .flip.on .side.back .drawing{width:100%;}
+}
+@media (prefers-reduced-motion: reduce){ .flip-arrow svg{animation:none;} }
 
 /* PARTICIPANT 001–004: the interactive cups (js/cups.js) */
 #cups{background:var(--warm);padding:clamp(2rem,4vw,3rem) var(--edge) clamp(2.5rem,5vw,4rem);min-height:100svh;box-sizing:border-box;display:flex;align-items:center;}
@@ -881,11 +906,16 @@ footer{
   .cups-bar button{padding:.6rem .5rem;text-align:center;font-size:.8rem;}
 }
 
-/* "more about me" at the end of the intro */
+/* "get in touch" at the end of the intro: the yellow pill from the about page */
+.touch-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:.7rem 1.4rem;font:700 1rem 'Raleway',sans-serif;color:#1d1b22;background:var(--yellow);border-radius:12px;text-decoration:none;transition:background .15s,transform .12s;}
+.touch-btn:hover{background:#ffdc85;}
+.touch-btn:active{transform:translateY(2px);}
+.touch-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+#about{scroll-margin-top:3.2rem;}
 .more-link{display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Mono',monospace;font-size:1rem;letter-spacing:.04em;color:var(--yellow);text-decoration:none;transition:color .15s;}
 .more-link:hover{color:var(--warm);}
 </style>
-<link rel="stylesheet" href="css/reel.css?v=52">
+<link rel="stylesheet" href="css/reel.css?v=53">
 <link rel="stylesheet" href="css/scenes.css?v=12">
 <style>
 /* the nav over the dark projects sheet */
@@ -935,9 +965,11 @@ body.reel-dark nav.site-nav .nav-name,body.reel-dark nav.site-nav .nav-links a{c
 .corner.r{right:2.5rem;text-align:right;}
 /* the portrait has its own layer, pinned with the hero. back to front: the nav's background, the portrait,
    the dark sheet, the nav's words; so as it rises it passes over the bar, and goes under the sheet */
-.cover > .hero-right{position:sticky;top:var(--hero-top,0);height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;z-index:600;pointer-events:none;}
-.cover > .hero-right .portrait svg,.cover > .hero-right .portrait img{pointer-events:auto;}
-@media (max-width:767px){ .cover > .hero-right{position:absolute;top:0;left:0;right:0;margin:0;height:100svh;} }
+/* no script moves it: it is stuck to the screen inside a rail, and the rail ends (its height is set once, js/reel.js) just
+   where the sheet has reached the glasses, so from there the browser carries the two up together, in step */
+.portrait-rail{position:absolute;left:0;right:0;top:var(--rail-top,0px);height:var(--rail,150svh);z-index:600;pointer-events:none;}
+.portrait-rail > .hero-right{position:sticky;top:0;height:100vh;height:100svh;z-index:auto;}
+.portrait-rail .portrait svg,.portrait-rail .portrait img{pointer-events:auto;}
 nav.site-nav{z-index:800 !important;}
 html body nav.site-nav.site-nav.site-nav{background:transparent !important;}
 .nav-bg{position:fixed;top:0;left:0;right:0;z-index:500;pointer-events:none;transition:background-color .2s;}
@@ -950,7 +982,7 @@ body.on-hero:not(.reel-dark) .nav-bg{background:color-mix(in srgb, var(--sky), #
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
 
-<script src="js/site-header.js?v=31"></script>
+<script src="js/site-header.js?v=33"></script>
 
 <!-- HERO -->
 <!-- the hero stays put while the selected-projects sheet slides up over it (css/reel.css) -->
@@ -972,9 +1004,9 @@ body.on-hero:not(.reel-dark) .nav-bg{background:color-mix(in srgb, var(--sky), #
   </div>
 </div>
 <!-- the portrait in its own layer (see the HERO styles) -->
-  <div class="hero-right">
+  <div class="portrait-rail"><div class="hero-right">
     <div class="portrait" id="portrait" data-src="img/portrait.svg?v=3"></div>
-  </div>
+  </div></div>
 
 <!-- SELECTED PROJECTS: the curved reel and case view (js/reel.js, css/reel.css). data in js/work.js (REEL) -->
 <section id="selected" class="reel" data-per="55" aria-label="selected projects">
@@ -988,17 +1020,20 @@ body.on-hero:not(.reel-dark) .nav-bg{background:color-mix(in srgb, var(--sky), #
 </section>
 </div>
 
-<!-- GALLERY: a scroll-driven walk into the Spline gallery (js/gallery-walk.js runs the real Spline scene live and moves its camera with the scroll); the still stays for no-JS, no WebGL and reduced motion -->
-<section id="craft" class="walk">
-  <div class="walk-track">
-    <div class="walk-stage">
-      <h2 class="sec-title walk-title">walk through my <span>gallery</span></h2>
-      <div class="walk-frame">
-        <a class="cr-pic" href="craft.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="images/gallery/gallery-inside-800.webp?v=3 800w, images/gallery/gallery-inside-1400.webp?v=3 1400w, images/gallery/gallery-inside-2000.webp?v=3 2000w" sizes="calc(100vw - 2 * var(--edge))"><img src="images/gallery/gallery-inside-1400.jpg?v=3" srcset="images/gallery/gallery-inside-800.jpg?v=3 800w, images/gallery/gallery-inside-1400.jpg?v=3 1400w, images/gallery/gallery-inside-2000.jpg?v=3 2000w" sizes="calc(100vw - 2 * var(--edge))" width="2430" height="1330" loading="lazy" decoding="async" alt="inside the gallery: white walls hung with paintings, an orange wall reading art., and a pale floor"></picture></a>
-        <img class="walk-poster" alt="" aria-hidden="true" decoding="async">
-        <canvas class="walk-cv" aria-hidden="true"></canvas>
+<!-- THE ART SIDE: a sheet of paper that turns over as you scroll (js/art-side.js); the watercolour boots are on its back, with the way to the craft page -->
+<section id="craft" class="flip" aria-label="the art side">
+  <div class="flip-track">
+    <div class="flip-stage">
+      <div class="sheet">
+        <div class="side front">
+          <h2 class="sec-title">the <span>art side</span></h2>
+          <div class="flip-arrow" aria-hidden="true"><svg viewBox="0 0 140 52" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30c26-7 58-9 84-6 14 1.6 26 3.4 40 3.2"/><path d="M106 8c8 6.5 15 12.5 23 19-8.5 5.6-16 11-24 18"/></svg></div>
+        </div>
+        <div class="side back">
+          <a class="drawing" href="craft.html" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="images/art/watercolour/shoes-jpeg-800.webp 800w, images/art/watercolour/shoes-jpeg-1400.webp 1400w, images/art/watercolour/shoes-jpeg-2000.webp 2000w" sizes="(max-width: 767px) 92vw, 76vw"><img src="images/art/watercolour/shoes-jpeg-1400.jpg" srcset="images/art/watercolour/shoes-jpeg-800.jpg 800w, images/art/watercolour/shoes-jpeg-1400.jpg 1400w, images/art/watercolour/shoes-jpeg-2000.jpg 2000w" sizes="(max-width: 767px) 92vw, 76vw" width="2400" height="1724" decoding="async" loading="lazy" alt="" draggable="false"></picture></a>
+          <a class="solid-btn flip-go" href="craft.html">take me there</a>
+        </div>
       </div>
-      <a class="solid-btn walk-go" href="craft.html">walk in</a>
     </div>
   </div>
 </section>
@@ -1036,9 +1071,9 @@ body.on-hero:not(.reel-dark) .nav-bg{background:color-mix(in srgb, var(--sky), #
     <span class="outline">things.</span>
   </div>
   <div class="intro-text fade-in">
-    <p>Hi, I'm leen. I studied computer engineering at nyu abu dhabi. I build apps and design products, and I also paint and make things by hand.</p>
+    <p>Hi, i'm leen, an engineer and an artist based in abu dhabi. There's a bit of everything in here, so have a look around. Thanks for stopping by</p>
     <div class="intro-ctas">
-      <a class="more-link" href="about.html">more about me</a>
+      <a class="touch-btn" href="#about">get in touch</a>
     </div>
   </div>
 </section>
@@ -1051,8 +1086,7 @@ body.on-hero:not(.reel-dark) .nav-bg{background:color-mix(in srgb, var(--sky), #
   </div>
   <div class="about-text fade-in">
     <h2>let's make<br>something <em>together.</em></h2>
-    <p>I'm open to freelance work, research collaborations, or just a chat. If you have an idea, get in touch.</p>
-    <p>Based in abu dhabi.</p>
+    <p>I'm open to freelance work, research collaborations, or just a chat. If you have an idea, <a class="txt-link" href="mailto:me@leenkharouf.com">get in touch</a>.</p>
     <a href="mailto:me@leenkharouf.com" class="contact-line">say hello</a>
 
     <!-- free cookies (js/moments.js): open the jar, take one, click anywhere to eat it -->
@@ -1312,9 +1346,11 @@ const BOIL = (function(){
     nameTurb.setAttribute('baseFrequency', (FREQ / k).toFixed(5));
     nameDisp.setAttribute('scale', (SCALE * k).toFixed(2));
   };
+  let scrolled = -1e9;
   if (!REDUCED) {
+    addEventListener('scroll', () => { scrolled = performance.now(); }, { passive: true });
     setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || scrollY > innerHeight || performance.now() - scrolled < 250) return;   // redrawing the lines mid-scroll makes it stutter
       b.seed = b.seed % 3 + 1;
       b.turbs.forEach(t => t.setAttribute('seed', b.seed));
     }, 450);
@@ -1382,7 +1418,7 @@ const BOIL = (function(){
 
 // phones (under 768px): the whole portrait, centred under the (centred) text, with the end of the neck on
 // the hero's bottom edge. it fills the space right under the name (at most the screen's width).
-// on scroll it sinks further behind the edge (the hero clips it) until only the hair and the eyes show.
+// on scroll it stays put while the dark sheet covers it up to the glasses, then goes up with the sheet (see .portrait-rail).
 (function(){
   const slot = document.getElementById('portrait'), hero = document.getElementById('hero');
   const cta = document.getElementById('name');     // the bottom of the text is the bottom of the handwritten name
@@ -1391,7 +1427,7 @@ const BOIL = (function(){
   const ASPECT = 710 / 940;            // the drawing's viewBox (img/portrait.svg)
   const EMPTY = 0.03;                  // the canvas's empty strip under the neck (24 of 940 units): the only part below the edge
   const root = document.documentElement;
-  let base = 0, sink = 0, T = 1, raf = 0, lastW = 0, active = false;
+  let base = 0, lastW = 0, active = false;
 
   function measure() {
     const hr = hero.getBoundingClientRect(), cr = cta.getBoundingClientRect();
@@ -1404,16 +1440,11 @@ const BOIL = (function(){
     slot.style.height = H + 'px';
     slot.style.left = ((vw - W) / 2) + 'px';  // centred under the text
     base = cut;
-    sink = Math.max(0, H * 0.45 - cut);       // in total ~45% goes under: the hair and the eyes stay above the edge
-    T = Math.max(1, hr.height * 0.5);         // done when the hero is half scrolled away
     lastW = vw;
   }
   function frame() {
-    raf = 0;
-    const p = REDUCED ? 0 : Math.min(1, Math.max(0, window.scrollY / T));
-    slot.style.transform = 'translateY(' + (base + p * sink).toFixed(1) + 'px)';
+    slot.style.transform = 'translateY(' + base.toFixed(1) + 'px)';
   }
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
   // only re-measure on a width change, so the address bar showing/hiding doesn't make it jump
   const onResize = () => { if (window.innerWidth !== lastW) { measure(); frame(); } };
 
@@ -1424,11 +1455,9 @@ const BOIL = (function(){
     if (want) {
       root.classList.add('peek');
       measure(); frame();
-      if (!REDUCED) window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onResize);
     } else {
       root.classList.remove('peek');
-      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       slot.style.width = slot.style.height = slot.style.transform = slot.style.left = '';
     }
@@ -1440,11 +1469,11 @@ const BOIL = (function(){
 
 
 </script>
-<script src="js/gallery-walk.js?v=14"></script>
+<script src="js/art-side.js?v=5"></script>
 <script src="js/work.js?v=45"></script>
 <script src="js/scenes.js?v=6"></script>
 <script src="js/folder.js?v=5"></script>
-<script src="js/fold-type.js?v=9"></script>
+<script src="js/fold-type.js?v=10"></script>
 <script>
 // "hi, i'm": 3 x 2 tiles. folds in once on load and settles bulged (the middle column nearest); hover or tap folds it again
 (function () {
@@ -1459,7 +1488,7 @@ const BOIL = (function(){
 })();
 </script>
 <script>FoldType.mount(document.getElementById('foldsig'), { letters: ['L','E','E','N','.','K','H','A','R','O','U','F'], shapes: ['twist','room','diamond','flat'], mode: 'hover', fill: .8 });</script>
-<script src="js/reel.js?v=48"></script>
+<script src="js/reel.js?v=49"></script>
 <script>
 // ---- the cups (js/cups.js): the scene loads only when it's about to scroll into view ----
 (function(){
@@ -1469,7 +1498,7 @@ const BOIL = (function(){
   async function load(){
     if (loaded) return; loaded = true;
     try {
-      const { mountCups } = await import('./js/cups.js?v=2');
+      const { mountCups } = await import('./js/cups.js?v=3');
       const cups = await mountCups(frame, {
         hint: document.getElementById('cups-hint'),
         onFirstInteract: () => frame.classList.add('played'),

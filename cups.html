@@ -134,7 +134,7 @@ figure img{
 </style>
 </head>
 <body>
-<script src="js/site-header.js?v=31"></script>
+<script src="js/site-header.js?v=33"></script>
 
 <main>
 
@@ -175,7 +175,7 @@ document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
 (async () => {
   const frame = document.getElementById('cups-frame');
   try {
-    const { mountCups } = await import('./js/cups.js?v=2');
+    const { mountCups } = await import('./js/cups.js?v=3');
     const cups = await mountCups(frame, {
       hint: document.getElementById('cups-hint'),
       onFirstInteract: () => frame.classList.add('played')

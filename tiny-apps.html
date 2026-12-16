@@ -127,8 +127,11 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
   [data-app] .head{order:0;gap:10px}
   [data-app] .screen,[data-app] .desk{order:1}
   [data-app] .mob{order:2;display:block}
-  .phones{margin-top:64px;gap:72px}
-  .desk-app{margin-top:72px}
+  .phones{margin-top:64px;gap:112px}
+  .desk-app{margin-top:112px}
+  /* the app you're on is clear, the others stand back (script at the end). a fade, not a blur: blurring playing clips is slow */
+  .focus .app,.focus .desk-app{opacity:.2;transition:opacity .4s ease}
+  .focus .app.now,.focus .desk-app.now{opacity:1}
   .name{font-size:44px}
   .line{font-size:16px}
   .intro{font-size:17px}
@@ -154,11 +157,11 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
   .mob-dots button:focus-visible{outline:2px solid var(--c);border-radius:50%}
 }
 @media (max-width:540px){ footer{flex-direction:column;align-items:flex-start;gap:1rem;padding:1.8rem 1rem;} .foot-links{gap:1.6rem;flex-wrap:wrap;} }
-@media (prefers-reduced-motion:reduce){ .sticker::after{animation:none} }
+@media (prefers-reduced-motion:reduce){ .sticker::after{animation:none} .focus .app,.focus .desk-app{transition:none} }
 </style>
 </head>
 <body>
-<script src="js/site-header.js?v=31"></script>
+<script src="js/site-header.js?v=33"></script>
 <script src="js/vroom-embed.js"></script>
 
 <div class="wrap">
@@ -377,6 +380,26 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
     }
     fit(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
     var t; addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,150);});
+  })();
+</script>
+<script>
+  // phones: the app nearest the middle of the screen is the one in focus (.now); css fades the rest
+  (function(){
+    var wrap=document.querySelector('.wrap'), apps=[].slice.call(document.querySelectorAll('.app,.desk-app')), now=null, due=false;
+    function pick(){
+      due=false;
+      var mid=innerHeight*.5, best=null, bd=1e9;
+      apps.forEach(function(a){
+        var r=a.getBoundingClientRect(), d=r.top>mid?r.top-mid:r.bottom<mid?mid-r.bottom:0;
+        if(d<bd){bd=d;best=a;}
+      });
+      if(best===now)return;
+      if(now)now.classList.remove('now');
+      now=best; now.classList.add('now');
+    }
+    function ask(){ if(!due){due=true;requestAnimationFrame(pick);} }
+    pick(); wrap.classList.add('focus');
+    addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); addEventListener('load',ask);
   })();
 </script>
 <script src="js/protect-images.js" defer></script>

@@ -221,8 +221,18 @@
       let ph = 1, lx = null, ly = null;                       // ph 1 = the last shape (where it rests)
       const span = () => Math.max(500, sec.clientHeight * 1.1);    // pixels of movement for one full run
       sec.addEventListener('pointerenter', () => { lx = null; });
-      sec.addEventListener('pointerdown', ev => { lx = ev.clientX; ly = ev.clientY; });
+      // touch: a tap anywhere folds it on to its next shape, where it stays until the next tap. scrolling past leaves it alone
+      let tap = null;
+      const steps = KEYS.length - 1;
+      sec.addEventListener('pointerup', ev => {
+        if (ev.pointerType !== 'touch' || !tap || ev.target.closest('a')) return;
+        if (Math.hypot(ev.clientX - tap.x, ev.clientY - tap.y) > 12 || ev.timeStamp - tap.t > 700) return;
+        ph = ((Math.round(ph * steps) + 1) / steps) % 2; hp = ph <= 1 ? ph : 2 - ph; tap = null; kick();
+      });
+      sec.addEventListener('pointercancel', () => { tap = null; });
+      sec.addEventListener('pointerdown', ev => { lx = ev.clientX; ly = ev.clientY; tap = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp }; });
       sec.addEventListener('pointermove', ev => {
+        if (ev.pointerType === 'touch') return;
         if (lx !== null) {
           const d = Math.min(60, Math.hypot(ev.clientX - lx, ev.clientY - ly));   // a jump counts as a small step, not a leap
           ph = (ph + d / span()) % 2; const m = ph; hp = m <= 1 ? m : 2 - m;   // phase 0..2, bouncing between the ends

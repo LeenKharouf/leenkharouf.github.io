@@ -257,9 +257,13 @@ export async function mountCups(el, opts = {}) {
     interacted = true;
     opts.onFirstInteract && opts.onFirstInteract();
   }
+  // a finger: the first few pixels decide. sideways turns the cups and the page holds still; up or down scrolls the page and
+  // the cups stay put. never both at once
+  canvas.addEventListener('touchmove', e => { if (drag && !drag.wait && e.cancelable) e.preventDefault(); }, { passive: false });
   canvas.addEventListener('pointerdown', e => {
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), cup: pick(e.clientX, e.clientY), moved: 0 };
-    if (drag.cup >= 0 || e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId);
+    if (drag && e.pointerType === 'touch') return;   // a second finger: not ours
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), cup: pick(e.clientX, e.clientY), moved: 0, wait: e.pointerType === 'touch' };
+    if (!drag.wait) canvas.setPointerCapture(e.pointerId);
     canvas.classList.add('dragging');
   });
   canvas.addEventListener('pointermove', e => {
@@ -268,6 +272,14 @@ export async function mountCups(el, opts = {}) {
       return;
     }
     if (e.pointerId !== drag.id) return;
+    if (drag.wait) {
+      const ax = Math.abs(e.clientX - drag.x), ay = Math.abs(e.clientY - drag.y);
+      if (Math.max(ax, ay) < 6) return;
+      if (ay > ax * 1.2) { drag = null; canvas.classList.remove('dragging'); return; }
+      drag.wait = false; drag.moved = 7; drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = performance.now();
+      try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
+      return;
+    }
     const dx = e.clientX - drag.lx, dy = e.clientY - drag.ly;
     const dt = Math.max(1, performance.now() - drag.lt) / 1000;
     drag.moved += Math.abs(dx) + Math.abs(dy);

@@ -4,12 +4,12 @@
 
 /* the hero stays put underneath while the sheet slides over it */
 .cover{position:relative;background:color-mix(in srgb, var(--sky,#A2D4F6), #060608 calc(var(--hero-q, 0) * 60%));}   /* the hero's own blue behind it (dimming with it), so hero, nav and surround read as one */
-.cover > #hero{position:sticky;top:var(--hero-top,0);z-index:0;transform-origin:50% 0;
+.cover > #hero{position:sticky;top:var(--hero-top,0);z-index:0;transform-origin:50% 0;will-change:transform;
   transform:scale(calc(1 - var(--q,0) * .06));border-radius:calc(var(--q,0) * 28px);}
 .hero-dim{position:absolute;inset:0;z-index:20;background:#060608;opacity:calc(var(--q,0) * .6);pointer-events:none;}
-/* the portrait stays bright above the dimming, peeking over the sheet (js/reel.js moves it with `translate`) */
+/* the portrait stays bright above the dimming, peeking over the sheet */
 .cover .hero-right{z-index:21;}
-.cover .portrait{z-index:21;will-change:translate;}
+.cover .portrait{z-index:21;}
 
 /* #selected.reel as well: the homepage's own #selected rule (cream, padded) would otherwise win */
 .reel,#selected.reel{--bg:#0B0B0E;--fg:#F4F2EE;--mut:rgba(244,242,238,.52);--hair:rgba(244,242,238,.12);
@@ -288,3 +288,7 @@
   .shelf:not(.all) .bk.turn{width:calc(var(--cw) * 1cqw);rotate:0deg;}
   .shelf:not(.all) .bk.turn .box{transform:translateX(calc(var(--s) * -1cqw)) rotateY(-90deg);}
 }
+
+/* touch screens (js/reel.js .swipe): one screen tall, swiped sideways. each card is its own layer, so turning the wall only moves pictures */
+.reel.swipe .rc{will-change:transform;}
+.reel.swipe .reel-ring{-webkit-user-select:none;user-select:none;}

@@ -1,7 +1,7 @@
 /* print-maker.js: "make your own!" on the dot print on about.html.
    hover (or tap) my print: a pill fades in on the paper. click it: the bio on the left swaps for the maker's controls,
    and your print is made right on my paper (window.AboutPrint, js/about-scan.js), from the camera or an uploaded photo.
-   "reset to my picture" puts my print and the bio back.
+   "reset picture" puts my print and the bio back.
    camera: a live dot mirror; "take it" counts 3-2-1, flashes, and prints row by row. upload: prints row by row straight away.
    the background is taken out with MediaPipe selfie segmentation (cdn.jsdelivr.net) when it loads; without it, it still works.
    everything stays in the browser: nothing is uploaded. the camera stops whenever the maker closes or the page is hidden. */

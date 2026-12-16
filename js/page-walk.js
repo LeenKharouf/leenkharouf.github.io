@@ -1,5 +1,5 @@
 /* page-walk.js: the page change, with me in pixels.
-   click a link in the header: one of my takes (me-clips/walkins.json) plays over the page, the pixels spread out from me
+   click any link or button that goes to another page of this site: one of my takes (me-clips/walkins.json) plays over the page, the pixels spread out from me
    until the page is all orange, then the browser goes to the new page. the new page starts orange (site-header.js puts
    the cover up before it draws) and the squares leave: off to the bottom left, exploding out from me, or raining down.
    the three takes take turns, one per page change. with reduced motion it is a plain page change.
@@ -12,7 +12,8 @@
     { name: 'old', exit: 'rain', rate: 1.25 }
   ];
   // the colour is the page you're going to: build orange, craft green, about yellow, home blue
-  var COLOUR = { 'built.html': '#FF5500', 'craft.html': '#2F9E5E', 'about.html': '#FFC23D', 'index_6.html': '#1A6FBF', 'index.html': '#1A6FBF', '': '#1A6FBF' };
+  var COLOUR = { 'built.html': '#FF5500', 'craft.html': '#2F9E5E', 'about.html': '#FFC23D', 'index_6.html': '#1A6FBF', 'index.html': '#1A6FBF', '': '#1A6FBF',
+    'cups.html': '#2F9E5E', 'wood.html': '#2F9E5E', 'parallax.html': '#2F9E5E' };   // pages inside craft are craft's green; everything else is a project, so build's orange
   var colourFor = function (href) { var f = new URL(href, location.href).pathname.split('/').pop(); return COLOUR[f] || '#FF5500'; };
   var rgb = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); };
   var paleOf = function (c) { return c.map(function (v) { return Math.round(v * .2 + 255 * .8); }); };   // the wash behind me: the colour, mostly white
@@ -22,7 +23,7 @@
   var store = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } };
   var Z = 2147483646;
   var canvas = function () {
-    var W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    var W = innerWidth, H = innerHeight, dpr = 1;   // big flat squares: a sharper canvas looks the same and is four times the work
     var cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr;
     cv.style.cssText = 'position:fixed;left:0;top:0;width:' + W + 'px;height:' + H + 'px;z-index:' + Z + ';pointer-events:auto;';
     cv.setAttribute('aria-hidden', 'true');
@@ -143,8 +144,10 @@
         if (y > 0 && !out[k - C] && !on(b, k - C)) { out[k - C] = 1; qu[n++] = k - C; }
         if (y < R - 1 && !out[k + C] && !on(b, k + C)) { out[k + C] = 1; qu[n++] = k + C; } }
     }
+    var drawn = -1;
     function drawMe(b) {
-      outside(b);
+      if (drawn === majFor) { g.drawImage(sm, ox, oy, C * s, R * s); return; }   // the same take frame as last time: it's already made
+      drawn = majFor; outside(b);
       for (i = 0; i < N; i++) { var p = i * 4, col = on(b, i) ? INKC : (!out[i] ? PALE : null);
         if (col) { px[p] = col[0]; px[p + 1] = col[1]; px[p + 2] = col[2]; px[p + 3] = 255; } else px[p + 3] = 0; }
       sg.putImageData(id, 0, 0); g.drawImage(sm, ox, oy, C * s, R * s);
@@ -206,21 +209,26 @@
     }
   }
 
-  // ---- leaving: the header's links (not a new tab, not this same page)
+  // ---- leaving: any link to another page here (not a new tab, not this same page, not a file like the resume)
+  var pageLink = function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return null;
+    var url = new URL(a.href, location.href), file = url.pathname.split('/').pop();
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return null;
+    return /\.html?$/i.test(file) || file.indexOf('.') < 0 ? url : null;
+  };
   if (!reduce) {
     document.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var a = e.target.closest && e.target.closest('nav.site-nav a[href]');
-      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
-      var url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+      var url = pageLink(e); if (!url) return;
+      var box = e.target.closest('dialog[open]'); if (box) box.close();   // an open dialog sits above everything, so it would hide the animation
       e.preventDefault(); go(url.href);
     });
     var warm = function () { load(); };
-    // hovering (or touching) a header link starts warming that page too
-    var warmLink = function (e) { var a = e.target.closest && e.target.closest('nav.site-nav a[href]'); if (a && new URL(a.href, location.href).origin === location.origin) prefetch(a.href); };
-    document.addEventListener('pointerover', function (e) { if (e.target.closest && e.target.closest('nav.site-nav')) { warm(); warmLink(e); } }, { passive: true });
-    document.addEventListener('touchstart', function (e) { if (e.target.closest && e.target.closest('nav.site-nav')) { warm(); warmLink(e); } }, { passive: true });
+    // hovering (or touching) a link starts warming that page too
+    var warmLink = function (e) { var u = pageLink(e); if (u) { warm(); prefetch(u.href); } };
+    document.addEventListener('pointerover', warmLink, { passive: true });
+    document.addEventListener('touchstart', warmLink, { passive: true });
     if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2500);
   }
 

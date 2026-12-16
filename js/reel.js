@@ -9,6 +9,10 @@
   var P = sec ? (window[sec.getAttribute('data-src') || 'REEL'] || []) : [];   // data-src="REEL_ALL" on the build page
   if (!sec || !P.length) return;
   var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // touch screens: the wall is swiped sideways and has nothing to do with the page's scroll (no long pinned stretch, no
+  // scroll snapping back). Anything with a mouse or trackpad keeps turning it by scrolling.
+  var SWIPE = !REDUCE && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (SWIPE) sec.classList.add('swipe');
   var N = P.length;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var pad = function (n) { return String(n).padStart(2, '0'); };
@@ -323,64 +327,92 @@
     G = { vh: vh, cw: cw, R: R, step: 2 * Math.asin(Math.min(.95, cw * .54 / R)) * 180 / Math.PI,
           navH: nav ? nav.offsetHeight : 64 };
     var per = +(sec.getAttribute('data-per') || 40);   // scroll length per card, in vh
-    sec.style.setProperty('--reel-len', (100 + N * (mob ? per * .85 : per)) + 'vh');
+    G.hide = SWIPE && mob ? 62 : 112;   // past this angle a card can't be seen: it isn't drawn at all
+    sec.style.setProperty('--reel-len', SWIPE ? '100svh' : (100 + N * (mob ? per * .85 : per)) + 'vh');
     sec.style.setProperty('--nav-h', G.navH + 'px');
     ring.style.setProperty('--R', R + 'px');
     ring.style.setProperty('--cw', cw + 'px');
     G.trackTop = track.getBoundingClientRect().top + scrollY;
     G.trackLen = track.offsetHeight - vh;
+    if (pic) rail();
     // a hero taller than the screen sticks by its bottom edge, so all of it is still seen
     if (hero) sec.parentNode.style.setProperty('--hero-top', Math.min(0, innerHeight - hero.offsetHeight) + 'px');
   }
 
   // ---- scroll
   var cur = 0, target = 0, running = false, nudge = 0;
+  var goal = 0, vel = 0, seen = 1, lastT = 0, onTurn = null;   // swipe: the card it's heading for, its speed, how far the sheet has arrived
   function wanted() {
+    if (SWIPE) return goal;
     var p = G.trackLen > 0 ? clamp((scrollY - G.trackTop) / G.trackLen, 0, 1) : 0;
     return clamp((p - .04) / .92, 0, 1) * (N - 1);
+  }
+  var lastQ = -1, dim = hero && hero.querySelector('.hero-dim');
+  if (hero && window.CSS && CSS.registerProperty) ['--q', '--hero-q'].forEach(function (n) { try { CSS.registerProperty({ name: n, syntax: '<number>', inherits: false, initialValue: '0' }); } catch (e) {} });
+  // the portrait is pinned by css inside a rail (index.html .portrait-rail). the rail's length decides when it lets go:
+  // when the sheet's edge has covered it up to just under the glasses. measured on load and resize, never while scrolling
+  function rail() {
+    var box = pic && pic.parentNode, r = box && box.parentNode, art = pic && pic.querySelector('svg,img');
+    if (!art || !r.classList.contains('portrait-rail')) return;
+    var b = box.getBoundingClientRect(), a = art.getBoundingClientRect(), h = b.height, H = hero.offsetHeight;
+    if (!a.height) return;
+    var free = H - (a.top - b.top + a.height * .54), top = Math.max(0, H - h);
+    r.style.setProperty('--rail-top', top + 'px');
+    r.style.setProperty('--rail', Math.max(h, h + free - top) + 'px');
+  }
+  if (pic) {
+    new MutationObserver(rail).observe(pic, { childList: true, attributes: true, attributeFilter: ['style'] });
+    addEventListener('load', rail); rail();
   }
   function apply() {
     var secTop = sec.getBoundingClientRect().top;
     var vh = innerHeight;
     // the hero underneath: shrink and dim as the sheet covers it
     var q = clamp(1 - secTop / vh, 0, 1);
-    if (hero) hero.style.setProperty('--q', q.toFixed(3));
-    if (hero) document.body.style.setProperty('--hero-q', q.toFixed(3));   // the blue nav dims with it
-    // the portrait rises with the sheet's edge, its head peeking over it like over a closing window
-    if (pic) {
-      var art = pic.querySelector('svg,img');
-      if (art) {
-        var cur0 = parseFloat(pic.dataset.rise || 0);
-        var ar = art.getBoundingClientRect();
-        var scale = 1 - q * .06;
-        var baseTop = ar.top - cur0 * scale, H = ar.height;
-        var want = secTop - H * .54;                      // keep the hair and the eyes (glasses) above the edge
-        var dy = Math.min(0, (want - baseTop) / scale);
-        pic.dataset.rise = dy.toFixed(1);
-        pic.style.translate = '0 ' + dy.toFixed(1) + 'px';
-      }
+    if (hero && q !== lastQ) {
+      lastQ = q;
+      // set only on the few things that use it: on <body> it made the browser restyle the whole page on every scroll
+      [hero, dim].forEach(function (el) { if (el) el.style.setProperty('--q', q.toFixed(3)); });
+      [sec.parentNode, nav, document.querySelector('.nav-bg')].forEach(function (el) { if (el) el.style.setProperty('--hero-q', q.toFixed(3)); });
     }
     // the wall swings in as the sheet arrives
-    var e = smooth(.15, 1, q);
-    var f = cur - (1 - e) * 2.2 + nudge;   // nudge: the little turn-and-back the build page gives on arrival
-    ring.style.setProperty('--spin', '0deg');
-    for (var i = 0; i < N; i++) {
-      var a = (i - f) * G.step, aa = Math.abs(a);
-      var c = cards[i];
-      if (aa > 112) { if (c.style.visibility !== 'hidden') c.style.visibility = 'hidden'; continue; }
-      if (c.style.visibility) c.style.visibility = '';
-      c.style.setProperty('--a', a.toFixed(2) + 'deg');
-      c.style.setProperty('--d', Math.min(.78, Math.pow(aa / 100, 1.3) * .9 + (1 - e) * .4).toFixed(3));
-      c.style.zIndex = String(200 - Math.round(aa));
-    }
-    // switch the title only once the next card is clearly in front, so it can't flip back and forth at the halfway point
-    if (shown < 0 || Math.abs(cur - shown) > .62) name(clamp(Math.round(cur), 0, N - 1));
+    seen = smooth(.15, 1, q);
+    turnCards();
     // the nav goes dark over the sheet
     var r = sec.getBoundingClientRect();
     document.body.classList.toggle('reel-dark', r.top <= G.navH * .6 && r.bottom > G.navH);
     // the nav takes the hero's blue while the hero is what's under it
     if (hero) document.body.classList.toggle('on-hero', r.top > G.navH * .6 && hero.getBoundingClientRect().bottom > G.navH);
   }
+  // only the wall itself, so a swipe doesn't re-measure the whole page on every frame
+  function turnCards() {
+    var e = seen;
+    var f = cur - (1 - e) * 2.2 + nudge;   // nudge: the little turn-and-back the build page gives on arrival
+    ring.style.setProperty('--spin', '0deg');
+    for (var i = 0; i < N; i++) {
+      var a = (i - f) * G.step, aa = Math.abs(a);
+      var c = cards[i];
+      if (aa > G.hide) { if (c.style.visibility !== 'hidden') c.style.visibility = 'hidden'; continue; }
+      if (c.style.visibility) c.style.visibility = '';
+      c.style.setProperty('--a', a.toFixed(2) + 'deg');
+      c.style.setProperty('--d', Math.min(.78, Math.pow(aa / 100, 1.3) * .9 + (1 - e) * .4).toFixed(3));
+      c.style.zIndex = String(200 - Math.round(aa));
+    }
+    // switch the title only once the next card is clearly in front, so it can't flip back and forth at the halfway point
+    if (shown < 0 || Math.abs(cur - shown) > (SWIPE ? .54 : .62)) name(clamp(Math.round(cur), 0, N - 1));
+    if (onTurn) onTurn();
+  }
+  // swipe: exactly under the finger while it's down; let go and a spring (no overshoot) carries its speed to the next card
+  function swipeTick(t) {
+    var dt = Math.min(.034, Math.max(.001, (t - (lastT || t - 16)) / 1000)); lastT = t;
+    if (drag && drag.live) { cur = drag.pos; turnCards(); running = false; return; }
+    var K = 13, d = cur - goal, b = vel + K * d, ex = Math.exp(-K * dt);
+    cur = goal + (d + b * dt) * ex; vel = (vel - K * b * dt) * ex;
+    if (Math.abs(cur - goal) < .0015 && Math.abs(vel) < .02) { cur = goal; vel = 0; running = false; lastT = 0; }
+    turnCards();
+    if (running) requestAnimationFrame(swipeTick);
+  }
+  var drag = null;
   function tick() {
     target = wanted();
     var gap = target - cur;
@@ -388,17 +420,21 @@
     apply();
     if (cur !== target) requestAnimationFrame(tick); else running = false;
   }
-  function kick() { if (!running) { running = true; requestAnimationFrame(tick); } }
+  function kick() { if (!running) { running = true; requestAnimationFrame(SWIPE ? swipeTick : tick); } }
   function scrollToCard(i, instant) {
+    if (SWIPE) { goal = i; if (instant) { cur = i; vel = 0; } kick(); return; }
     var y = G.trackTop + (.04 + .92 * (i / (N - 1))) * G.trackLen;
     scrollTo({ top: y, behavior: instant ? 'instant' : 'smooth' });
   }
 
   if (!REDUCE) {
-    addEventListener('scroll', kick, { passive: true });
+    if (SWIPE) {
+      var due = false;
+      addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(function () { due = false; apply(); }); } }, { passive: true });
+    } else addEventListener('scroll', kick, { passive: true });
     var rt;
     addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); cur = target = wanted(); apply(); }, 120); });
-    if (window.ResizeObserver) new ResizeObserver(function () { measure(); kick(); }).observe(document.body);
+    if (window.ResizeObserver) new ResizeObserver(function () { measure(); if (SWIPE) apply(); else kick(); }).observe(document.body);
     measure();
     // built.html#ui-ux (or any group's slug) starts on that group's first card
     var fromHash = function () { var h = location.hash.slice(1); for (var k = 0; k < N; k++) if (P[k].slug && P[k].slug === h) return k; return -1; };
@@ -470,8 +506,9 @@
     var prevB = arrows.querySelector('.prev'), nextB = arrows.querySelector('.next');
     prevB.addEventListener('click', function () { turn(-1); });
     nextB.addEventListener('click', function () { turn(1); });
-    var ends = function () { var k = Math.round(cur); prevB.disabled = k <= 0; nextB.disabled = k >= N - 1; };
-    addEventListener('scroll', ends, { passive: true }); ends();
+    var ends = function () { var k = SWIPE ? goal : Math.round(cur); prevB.disabled = k <= 0; nextB.disabled = k >= N - 1; };
+    if (SWIPE) onTurn = ends; else addEventListener('scroll', ends, { passive: true });
+    ends();
 
     // a sideways swipe on a trackpad (or shift + wheel)
     stage.addEventListener('wheel', function (e) {
@@ -481,9 +518,10 @@
     }, { passive: false });
 
     // drag the wall sideways with the mouse or a finger (vertical finger moves still scroll the page)
-    var drag = null, dragged = false;
+    var dragged = false;
     stage.addEventListener('pointerdown', function (e) {
       if (e.button || openI >= 0 || e.target.closest('.reel-ticks, .reel-arrows')) return;
+      if (SWIPE && drag) return;   // a second finger: not ours
       drag = { x: e.clientX, y: e.clientY, top: scrollY, id: e.pointerId, live: false, vx: 0, lx: e.clientX, lt: performance.now() };
       dragged = false;
     });
@@ -494,10 +532,16 @@
         if (Math.abs(dx) < 8) return;
         if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // a vertical move: leave it to the page
         drag.live = true; dragged = true; sec.classList.add('dragging');
+        if (SWIPE) { drag.x = drag.lx = e.clientX; drag.from = drag.pos = cur; drag.lt = performance.now(); }   // start from where it is, with no jump
         try { stage.setPointerCapture(e.pointerId); } catch (x) {}
       }
       var now = performance.now(), dt = Math.max(1, now - drag.lt);
       drag.vx = drag.vx * .7 + ((e.clientX - drag.lx) / dt) * .3; drag.lx = e.clientX; drag.lt = now;
+      if (SWIPE) {
+        var at = drag.from - (e.clientX - drag.x) / (G.cw * 1.02);
+        drag.pos = at < 0 ? at * .3 : at > N - 1 ? N - 1 + (at - N + 1) * .3 : at;   // past the ends it resists
+        kick(); return;
+      }
       // one card's width of drag turns the wall by one card
       scrollTo({ top: drag.top - dx / (G.cw * 1.05) * perCard(), behavior: 'instant' });
     });
@@ -505,12 +549,20 @@
       if (!drag) return;
       var d = drag; drag = null; sec.classList.remove('dragging');
       if (!d.live) return;
+      if (SWIPE) {
+        // a flick goes on to the next card in that direction, however short; a slow drag settles on the nearest one
+        var v = performance.now() - d.lt > 90 ? 0 : -d.vx, flick = Math.abs(v) > .25;
+        goal = clamp(flick ? (v > 0 ? Math.floor(cur) + 1 : Math.ceil(cur) - 1) : Math.round(cur), 0, N - 1);
+        vel = clamp(v * 1000 / G.cw, -9, 9); lastT = 0; running = false; kick(); return;
+      }
       // a flick carries on to the next card in that direction
       var k = wanted() - clamp(d.vx * 1.6, -1.4, 1.4);
       scrollToCard(clamp(Math.round(k), 0, N - 1));
     };
     addEventListener('pointerup', endDrag);
     addEventListener('pointercancel', endDrag);
+    // once a swipe is sideways the page holds still under it
+    if (SWIPE) stage.addEventListener('touchmove', function (e) { if (drag && drag.live && e.cancelable) e.preventDefault(); }, { passive: false });
     // a drag is not a click: don't open the card it ended on
     ring.addEventListener('click', function (e) { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
 
@@ -523,7 +575,7 @@
 
     // when the scrolling stops, settle on the nearest card
     var st;
-    addEventListener('scroll', function () {
+    if (!SWIPE) addEventListener('scroll', function () {
       clearTimeout(st);
       st = setTimeout(function () {
         if (drag || scrubbing || openI >= 0 || !inWall()) return;
