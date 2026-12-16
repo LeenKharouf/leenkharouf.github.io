@@ -214,13 +214,18 @@
 .reel-arrows{position:absolute;inset:0;pointer-events:none;z-index:250;}
 .reel-arrow{pointer-events:auto;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid rgba(244,242,238,.18);
   background:rgba(11,11,14,.72);color:#F4F2EE;display:grid;place-items:center;cursor:pointer;
-  transition:opacity .25s ease,transform .2s ease,background .2s ease;}
+  transition:opacity .25s ease,transform .2s ease,background .2s ease,--pull .2s ease-out;}
 .reel-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 .reel-arrow.prev{left:clamp(14px,3vw,48px);}
 .reel-arrow.next{right:clamp(14px,3vw,48px);}
 .reel-arrow:hover{background:var(--c,#2D7CFF);color:#0B0B0E;transform:scale(1.06);}
 .reel-arrow:active{transform:scale(.96);}
 .reel-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+@property --pull{syntax:'<number>';inherits:true;initial-value:0;}
+/* the ring round an arrow fills as you pull that way; full (and a little bigger) = it will turn (js/reel.js pull) */
+.reel-arrow::before{content:'';position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:conic-gradient(#F4F2EE calc(var(--pull,0) * 360deg),transparent 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));}
+.reel-arrow.full{background:#F4F2EE;color:#0B0B0E;transform:scale(1.1);}
 .reel-arrow:disabled{opacity:0;pointer-events:none;}
 .reel-stage{touch-action:pan-y;}          /* sideways finger moves are ours (they turn the wall); up and down still scroll */
 .reel.dragging .reel-stage{cursor:grabbing;}

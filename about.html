@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>about · leen kharouf</title>
+<link rel="canonical" href="https://leenkharouf.com/about.html">
+<meta property="og:site_name" content="leen kharouf">
 <meta name="description" content="about leen kharouf: computer engineering at nyu abu dhabi, and a huge passion for the arts. resume and contact.">
 <meta property="og:description" content="about leen kharouf: computer engineering at nyu abu dhabi, and a huge passion for the arts. resume and contact.">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="images/favicon/lk-192.png"><link rel="apple-touch-icon" href="images/favicon/lk-180.png">
@@ -11,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/about/about-scan-paper.webp" type="image/webp">
 <link rel="stylesheet" href="css/site.css?v=4">
-<link rel="stylesheet" href="css/moments.css?v=13">
+<link rel="stylesheet" href="css/moments.css?v=15">
 <style>
 /* lines up with the header's left edge (js/site-header.js: 2.5rem, 1rem on phones) */
 :root{ --edge:2.5rem; --nav:72px; --muted:rgba(255,255,255,.82); }
@@ -122,6 +124,7 @@ footer.site-foot{border-top:1px solid rgba(255,255,255,.28);}   /* the footer is
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 .hero-txt .hero-hi p.say-hi{font-size:15px;opacity:.85;}
 .hi-mail{display:inline-block;margin-top:.5rem;text-decoration:none;font-family:'Leen Cut',sans-serif;text-transform:lowercase;font-size:clamp(1.9rem,3.9vw,3.7rem);letter-spacing:.02em;line-height:1;color:#FFD36B;white-space:nowrap;}
+@media (max-width:760px){.hi-mail{font-size:min(1.9rem,7.6vw);}}   /* small phones: the address fits, so the page can't slide sideways */
 .hi-mail .lt span{display:inline-block;transition:color .15s;}
 .hi-mail .lt span.sym{color:#fff;}
 .hi-mail:hover .lt span.sym{color:#1D1B22;}
@@ -130,6 +133,7 @@ footer.site-foot{border-top:1px solid rgba(255,255,255,.28);}   /* the footer is
 @keyframes hop{0%{transform:none}45%{transform:translateY(-.3em) rotate(var(--r))}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.hi-mail:hover .lt span{animation:none;}}
 .hi-links{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.1rem;font-family:'DM Mono',monospace;font-size:.95rem;}
+@media (max-width:360px){.hi-links{column-gap:1.1rem;}}
 .hi-links a{color:#fff;text-decoration:none;transition:color .15s;}
 .hi-links a:hover{color:#1D1B22;}
 .hero-hi a:focus-visible{outline:3px solid #fff;outline-offset:3px;}

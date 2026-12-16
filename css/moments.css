@@ -46,6 +46,7 @@
 .bubble.gone{opacity:0;}
 @media (max-width:640px){
   .vroom-row{gap:18px;}
+  .vroom-row .brand{font-size:min(76px,calc((100vw - 96px) * .264));}   /* small phones: the key and its bubble stay on screen */
   .key{width:44px;}
 }
 @media (prefers-reduced-motion:reduce){.key.idle{animation:none;transform:rotate(-8deg);}}

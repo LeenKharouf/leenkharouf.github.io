@@ -401,6 +401,7 @@
     // switch the title only once the next card is clearly in front, so it can't flip back and forth at the halfway point
     if (shown < 0 || Math.abs(cur - shown) > (SWIPE ? .54 : .62)) name(clamp(Math.round(cur), 0, N - 1));
     if (onTurn) onTurn();
+    pull();
   }
   // swipe: exactly under the finger while it's down; let go and a spring (no overshoot) carries its speed to the next card
   function swipeTick(t) {
@@ -413,6 +414,16 @@
     if (running) requestAnimationFrame(swipeTick);
   }
   var drag = null;
+  // a short pull is enough to turn the wall (NUDGE of a card: about a quarter on phones, a sixth when scrolling); less than that and it goes back. the arrow on that side fills up
+  // as you pull, and when it's full, letting go turns to the next card
+  var NUDGE = SWIPE ? .26 : .17, rest = 0, going = false, pullEls = null;
+  function past(w, from) { var d = w - from, n = Math.abs(d) < 1 ? NUDGE : .35; return clamp(Math.abs(d) < NUDGE ? from : d > 0 ? Math.ceil(w - n) : Math.floor(w + n), 0, N - 1); }
+  function pull() {
+    if (!pullEls) return;
+    var d = SWIPE ? (drag && drag.live ? cur - Math.round(drag.from) : 0) : going ? 0 : wanted() - rest;
+    var p = clamp(Math.abs(d) / NUDGE, 0, 1); if (p < .06) p = 0;
+    pullEls.forEach(function (el, k) { var v = (k ? d > 0 : d < 0) ? p : 0; el.style.setProperty('--pull', v.toFixed(2)); el.classList.toggle('full', v === 1); });
+  }
   function tick() {
     target = wanted();
     var gap = target - cur;
@@ -504,6 +515,7 @@
       '<button type="button" class="reel-arrow next" aria-label="next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
     stage.appendChild(arrows);
     var prevB = arrows.querySelector('.prev'), nextB = arrows.querySelector('.next');
+    pullEls = [prevB, nextB];
     prevB.addEventListener('click', function () { turn(-1); });
     nextB.addEventListener('click', function () { turn(1); });
     var ends = function () { var k = SWIPE ? goal : Math.round(cur); prevB.disabled = k <= 0; nextB.disabled = k >= N - 1; };
@@ -550,14 +562,14 @@
       var d = drag; drag = null; sec.classList.remove('dragging');
       if (!d.live) return;
       if (SWIPE) {
-        // a flick goes on to the next card in that direction, however short; a slow drag settles on the nearest one
+        // a flick goes on to the next card in that direction, however short; a slow drag only has to pass NUDGE
         var v = performance.now() - d.lt > 90 ? 0 : -d.vx, flick = Math.abs(v) > .25;
-        goal = clamp(flick ? (v > 0 ? Math.floor(cur) + 1 : Math.ceil(cur) - 1) : Math.round(cur), 0, N - 1);
+        goal = clamp(flick ? (v > 0 ? Math.floor(cur) + 1 : Math.ceil(cur) - 1) : past(cur, Math.round(d.from)), 0, N - 1);
         vel = clamp(v * 1000 / G.cw, -9, 9); lastT = 0; running = false; kick(); return;
       }
       // a flick carries on to the next card in that direction
       var k = wanted() - clamp(d.vx * 1.6, -1.4, 1.4);
-      scrollToCard(clamp(Math.round(k), 0, N - 1));
+      rest = past(k, rest); going = true; scrollToCard(rest);
     };
     addEventListener('pointerup', endDrag);
     addEventListener('pointercancel', endDrag);
@@ -573,15 +585,19 @@
       else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
     });
 
-    // when the scrolling stops, settle on the nearest card
+    // when the scrolling stops, carry on to the next card in the direction it was going (or back, if it barely moved)
     var st;
+    if (!SWIPE) ['wheel', 'pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, function () { going = false; }, { passive: true }); });
     if (!SWIPE) addEventListener('scroll', function () {
       clearTimeout(st);
+      if (!inWall()) { rest = near(); going = false; }
       st = setTimeout(function () {
         if (drag || scrubbing || openI >= 0 || !inWall()) return;
-        var w = wanted(), k = clamp(Math.round(w), 0, N - 1);
-        if (Math.abs(w - k) > .03) scrollToCard(k);
-      }, 170);
+        var w = wanted(), k = going ? rest : past(w, rest);
+        rest = k; going = Math.abs(w - k) > .03;
+        if (going) scrollToCard(k);
+        pull();
+      }, 130);
     }, { passive: true });
 
     // the build page gives the wall a small turn and back on arrival, so it's clear it moves sideways

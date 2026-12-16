@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="images/favicon/lk-192.png"><link rel="apple-touch-icon" href="images/favicon/lk-180.png">
 <title>leen kharouf</title>
+<link rel="canonical" href="https://leenkharouf.com/">
+<meta property="og:site_name" content="leen kharouf">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"leen kharouf","url":"https://leenkharouf.com/"}</script>
 <meta name="description" content="leen kharouf studied computer engineering at nyu abu dhabi. apps, product design, research, paintings and woodwork.">
 <meta property="og:description" content="leen kharouf studied computer engineering at nyu abu dhabi. apps, product design, research, paintings and woodwork.">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&family=Figtree:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -15,7 +18,7 @@
 } }
 </script>
 <link rel="stylesheet" href="css/folder.css?v=3">
-<link rel="stylesheet" href="css/moments.css?v=14">
+<link rel="stylesheet" href="css/moments.css?v=15">
 <style>
 /* images: web sizes + no casual saving */
 picture{display:contents;}
@@ -625,7 +628,6 @@ footer{
 .portrait #browL,.portrait #browR{transition:transform .5s cubic-bezier(.3,1.6,.5,1);}
 .portrait #zL,.portrait #zM,.portrait #zR{cursor:none;}
 @media (prefers-reduced-motion: reduce){
-  .portrait #strokeMask path,.portrait #scrib{stroke-dashoffset:0 !important;}
   .portrait #browL,.portrait #browR{transition:none;}
 }
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
@@ -932,7 +934,7 @@ footer{
 .more-link{display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Mono',monospace;font-size:1rem;letter-spacing:.04em;color:var(--yellow);text-decoration:none;transition:color .15s;}
 .more-link:hover{color:var(--warm);}
 </style>
-<link rel="stylesheet" href="css/reel.css?v=53">
+<link rel="stylesheet" href="css/reel.css?v=54">
 <link rel="stylesheet" href="css/scenes.css?v=12">
 <style>
 /* the nav over the dark projects sheet */
@@ -1393,9 +1395,9 @@ const BOIL = (function(){
     const maskFull = $('maskFull'), scrib = $('scrib'), turb = $('turb');
     const strokes = [...svg.querySelectorAll('#strokeMask path')];
 
-    if (REDUCED) {
-      // still portrait: no drawing-in, no wobble
-      svg.querySelectorAll('[filter]').forEach(g => g.removeAttribute('filter'));
+    // less motion asked for: it still draws itself (nothing moves across the screen), but it doesn't wobble
+    if (REDUCED) svg.querySelectorAll('[filter]').forEach(g => g.removeAttribute('filter'));
+    if (!svg.animate) {
       if (maskFull) maskFull.setAttribute('opacity', 1);
       [...strokes, scrib].forEach(p => p && (p.style.strokeDashoffset = 0));
     } else {
@@ -1408,7 +1410,8 @@ const BOIL = (function(){
         last = p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur, delay: t, fill: 'forwards', easing: 'linear' });
         t += dur * 0.5 + GAP;
       });
-      if (last && maskFull) last.finished.then(() => maskFull.setAttribute('opacity', 1)).catch(() => {});
+      if (maskFull) setTimeout(() => maskFull.setAttribute('opacity', 1), t + 1500);   // whatever happens, the whole drawing is there
+      if (last && maskFull && last.finished) last.finished.then(() => maskFull.setAttribute('opacity', 1)).catch(() => {});
       else if (maskFull) maskFull.setAttribute('opacity', 1);
       if (scrib) {
         const SL = scrib.getTotalLength();
@@ -1416,7 +1419,7 @@ const BOIL = (function(){
         scrib.animate([{ strokeDashoffset: SL }, { strokeDashoffset: 0 }], { duration: 700, fill: 'forwards', easing: 'cubic-bezier(.5,0,.3,1)' });
       }
       // gentle hand-drawn line wobble: the shared boil timer steps its noise seed (with the name's)
-      if (turb) { BOIL.portrait = svg; BOIL.turbs.push(turb); BOIL.match(); }
+      if (turb && !REDUCED) { BOIL.portrait = svg; BOIL.turbs.push(turb); BOIL.match(); }
     }
     // eyebrows: hover a brow to lift it, hover between them to lift both
     const bL = $('browL'), bR = $('browR'), up = 'translateY(-14px)';
@@ -1505,7 +1508,7 @@ const BOIL = (function(){
 })();
 </script>
 <script>FoldType.mount(document.getElementById('foldsig'), { letters: ['L','E','E','N','.','K','H','A','R','O','U','F'], shapes: ['twist','room','diamond','flat'], mode: 'hover', fill: .8 });</script>
-<script src="js/reel.js?v=49"></script>
+<script src="js/reel.js?v=50"></script>
 <script>
 // ---- the cups (js/cups.js): the scene loads only when it's about to scroll into view ----
 (function(){
