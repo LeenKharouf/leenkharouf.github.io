@@ -2,23 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="images/favicon/lk-192.png"><link rel="apple-touch-icon" href="images/favicon/lk-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tiny apps · leen kharouf</title>
 <meta name="description" content="small apps leen kharouf built for her own day-to-day: driving, money, tutoring and work.">
+<meta property="og:description" content="small apps leen kharouf built for her own day-to-day: driving, money, tutoring and work.">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/900.css">
+<link rel="stylesheet" href="css/moments.css?v=13">
 <style>
 /* images + videos: no casual saving */
 img,video{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--yellow:#FFD166;
+  --blue:#1A6FBF;--sky:#A2D4F6;--green:#52B788;--yellow:#FFD166;
   --orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;--warm:#F7F3EC;--paper:#EFE9DE;
   /* this page's own */
   --dim:rgba(42,31,26,.66);--faint:rgba(42,31,26,.44);--line:rgba(42,31,26,.12);--ground:var(--warm);
 }
 html{scroll-behavior:smooth;}
-body{font-family:'Raleway',sans-serif;background:var(--ground);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+html,body{overflow-x:clip;}
+body{font-family:'Raleway',sans-serif;background:var(--ground);color:var(--ink);-webkit-font-smoothing:antialiased;}
 body::after{
   content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.05;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -29,7 +34,7 @@ body::after{
 footer{background:var(--blue);padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid rgba(42,31,26,0.15);}
 .foot-name{font-size:1.2rem;font-weight:700;color:var(--warm);}
 .foot-links{display:flex;gap:2rem;}
-.foot-links a{font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(184,228,249,0.55);text-decoration:none;transition:color 0.15s;letter-spacing:0.08em;}
+.foot-links a{font-family:'DM Mono',monospace;font-size:0.8rem;color:rgba(226,243,252,0.95);text-decoration:none;transition:color 0.15s;letter-spacing:0.08em;}
 .foot-links a:hover{color:var(--yellow);}
 
 /* ---- the page ---- */
@@ -61,7 +66,7 @@ ul.feats li.on button{opacity:1}
 ul.feats li.on .bar{opacity:1}
 
 /* the NFC tag: a real-looking round sticker so it can't be missed */
-.tagrow{display:flex;align-items:center;gap:16px;background:#fff;border:1.5px solid rgba(201,75,45,.25);border-radius:20px;padding:14px 18px 14px 14px;max-width:420px}
+.tagrow{display:flex;align-items:center;gap:16px;background:#fff;border:1.5px solid rgba(201,75,45,.25);border-radius:999px;padding:12px 26px 12px 12px;max-width:420px;width:max-content}
 .sticker{position:relative;flex:none;width:58px;height:58px;border-radius:50%;background:var(--rust);display:flex;align-items:center;justify-content:center;
          box-shadow:inset 0 -3px 0 rgba(0,0,0,.12),0 4px 10px rgba(201,75,45,.3)}
 .sticker svg{width:28px;height:28px}
@@ -88,15 +93,22 @@ ul.feats li.on .bar{opacity:1}
 .app.vroom{grid-template-columns:minmax(0,1fr);gap:36px}
 .vroom .head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:start}
 .vroom .head > :not(ul){grid-column:1}
+.vroom .head .vroom-row{margin-bottom:.1em}
+.vroom .head .line{order:1}
+.vroom .head .tagrow{order:2}
+.vroom .head ul.feats{order:3}
 .vroom .head ul.feats{grid-column:2;grid-row:1 / span 3;margin-top:0}
 ul.feats.plain li{position:relative;padding:9px 0 11px 30px;font-size:16px;line-height:1.5;font-weight:600;color:var(--ink)}
 ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;border-radius:6px;background:var(--k)}
-.demo iframe{display:block;width:100%;aspect-ratio:1000/700;border:0;background:transparent;border-radius:22px}
+/* the vroom demo: no frame, full width of the window at every size (it measures itself and tells us its height) */
+.demo{position:relative;left:50%;width:100vw;margin-left:-50vw}
+.demo iframe{display:block;width:100%;height:min(calc(64vw + 64px),calc(100svh - 62px));border:0;background:transparent;border-radius:0}
 .spendr{--c:#1a6fd4;--c2:#e05c1a;--c3:#1a1a1a;--c4:#2d9e6b}
 .tutr{--c:#2952ff;--c2:#7b5cff;--c3:#1f9d6b;--c4:#e0453a}
 .workr{--c:#1a6fd4;--c2:#7b5cff;--c3:#e05c1a;--c4:#2d9e6b}
 
 @media (max-width:900px){ .wrap{padding-top:112px} }
+@media (max-width:600px){ .wrap{padding-left:1rem;padding-right:1rem} }   /* the nav's side margin */
 @media (max-width:820px){
   .app{grid-template-columns:minmax(0,1fr);gap:32px}
   .app:nth-child(even) .head{order:0}
@@ -107,36 +119,93 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
   .vroom .head{grid-template-columns:minmax(0,1fr)}
   .vroom .head ul.feats{grid-column:1;grid-row:auto}
 }
-@media (max-width:540px){ footer{flex-direction:column;gap:1rem;text-align:center;} }
+/* phones: the clip first, then just the bullet for the clip that's playing (with its progress bar), and dots to jump between the four */
+.mob{display:none}
+@media (max-width:767px){
+  /* each app reads top to bottom: its name and line, then the clip, then the bullet for the clip that's playing */
+  .app[data-app],.desk-app{display:flex;flex-direction:column;gap:18px}
+  [data-app] .head{order:0;gap:10px}
+  [data-app] .screen,[data-app] .desk{order:1}
+  [data-app] .mob{order:2;display:block}
+  .phones{margin-top:64px;gap:72px}
+  .desk-app{margin-top:72px}
+  .name{font-size:44px}
+  .line{font-size:16px}
+  .intro{font-size:17px}
+  .wrap{padding-bottom:64px}
+  .vroom .head{gap:20px}
+  .vroom .head .tagrow{margin-top:4px}
+  .tagrow{padding:10px 22px 10px 10px;gap:14px}
+  .sticker{width:44px;height:44px}
+  /* short enough that the clip, its bullet and the dots fit on one screen */
+  .app[data-app] .screen{height:min(60svh,560px);width:auto;margin:0 auto}
+  [data-app] ul.feats,.vroom ul.feats.plain{display:none}
+  .vroom .mob{display:block}
+  .app.vroom{gap:22px}
+  .vroom .mob-dots{margin-top:4px}
+  .mob-feat{font-size:16px;line-height:1.45;font-weight:600;color:var(--ink);min-height:2.9em;transition:opacity .2s ease}
+  .mob-feat.out{opacity:0}
+  .mob-bar{display:block;height:2px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+  .mob-bar i{display:block;height:100%;width:0;background:var(--c)}
+  .mob-dots{display:flex;gap:4px;margin-top:10px}
+  .mob-dots button{all:unset;box-sizing:border-box;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .mob-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.2;transition:opacity .2s,transform .2s}
+  .mob-dots button[aria-current="true"]::before{opacity:1;background:var(--c);transform:scale(1.2)}
+  .mob-dots button:focus-visible{outline:2px solid var(--c);border-radius:50%}
+}
+@media (max-width:540px){ footer{flex-direction:column;align-items:flex-start;gap:1rem;padding:1.8rem 1rem;} .foot-links{gap:1.6rem;flex-wrap:wrap;} }
 @media (prefers-reduced-motion:reduce){ .sticker::after{animation:none} }
 </style>
 </head>
 <body>
-<script src="js/site-header.js"></script>
+<script src="js/site-header.js?v=30"></script>
+<script src="js/vroom-embed.js"></script>
 
 <div class="wrap">
-  <div class="eyebrow">Things I built</div>
   <h1>tiny apps<span>!</span></h1>
-  <p class="intro">Small apps I built for my own day-to-day: driving, money, tutoring and work. Each one started because I wanted something simpler than what was out there. The clips below use made-up data.</p>
+  <p class="intro">Small apps I built for my own day-to-day: driving, money, tutoring and work. Each one started because I wanted something simpler than what was out there.</p>
 
   <div class="phones">
     <section class="app vroom" id="vroom">
       <div class="head">
-        <div class="name">vroom</div>
+        <!-- the vroom wordmark: "vr" + the car + "m". drag the key onto the car (or click the car) and it drives off (js/moments.js) -->
+        <div class="vroom-row">
+          <div class="brand mo"><span aria-hidden="true">vr</span><svg class="car" id="car" viewBox="0 0 128 66" role="button" tabindex="0" aria-label="vroom: drive the car off and back">
+            <path d="M4 50 L4 38 C4 30.5 9 27.5 16.5 26.5 L38 24 L53 10.5 C56 7.8 60 6.5 64.5 6.5 L87 6.5 C93 6.5 98 8.5 101 12.5 L110.5 25 L117 26.8 C123 28.5 125.5 32.5 125.5 38.5 L125.5 50 Z" fill="#C94B2D"/>
+            <path d="M57 12.5 L76 12.5 L76 24 L45 24 Z" fill="#F7F3EC" opacity="0.92"/>
+            <path d="M81 12.5 L88.5 12.5 C91.5 12.5 93.5 13.5 95 15.5 L101.5 24 L81 24 Z" fill="#F7F3EC" opacity="0.92"/>
+            <circle cx="121" cy="37" r="3.4" fill="#FFD166"/>
+            <circle cx="34" cy="48" r="15.5" fill="#2A1F1A"/><circle cx="34" cy="48" r="6" fill="#F7F3EC"/>
+            <circle cx="94" cy="48" r="15.5" fill="#2A1F1A"/><circle cx="94" cy="48" r="6" fill="#F7F3EC"/>
+          </svg><span aria-hidden="true">m</span></div>
+          <div class="key-spot">
+            <div class="key idle" id="key" role="button" tabindex="0" aria-label="car key: drag it onto the car to start it"><svg viewBox="0 0 62 120" aria-hidden="true">
+              <defs><linearGradient id="kb" x1="0" x2="1"><stop offset="0" stop-color="#d9dcdf"/><stop offset=".5" stop-color="#f6f7f8"/><stop offset="1" stop-color="#aeb3b8"/></linearGradient>
+              <linearGradient id="kf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3640"/><stop offset="1" stop-color="#1D1B22"/></linearGradient></defs>
+              <circle cx="31" cy="9" r="7.5" fill="none" stroke="#b9bec3" stroke-width="3"/>
+              <rect x="9" y="14" width="44" height="52" rx="16" fill="url(#kf)"/>
+              <rect x="15" y="19" width="16" height="6" rx="3" fill="#fff" opacity=".18"/>
+              <circle cx="31" cy="38" r="8" fill="#C94B2D"/><circle cx="31" cy="38" r="3" fill="#fff" opacity=".35"/>
+              <rect x="22" y="52" width="18" height="5" rx="2.5" fill="#fff" opacity=".12"/>
+              <path d="M26 64h10v48l-5 6-5-6v-6h-4v-5h4v-5h-3v-5h3z" fill="url(#kb)" stroke="#9aa0a6" stroke-width=".8"/>
+            </svg></div>
+            <div class="bubble" id="bubble">drag me to the car to start it</div>
+          </div>
+        </div>
         <div class="tagrow">
           <div class="sticker"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M10.5 6a8.5 8.5 0 0 1 0 12"/><path d="M14 3.5a12 12 0 0 1 0 17"/></svg></div>
-          <div><b>Opens with an NFC tag</b><span>There's a tag on my car's phone mount. I tap my phone on it and vroom opens.</span></div>
+          <div><b>opens with an NFC tag</b></div>
         </div>
         <p class="line">A one-tap launcher for the car, so I'm not scrolling through apps while I'm about to drive.</p>
         <ul class="feats plain">
-          <li>My own audio as big tiles: liked songs, podcasts, Quran and athkar</li>
-          <li>Knows the time of day, so morning athkar comes up in the morning and Surat al Kahf on Fridays</li>
-          <li>Saved places underneath that open straight into driving directions</li>
-          <li>Opens straight from the tag with a short intro. No account, it all lives on my phone</li>
+          <li>my own audio as big tiles: liked songs, podcasts, Quran and athkar</li>
+          <li>knows the time of day, so morning athkar comes up in the morning and surat al kahf on fridays</li>
+          <li>saved places underneath that open straight into driving directions</li>
+          <li>opens straight from the tag with a short intro. no account, it all lives on my phone</li>
         </ul>
       </div>
       <!-- the interactive NFC demo (demos/vroom-nfc): drag the phone onto the holder. it loads only when it comes near the screen -->
-      <div class="demo"><iframe src="demos/vroom-nfc/index.html" title="vroom demo: drag the phone onto the NFC tag on the phone holder" loading="lazy" allow="autoplay"></iframe></div>
+      <div class="demo"><iframe id="vroom-demo" data-vroom src="demos/vroom-nfc/index.html?v=4" title="vroom demo: drag the phone onto the NFC tag on the phone holder" loading="lazy" allow="autoplay"></iframe></div>
     </section>
 
     <section class="app spendr" id="spendr" data-app="spendr">
@@ -144,13 +213,13 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
         <div class="name">spendr</div>
         <p class="line">A spending tracker built around one monthly budget and one savings goal.</p>
         <ul class="feats">
-          <li><button type="button">Log a spend in a few taps, in any currency</button><span class="bar"><i></i></span></li>
-          <li><button type="button">See what's left this month, with a limit for each category</button><span class="bar"><i></i></span></li>
-          <li><button type="button">Go over budget and it shows exactly how much came out of savings</button><span class="bar"><i></i></span></li>
-          <li><button type="button">Charts by category and day, and every transaction in one list</button><span class="bar"><i></i></span></li>
+          <li><button type="button">log a spend in a few taps, in any currency</button><span class="bar"><i></i></span></li>
+          <li><button type="button">see what's left this month, with a limit for each category</button><span class="bar"><i></i></span></li>
+          <li><button type="button">go over budget and it shows exactly how much came out of savings</button><span class="bar"><i></i></span></li>
+          <li><button type="button">charts by category and day, and every transaction in one list</button><span class="bar"><i></i></span></li>
         </ul>
       </div>
-      <div class="screen"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/spendr-1.jpg" class="on"></video><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
+      <div class="screen"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/spendr-1.jpg" class="on" aria-label="spendr, logging a spend and checking the budget"></video><video aria-hidden="true" muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
     </section>
 
     <section class="app tutr" id="tutr" data-app="tutr">
@@ -158,13 +227,13 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
         <div class="name">tutr</div>
         <p class="line">Everything for my tutoring in one place: students, sessions and getting paid.</p>
         <ul class="feats">
-          <li><button type="button">Each student has their own rate, for in-person and online</button><span class="bar"><i></i></span></li>
-          <li><button type="button">Log a session in one tap straight from the week's schedule</button><span class="bar"><i></i></span></li>
-          <li><button type="button">Make an invoice for any student or family and download it as a PDF</button><span class="bar"><i></i></span></li>
-          <li><button type="button">See who owes what, and nudge them on WhatsApp</button><span class="bar"><i></i></span></li>
+          <li><button type="button">each student has their own rate, for in-person and online</button><span class="bar"><i></i></span></li>
+          <li><button type="button">log a session in one tap straight from the week's schedule</button><span class="bar"><i></i></span></li>
+          <li><button type="button">make an invoice for any student or family and download it as a PDF</button><span class="bar"><i></i></span></li>
+          <li><button type="button">see who owes what, and nudge them on WhatsApp</button><span class="bar"><i></i></span></li>
         </ul>
       </div>
-      <div class="screen"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/tutr-1.jpg" class="on"></video><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
+      <div class="screen"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/tutr-1.jpg" class="on" aria-label="tutr, logging a session and making an invoice"></video><video aria-hidden="true" muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
     </section>
   </div>
 
@@ -173,13 +242,13 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
       <div class="name">workr</div>
       <p class="line">My desktop task app, built to help me start on time and keep going.</p>
       <ul class="feats">
-        <li><button type="button">One thing at a time: a single "right now" card, everything else tucked away</button><span class="bar"><i></i></span></li>
-        <li><button type="button">Focus sessions sized to each task, with breaks that end themselves</button><span class="bar"><i></i></span></li>
-        <li><button type="button">Momentum points and a streak for starting on time</button><span class="bar"><i></i></span></li>
-        <li><button type="button">A morning brief of my inbox and calls, waiting each weekday</button><span class="bar"><i></i></span></li>
+        <li><button type="button">one thing at a time: a single "right now" card, everything else tucked away</button><span class="bar"><i></i></span></li>
+        <li><button type="button">focus sessions sized to each task, with breaks that end themselves</button><span class="bar"><i></i></span></li>
+        <li><button type="button">points and a streak for starting on time</button><span class="bar"><i></i></span></li>
+        <li><button type="button">a morning brief of my inbox and calls, waiting each weekday</button><span class="bar"><i></i></span></li>
       </ul>
     </div>
-    <div class="desk"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/workr-1.jpg" class="on"></video><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
+    <div class="desk"><video muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false" poster="media/tiny-apps/workr-1.jpg" class="on" aria-label="workr, the right now card and a focus session"></video><video aria-hidden="true" muted playsinline preload="auto" controlslist="nodownload" disablepictureinpicture draggable="false"></video></div>
   </section>
 
   <p class="note">All recordings use made-up data.</p>
@@ -191,7 +260,7 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
     <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
     <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
     <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
-    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+    <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
   </div>
 </footer>
 
@@ -205,16 +274,33 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
     var items=[].slice.call(sec.querySelectorAll('ul.feats li'));
     var vids=[].slice.call(sec.querySelectorAll('video'));
     var cur=-1, front=0, visible=false, raf=0;
+    // phones: one bullet at a time under the clip, plus dots
+    var mob=document.createElement('div'); mob.className='mob';
+    mob.innerHTML='<p class="mob-feat" aria-live="polite"></p><span class="mob-bar"><i></i></span><div class="mob-dots" role="group" aria-label="'+app+' clips"></div>';
+    mob._texts=items.map(function(li){return li.querySelector('button').textContent;});
+    (sec.querySelector('.screen,.desk')).insertAdjacentElement('afterend',mob);
+    var mFeat=mob.querySelector('.mob-feat'), mBar=mob.querySelector('.mob-bar i'), mDots=mob.querySelector('.mob-dots'), fadeT=0;
+    items.forEach(function(li,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','clip '+(k+1)+' of '+items.length+': '+li.querySelector('button').textContent);
+      b.addEventListener('click',function(){cur=-1;show(k);});mDots.appendChild(b);});
+    function mobShow(i){
+      [].forEach.call(mDots.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false');});
+      mBar.style.width='0%';
+      var txt=items[i].querySelector('button').textContent;
+      if(!mFeat.textContent){mFeat.textContent=txt;return;}
+      clearTimeout(fadeT); mFeat.classList.add('out');
+      fadeT=setTimeout(function(){mFeat.textContent=txt;mFeat.classList.remove('out');},200);
+    }
     function src(i){return MEDIA+app+'-'+(i+1)+'.mp4';}
     function tick(){
       var v=vids[front], it=items[cur];
-      if(it&&v.duration){it.querySelector('.bar i').style.width=(100*v.currentTime/v.duration)+'%';}
+      if(it&&v.duration){var pc=(100*v.currentTime/v.duration)+'%';it.querySelector('.bar i').style.width=pc;mBar.style.width=pc;}
       raf=requestAnimationFrame(tick);
     }
     function show(i){
       if(i===cur&&!vids[front].paused)return;
       cur=i;
       items.forEach(function(li,k){li.classList.toggle('on',k===i);li.querySelector('.bar i').style.width='0%';});
+      mobShow(i);
       var back=1-front, nv=vids[back], ov=vids[front];
       nv.src=src(i); nv.currentTime=0;
       var go=function(){
@@ -233,7 +319,7 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
     vids.forEach(function(v){v.addEventListener('ended',function(){if(v===vids[front]&&!REDUCE)show((cur+1)%items.length);});});
     items.forEach(function(li,k){li.querySelector('button').addEventListener('click',function(){cur=-1;show(k);});});
     if(REDUCE){vids[0].preload='none';}else{vids[0].src=src(0);}
-    cur=0; items[0].classList.add('on');
+    cur=0; items[0].classList.add('on'); mobShow(0);
     try{
       new IntersectionObserver(function(es){es.forEach(function(e){
         visible=e.isIntersecting;
@@ -245,14 +331,56 @@ ul.feats.plain li::before{content:"";position:absolute;left:0;top:13px;width:16p
   });
 </script>
 <script>
-// the demo's height follows its content (the drawing plus its control bar), whatever the width
-(function(){
-  var f=document.querySelector('.demo iframe'); if(!f) return;
-  function fit(){ try{ var w=f.contentDocument&&f.contentDocument.querySelector('.wrap'); if(w) f.style.height=Math.ceil(w.getBoundingClientRect().height+24)+'px'; }catch(e){} }
-  f.addEventListener('load',function(){ fit(); setTimeout(fit,300); try{ new ResizeObserver(fit).observe(f.contentDocument.querySelector('.wrap')); }catch(e){} });
-  window.addEventListener('resize',fit);
-})();
+  // vroom on phones: the same one-bullet-at-a-time strip as the other apps, under the demo. no clips here, so a timer moves it on.
+  (function(){
+    var sec=document.getElementById('vroom'); if(!sec)return;
+    var items=[].slice.call(sec.querySelectorAll('ul.feats.plain li')); if(!items.length)return;
+    var REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches, small=matchMedia('(max-width: 767px)');
+    var mob=document.createElement('div'); mob.className='mob';
+    mob.innerHTML='<p class="mob-feat" aria-live="polite"></p><span class="mob-bar"><i></i></span><div class="mob-dots" role="group" aria-label="vroom features"></div>';
+    sec.querySelector('.demo').insertAdjacentElement('afterend',mob);
+    mob._texts=items.map(function(li){return li.textContent;});
+    var feat=mob.querySelector('.mob-feat'), bar=mob.querySelector('.mob-bar i'), dots=mob.querySelector('.mob-dots');
+    var cur=0, t0=0, visible=false, raf=0, fadeT=0, DUR=4800;
+    items.forEach(function(li,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','feature '+(k+1)+' of '+items.length+': '+li.textContent);
+      b.addEventListener('click',function(){show(k);});dots.appendChild(b);});
+    function show(i){
+      cur=i; t0=performance.now(); bar.style.width='0%';
+      [].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false');});
+      var txt=items[i].textContent;
+      if(!feat.textContent){feat.textContent=txt;return;}
+      clearTimeout(fadeT); feat.classList.add('out');
+      fadeT=setTimeout(function(){feat.textContent=txt;feat.classList.remove('out');},200);
+    }
+    function tick(t){
+      raf=0; if(!visible||!small.matches||REDUCE)return;
+      var k=(t-t0)/DUR; bar.style.width=Math.min(100,k*100)+'%';
+      if(k>=1)show((cur+1)%items.length);
+      raf=requestAnimationFrame(tick);
+    }
+    function run(){ if(!raf&&visible&&small.matches&&!REDUCE){t0=performance.now()-(parseFloat(bar.style.width)||0)/100*DUR;raf=requestAnimationFrame(tick);} }
+    show(0);
+    new IntersectionObserver(function(es){visible=es[es.length-1].isIntersecting; run();},{threshold:0.3}).observe(mob);
+    small.addEventListener('change',run);
+  })();
+</script>
+<script>
+  // phones: each bullet strip is as tall as its longest bullet, so the bar and dots never jump when the text changes
+  (function(){
+    function fit(){
+      document.querySelectorAll('.mob').forEach(function(m){
+        var f=m.querySelector('.mob-feat'); if(!m._texts||!f.offsetParent)return;
+        var keep=f.textContent, mx=0; f.style.minHeight='0';
+        m._texts.forEach(function(t){f.textContent=t; mx=Math.max(mx,f.offsetHeight);});
+        f.textContent=keep; f.style.minHeight=mx+'px';
+      });
+    }
+    fit(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+    var t; addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,150);});
+  })();
 </script>
 <script src="js/protect-images.js" defer></script>
+<script src="js/moments.js?v=20"></script>
+<script>Moments.vroom();</script>
 </body>
 </html>

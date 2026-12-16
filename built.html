@@ -3,50 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>built · leen kharouf</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="images/favicon/lk-192.png"><link rel="apple-touch-icon" href="images/favicon/lk-180.png">
+<title>build · leen kharouf</title>
+<meta name="description" content="things leen kharouf has built: apps, product design, research papers, hardware and experiments.">
+<meta property="og:description" content="things leen kharouf has built: apps, product design, research papers, hardware and experiments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700;800;900&family=DM+Mono&family=Figtree:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/reel.css?v=52">
+<link rel="stylesheet" href="css/scenes.css?v=12">
 <style>
-/* full width, lined up with the header (same side padding) */
-:root{--edge:2.5rem;}
-@media(max-width:600px){ :root{--edge:1rem;} }
-.band{background:var(--green);padding:9rem var(--edge) 4rem;position:relative;overflow:hidden;border-bottom:1.5px solid rgba(42,31,26,0.08);}
-.band::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0.04;mix-blend-mode:multiply;background-size:160px 160px;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
-.band .page-title{position:relative;color:var(--warm);font-size:clamp(3.5rem,8vw,7.5rem);line-height:.88;}
-.band .page-line{position:relative;color:rgba(247,243,236,0.85);font-style:italic;margin-top:1.5rem;}
-.page.wide{max-width:none;margin:0;padding:2.5rem var(--edge) 5rem;}
-.page.wide .cards{gap:clamp(1rem,2.2vw,2rem);}
-.page.wide .card-title{font-size:clamp(1.6rem,2.8vw,2.4rem);}
-@media(max-width:600px){ .band{padding-top:7rem;padding-bottom:3rem;} }
+/* lined up with the header (same side padding as js/site-header.js) */
+:root{--edge:2.5rem;--nav:64px;--ink:#1D1B22;}
+@media(max-width:600px){ :root{--edge:1rem;--nav:53px;} }
+/* one font on this page: the site's sans, regular, ~18px. no monospace */
+.build,.build *{font-family:'Raleway',sans-serif;}
+footer.site-foot .foot-links a{font-family:'Raleway',sans-serif;font-size:.85rem;letter-spacing:.02em;}
+.build{padding:var(--nav) var(--edge) clamp(3rem,8vh,5rem);}
+.build .tabs{padding-top:clamp(1.25rem,3.5vh,2rem);}
+.build .folder{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;}
+
+/* the names: half the old size so the whole list fits one screen. ink at 35%; the active one in its group colour */
+.build .tabs{gap:0;}
+.build .tab{font-size:clamp(18px,1.55vw,23px);font-weight:900;letter-spacing:-.02em;line-height:1.25;color:var(--ink);opacity:.35;}
+.build .tab:hover{opacity:.6;}
+.build .tab.on{opacity:1;color:var(--c);}
+/* group labels: the hand-drawn words in the group's colour (engineering and experiments have none yet, so typed) */
+.build .tab-group{margin:1.15rem 0 .35rem;color:var(--c);font-size:18px;font-weight:700;letter-spacing:0;line-height:1.2;}
+.build .tab-group:first-child{margin-top:0;}
+.build .tab-group.drawn svg{display:block;width:auto;max-width:100%;overflow:visible;}
+
+/* the info: the whole right half, held in view and centred under the header */
+.build .fold-card{padding:0;}
+@media (min-width:761px){
+  .build .fold-card{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));min-height:0 !important;display:flex;flex-direction:column;justify-content:center;}
+}
+.build .fold-card p{font-family:'Raleway',sans-serif;font-size:18px;font-weight:400;line-height:1.6;max-width:560px;margin:18px 0 0;color:var(--ink);}
+.build .fold-card a.go{font-family:'Raleway',sans-serif;font-size:18px;font-weight:400;color:var(--c);margin-top:12px;}
+/* previews: big, uncropped, rounded, no frame or shadow */
+.build .pic,.build .pic.phone{display:block;margin:0;width:auto;height:auto;max-width:100%;max-height:460px;aspect-ratio:auto;object-fit:contain;border-radius:12px;box-shadow:none;}
+/* papers */
+.build .pubs{margin:0;}
+.build .pubs b{font-size:24px;font-weight:800;letter-spacing:-.02em;}
+.build .pubs span{font-family:'Raleway',sans-serif;font-size:18px;font-weight:400;opacity:.7;}
+.build .pubs i{font-family:'Raleway',sans-serif;font-size:18px;font-weight:400;}
+@media (max-width:760px){
+  .build .folder{grid-template-columns:1fr;gap:2.5rem;}
+  .build .tab{font-size:22px;}
+  .build .fold-card{min-height:0 !important;}
+  .build .pic,.build .pic.phone{max-height:min(460px,60svh);}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 footer.site-foot{padding-left:var(--edge);padding-right:var(--edge);}
+/* the reel starts right under the nav: square top, no shadow */
+.reel.flat{border-radius:0;box-shadow:none;}
+body.reel-dark nav.site-nav{background:#0B0B0E !important;}
+body.reel-dark nav.site-nav .nav-name,body.reel-dark nav.site-nav .nav-links a{color:#F4F2EE !important;}
 </style>
 </head>
 <body>
-<script src="js/site-header.js"></script>
+<script src="js/site-header.js?v=30"></script>
 
-<header class="band">
-  <h1 class="page-title">built</h1>
-  <p class="page-line">products, engineering, research and experiments</p>
-</header>
-
-<main class="page wide">
-
-  <div class="filters" role="group" aria-label="filter projects">
-    <button type="button" data-f="all" aria-pressed="true">all</button>
-    <button type="button" data-f="products" aria-pressed="false">products</button>
-    <button type="button" data-f="engineering" aria-pressed="false">engineering</button>
-    <button type="button" data-f="research" aria-pressed="false">research</button>
-    <button type="button" data-f="experiments" aria-pressed="false">experiments</button>
-  </div>
-
-  <div class="cards" id="big"></div>
-
-  <h2 class="sec-title list-head" id="more-head">more</h2>
-  <ul class="rows" id="small"></ul>
-
-  <p class="empty-note" id="empty" hidden>nothing here yet.</p>
+<main class="build-reel">
+  <h1 class="visually-hidden">build</h1>
+  <!-- every project on one curved wall (js/reel.js, css/reel.css); data: REEL_ALL in js/work.js -->
+  <section class="reel flat" id="work" data-src="REEL_ALL" data-per="26" aria-label="everything i've built">
+    <div class="reel-track">
+      <div class="reel-stage">
+        <div class="reel-ring"></div>
+        <div class="reel-now" aria-live="polite"></div>
+        <div class="reel-ticks" aria-label="jump to a project"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -55,32 +84,13 @@ footer.site-foot{padding-left:var(--edge);padding-right:var(--edge);}
     <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
     <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
     <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
-    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+    <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
   </div>
 </footer>
 
-<script src="js/projects.js"></script>
-<script src="js/project-cards.js"></script>
-<script>
-(function () {
-  const big = document.getElementById('big'), small = document.getElementById('small');
-  renderProjects.big(big); renderProjects.small(small);
-  const buttons = [...document.querySelectorAll('.filters button')];
-  const head = document.getElementById('more-head'), empty = document.getElementById('empty');
-
-  function apply(f) {
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    let shownBig = 0, shownSmall = 0;
-    big.querySelectorAll('[data-tags]').forEach(el => { const on = f === 'all' || el.dataset.tags.split(' ').includes(f); el.hidden = !on; if (on) shownBig++; });
-    small.querySelectorAll('[data-tags]').forEach(el => { const on = f === 'all' || el.dataset.tags.split(' ').includes(f); el.hidden = !on; if (on) shownSmall++; });
-    big.hidden = !shownBig; small.hidden = head.hidden = !shownSmall; empty.hidden = shownBig + shownSmall > 0;
-    if (history.replaceState) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
-  }
-  buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.f)));
-  const start = location.hash.slice(1);
-  apply(buttons.some(b => b.dataset.f === start) ? start : 'all');
-})();
-</script>
+<script src="js/work.js?v=45"></script>
+<script src="js/scenes.js?v=6"></script>
+<script src="js/reel.js?v=48"></script>
 <script src="js/protect-images.js"></script>
 </body>
 </html>

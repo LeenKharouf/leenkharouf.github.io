@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="images/favicon/lk-192.png"><link rel="apple-touch-icon" href="images/favicon/lk-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>participant 001–004 · leen kharouf</title>
 <meta name="description" content="four hand-painted ceramic cups, each with a brain scan and a participant number.">
+<meta property="og:description" content="four hand-painted ceramic cups, each with a brain scan and a participant number.">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <script type="importmap">
 { "imports": {
@@ -19,7 +21,7 @@ img{height:auto;-webkit-user-drag:none;user-select:none;-webkit-user-select:none
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --blue:#1A6FBF;--sky:#B8E4F9;--green:#52B788;--yellow:#FFD166;
+  --blue:#1A6FBF;--sky:#A2D4F6;--green:#52B788;--yellow:#FFD166;
   --orange:#E8722A;--rust:#C94B2D;--ink:#2A1F1A;--warm:#F7F3EC;--paper:#EFE9DE;
 }
 html{scroll-behavior:smooth;}
@@ -45,7 +47,7 @@ h1{font-size:clamp(3rem,7vw,6.5rem);font-weight:800;line-height:0.9;letter-spaci
 .fronts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
 figure{margin:0;}
 figure img{
-  width:100%;height:auto;display:block;border-radius:10px;background:var(--paper);
+  width:100%;height:auto;display:block;border-radius:12px;background:var(--paper);
   aspect-ratio:4/5;object-fit:cover;object-position:50% 78%;
 }
 .wide{margin-top:1rem;}
@@ -59,7 +61,7 @@ figure img{
 /* 3d cups */
 .cups-frame{
   position:relative;width:100%;height:min(58vh,540px);
-  border-radius:18px;overflow:hidden;background:var(--paper);
+  border-radius:16px;overflow:hidden;background:transparent;   /* the page colour, so the cups sit on the page */
   margin-bottom:1rem;
 }
 .cups-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 0.8s ease;cursor:grab;}
@@ -112,11 +114,12 @@ figure img{
 .fade-in.vis{opacity:1;transform:none;}
 @media (prefers-reduced-motion: reduce){ .fade-in{opacity:1;transform:none;transition:none;} }
 
+@media(max-width:600px){ html main{padding-left:1rem;padding-right:1rem;} }   /* the nav's side margin */
 @media(max-width:900px){
-  main{padding:5.5rem 1.5rem 4rem;}
+  main{padding:5.5rem 2.5rem 4rem;}
   .head{grid-template-columns:1fr;gap:1.5rem;}
   .fronts{grid-template-columns:repeat(2,1fr);}
-  .cups-frame{height:min(105vw,62vh);border-radius:14px;}
+  .cups-frame{height:min(105vw,62vh);border-radius:12px;}
   .bleed{margin-top:2.5rem;}
   .bleed img{aspect-ratio:4/3;}
 }
@@ -124,21 +127,20 @@ figure img{
 @media(max-width:560px){
   .cups-frame{overflow:visible;}
   .cups-frame.ready{margin-bottom:6.4rem;}
-  .cups-canvas,.cups-poster{border-radius:14px;}
-  .cups-bar{top:calc(100% + .6rem);bottom:auto;border-radius:22px;}
-  .cups-bar button{padding:.55rem .8rem;}
+  .cups-canvas,.cups-poster{border-radius:12px;}
+  .cups-bar{top:calc(100% + .6rem);bottom:auto;display:grid;grid-template-columns:1fr 1fr;border-radius:22px;width:min(300px,calc(100% - 24px));box-sizing:border-box;}
+  .cups-bar button{padding:.6rem .5rem;text-align:center;font-size:.8rem;}
 }
 </style>
 </head>
 <body>
-<script src="js/site-header.js"></script>
+<script src="js/site-header.js?v=30"></script>
 
 <main>
-  <a class="back" href="craft.html">← back to craft</a>
 
   <div class="head">
     <h1 class="fade-in">participant<br>001–004</h1>
-    <p class="story fade-in">my friend jenna is a research assistant in a psychology lab. she works with MRI machines all day and is always telling me "i have a participant!" so i made her four of her own. each cup has a brain scan i painted by hand, and a participant number on the bottom.</p>
+    <p class="story fade-in">My friend jenna is a research assistant in a psychology lab. She works with MRI machines all day and is always telling me "I have a participant!" so I made her four of her own. Each cup has a brain scan I painted by hand, and a participant number on the bottom.</p>
   </div>
 
   <div class="cups-frame fade-in" id="cups-frame">
@@ -156,19 +158,11 @@ figure img{
 
   <figure class="wide fade-in"><picture><source type="image/webp" srcset="images/img/cups/bottoms-800.webp 800w, images/img/cups/bottoms-1400.webp 1400w, images/img/cups/bottoms-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1200px"><img src="images/img/cups/bottoms-1400.jpg" srcset="images/img/cups/bottoms-800.jpg 800w, images/img/cups/bottoms-1400.jpg 1400w, images/img/cups/bottoms-1600.jpg 1600w" sizes="(max-width: 1280px) 100vw, 1200px" width="1600" height="1205" loading="lazy" decoding="async" alt="the bottoms of all four cups in a row, lettered participant 001 to 004"></picture></figure>
 
-  <div class="fronts last">
-    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-001-800.webp 800w, images/img/cups/front-001-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-001-1200.jpg" srcset="images/img/cups/front-001-800.jpg 800w, images/img/cups/front-001-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 001: a blue speckled cup with a blue and white brain scan"></picture></figure>
-    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-002-800.webp 800w, images/img/cups/front-002-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-002-1200.jpg" srcset="images/img/cups/front-002-800.jpg 800w, images/img/cups/front-002-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 002: a glossy black cup with a red-outlined brain scan"></picture></figure>
-    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-003-800.webp 800w, images/img/cups/front-003-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-003-1200.jpg" srcset="images/img/cups/front-003-800.jpg 800w, images/img/cups/front-003-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 003: a beige cup with an orange brain scan outlined in purple"></picture></figure>
-    <figure class="fade-in"><picture><source type="image/webp" srcset="images/img/cups/front-004-800.webp 800w, images/img/cups/front-004-1200.webp 1200w" sizes="(max-width: 900px) 46vw, 300px"><img src="images/img/cups/front-004-1200.jpg" srcset="images/img/cups/front-004-800.jpg 800w, images/img/cups/front-004-1200.jpg 1200w" sizes="(max-width: 900px) 46vw, 300px" width="1200" height="1169" loading="lazy" decoding="async" alt="participant 004: a speckled olive cup with a green and teal brain scan"></picture></figure>
-  </div>
 
   <div class="details fade-in">
     <span>ceramic · glaze · hand-painted</span>
-    <span class="tag">made</span>
   </div>
 
-  <div class="foot-back"><a class="back" href="craft.html">← back to craft</a></div>
 </main>
 
 <script>
@@ -181,7 +175,7 @@ document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
 (async () => {
   const frame = document.getElementById('cups-frame');
   try {
-    const { mountCups } = await import('./js/cups.js');
+    const { mountCups } = await import('./js/cups.js?v=2');
     const cups = await mountCups(frame, {
       hint: document.getElementById('cups-hint'),
       onFirstInteract: () => frame.classList.add('played')

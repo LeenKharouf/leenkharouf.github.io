@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../img/LK_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=4">
 <style>
 /* the interactive canvas is this page's media */
 .short .cs-meta,.cs-meta{font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.04em;color:var(--muted);margin:0;}
@@ -26,44 +26,58 @@
 .sub-label{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.1em;color:var(--muted);margin:1.6rem 0 .4rem;}
 .how{padding-left:1.2rem;margin:0;}
 .how li{margin:.25rem 0;font-size:1.02rem;}
+/* first visit: a small note over the artwork before you can move it */
+.intro{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(42,31,26,.28);cursor:default;}
+.intro[hidden]{display:none;}
+.intro-card{background:var(--warm);color:var(--ink);border-radius:16px;padding:1.5rem 1.6rem 1.3rem;max-width:300px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.18);}
+.intro-card h2{font-size:1.5rem;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 .5rem;color:var(--ink2);}
+.intro-card p{font-family:'DM Mono',monospace;font-size:.85rem;line-height:1.6;color:var(--muted);margin:0 0 1.1rem;}
+.intro-card button{font:700 .95rem 'Raleway',sans-serif;color:#fff;background:var(--blue);border:0;border-radius:999px;padding:.7rem 1.6rem;cursor:pointer;}
+.intro-card button:hover{background:#155A9C;}
+.intro-card button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
 </style>
 </head>
 <body>
-<script src="../js/site-header.js"></script>
+<script src="../js/site-header.js?v=30"></script>
 
 <main class="page short">
   <header class="cs-head">
     <h1 class="cs-title">parallax effect</h1>
-    <ul class="tags"><li class="tag t-experiments">experiments</li></ul>
-    <p class="cs-meta">interactive art · javascript · procreate &nbsp;/&nbsp; canvas api · javascript · procreate · 2023</p>
   </header>
 
   <div class="media canvas-media">
     <div class="canvas-wrap">
-      <canvas id="canvas" width="900" height="1200" aria-label="interactive parallax illustration: drag or tilt to move the layers"></canvas>
+      <canvas id="canvas" width="900" height="1200" aria-label="interactive parallax illustration: drag to move the layers"></canvas>
       <div class="loading-screen" id="loading">loading layers…</div>
+      <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-t" hidden>
+        <div class="intro-card">
+          <h2 id="intro-t">move it around</h2>
+          <p>Drag on the picture to look around.</p>
+          <button type="button" id="intro-ok">got it</button>
+        </div>
+      </div>
     </div>
-    <p class="canvas-hint">click &amp; drag to explore · tilt on mobile</p>
+    <p class="canvas-hint">drag to explore</p>
   </div>
 
-  <h2>layers that <em>move</em> with you.</h2>
-  <p>An illustration painted in Procreate, split into depth layers and brought to life in the browser. Drag or tilt to explore the 3D parallax effect — each layer responds at a different speed.</p>
+  <h2>layers that <em>move</em> with you!</h2>
+  <p>An illustration painted in procreate, split into depth layers and brought to life in the browser. Drag to explore the 3d parallax effect — each layer responds at a different speed.</p>
   <p>On mobile, the gyroscope drives the movement. On desktop, click and drag.</p>
 
   <p class="sub-label">how it works</p>
   <ul class="how">
-    <li>Illustrated in Procreate using separate depth layers</li>
-    <li>Each layer exported as a PNG with transparency</li>
-    <li>Canvas API composites layers at runtime</li>
-    <li>Mouse / touch offset mapped to per-layer parallax speed via z-index</li>
-    <li>Gyroscope events drive motion on mobile</li>
+    <li>illustrated in procreate using separate depth layers</li>
+    <li>each layer exported as a PNG with transparency</li>
+    <li>canvas API composites layers at runtime</li>
+    <li>mouse / touch offset mapped to per-layer parallax speed via z-index</li>
+    <li>gyroscope events drive motion on mobile</li>
   </ul>
 
-  <h2>art meets <em class="o">engineering.</em></h2>
+  <h2>art <em class="o">X</em> engineering</h2>
   <p>This project was my first attempt at closing that gap between my art practice and my technical skills.</p>
   <p>The parallax effect felt like the right bridge: it's rooted in perception and physics, but expressed through colour and illustration. The result is something you can touch, not just look at.</p>
 
-  <a class="back" href="../built.html">← back to built</a>
+  <a class="back" href="../built.html">back to build</a>
 </main>
 
 <footer class="site-foot">
@@ -72,9 +86,35 @@
     <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
     <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
     <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
-    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+    <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
   </div>
 </footer>
+<script>
+// first visit: "move it around" sits over the artwork; the picture only moves once it's dismissed.
+// remembered in localStorage, so it shows once.
+(function () {
+  var KEY = 'leen-parallax-intro', intro = document.getElementById('intro'), seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) return;
+  var started = false;
+  // hold the tilt back until "got it" (registered before main.js, so it runs first)
+  window.addEventListener('deviceorientation', function (e) { if (!started) e.stopImmediatePropagation(); }, true);
+  intro.hidden = false;
+  var ok = document.getElementById('intro-ok');
+  ok.focus({ preventScroll: true });
+  function go() {
+    if (started) return;
+    started = true; intro.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    // iPhones ask before sharing tilt, and only from a tap
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().catch(function () {});
+    }
+  }
+  ok.addEventListener('click', go);
+  intro.addEventListener('keydown', function (e) { if (e.key === 'Escape') go(); });
+})();
+</script>
 <script src="../main.js"></script>
 </body>
 </html>

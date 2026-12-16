@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pixel camera</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#141414;color:#e8e8e8;font:14px/1.45 system-ui,sans-serif;}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding:18px;min-height:100vh;}
+  @media (max-width:900px){.wrap{grid-template-columns:1fr;}}
+  .stage{position:relative;background:#000;border-radius:12px;overflow:hidden;align-self:start;}
+  .stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;}
+  .count{position:absolute;inset:0;display:none;place-items:center;font:800 18vw/1 system-ui;color:rgba(255,255,255,.9);text-shadow:0 4px 30px rgba(0,0,0,.5);pointer-events:none;}
+  .count.on{display:grid;}
+  .rec{position:absolute;top:12px;left:12px;display:none;gap:8px;align-items:center;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;border-radius:99px;font:600 13px system-ui;}
+  .rec.on{display:flex;}
+  .rec i{width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:blink 1s infinite;}
+  @keyframes blink{50%{opacity:.2;}}
+  .msg{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:13px;}
+  .side{display:flex;flex-direction:column;gap:14px;}
+  h1{font:800 20px/1 system-ui;margin:0;}
+  .box{background:#1f1f1f;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;}
+  .box h2{font:700 12px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#999;margin:0;}
+  button{font:700 14px system-ui;padding:10px 14px;border-radius:10px;border:0;background:#fff;color:#111;cursor:pointer;}
+  button.ghost{background:#2c2c2c;color:#eee;}
+  button.red{background:#ff3b30;color:#fff;}
+  button:disabled{opacity:.4;cursor:default;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  label{display:flex;flex-direction:column;gap:4px;color:#bbb;font-size:13px;}
+  label span{display:flex;justify-content:space-between;}
+  input[type=range]{width:100%;}
+  .sw{width:34px;height:34px;border-radius:8px;border:2px solid transparent;cursor:pointer;padding:0;}
+  .sw.on{border-color:#fff;}
+  .seg{display:flex;background:#2c2c2c;border-radius:10px;padding:3px;}
+  .seg button{flex:1;background:none;color:#bbb;padding:8px;font-size:13px;}
+  .seg button.on{background:#fff;color:#111;}
+  .out video{width:100%;border-radius:8px;background:#000;}
+  .hint{color:#8a8a8a;font-size:12.5px;margin:0;}
+  a.dl{color:#fff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <canvas id="view" width="960" height="720"></canvas>
+    <div class="count" id="count"></div>
+    <div class="rec" id="rec"><i></i><b id="time">0.0s</b></div>
+    <div class="msg" id="msg">Press “start camera”. Nothing leaves this computer.</div>
+  </div>
+  <div class="side">
+    <h1>pixel camera</h1>
+
+    <div class="box">
+      <h2>1 · camera</h2>
+      <div class="row"><button id="start">start camera</button><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="mirror" checked> mirror</label></div>
+    </div>
+
+    <div class="box">
+      <h2>2 · cut yourself out</h2>
+      <div class="seg" id="mode"><button data-m="cut" class="on">cut me out</button><button data-m="tone">light / dark</button></div>
+      <p class="hint" id="modeHint">Step out of the frame and grab the background (3 seconds). After that, anything that isn’t the background is you. Keep the camera still.</p>
+      <button class="ghost" id="grab" disabled>grab background (step out)</button>
+      <div id="whoBox" style="display:none"><p class="hint" style="margin:0 0 6px">Which part is you?</p><div class="seg" id="who"><button data-w="auto" class="on">work it out</button><button data-w="dark">the dark part</button><button data-w="light">the light part</button></div></div>
+    </div>
+
+    <div class="box">
+      <h2>3 · look</h2>
+      <label><span>pixel size <b id="colsV"></b></span><input type="range" id="cols" min="24" max="110" value="56"></label>
+      <label><span>sensitivity <b id="thrV"></b></span><input type="range" id="thr" min="10" max="160" value="60"></label>
+      <label><span>face detail (eyes, glasses as gaps) <b id="detV"></b></span><input type="range" id="det" min="0" max="160" value="55"></label>
+      <label><span>clean up specks <b id="spkV"></b></span><input type="range" id="spk" min="0" max="80" value="20"></label>
+      <div class="row" id="sws"></div>
+    </div>
+
+    <div class="box">
+      <h2>4 · film</h2>
+      <div class="row"><button class="red" id="recBtn" disabled>record (3·2·1)</button><button class="ghost" id="snap" disabled>photo</button></div>
+      <p class="hint">Stop with the same button. You get the video (.webm) and the pixel data (.json): send me the .json, it redraws crisp in any colour on the site.</p>
+      <div class="out" id="out"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var COLOURS = [['#FFDCCB', '#FF5500'], ['#DCEBFA', '#1A6FBF'], ['#F7F7F6', '#0B0B0E'], ['#E7F6EC', '#2F9467'], ['#FFF4C2', '#E8722A'], ['#EFE6FF', '#9B5CFF']];
+  var $ = function (id) { return document.getElementById(id); };
+  var view = $('view'), vg = view.getContext('2d'), msg = $('msg');
+  var video = document.createElement('video'); video.muted = true; video.playsInline = true;
+  var small = document.createElement('canvas'), sg = small.getContext('2d', { willReadFrequently: true });
+  var S = { mode: 'cut', cols: 56, thr: 60, det: 55, spk: 20, col: COLOURS[0], mirror: true, who: 'auto', bg: null, state: null, running: false };
+  var rows = function () { return Math.round(S.cols * (video.videoHeight || 3) / (video.videoWidth || 4)); };
+
+  // controls
+  COLOURS.forEach(function (c, i) {
+    var b = document.createElement('button'); b.className = 'sw' + (i ? '' : ' on'); b.style.background = 'linear-gradient(135deg,' + c[0] + ' 50%,' + c[1] + ' 50%)';
+    b.onclick = function () { S.col = c; [].forEach.call($('sws').children, function (x) { x.classList.toggle('on', x === b); }); };
+    $('sws').appendChild(b);
+  });
+  ['cols', 'thr', 'det', 'spk'].forEach(function (k) {
+    var el = $(k), out = $(k + 'V'); var set = function () { S[k] = +el.value; out.textContent = el.value; if (k === 'cols') { S.bg = null; S.state = null; if (S.mode === 'cut' && S.running) say('Pixel size changed: grab the background again.'); } };
+    el.oninput = set; set();
+  });
+  $('mirror').onchange = function () { S.mirror = this.checked; S.bg = null; S.state = null; if (S.running && S.mode === 'cut') say('Grab the background again.'); };
+  [].forEach.call($('mode').children, function (b) {
+    b.onclick = function () {
+      S.mode = b.dataset.m; [].forEach.call($('mode').children, function (x) { x.classList.toggle('on', x === b); });
+      $('grab').style.display = S.mode === 'cut' ? '' : 'none';
+      $('whoBox').style.display = S.mode === 'cut' ? 'none' : '';
+      if (S.mode !== 'cut') say('');
+      $('modeHint').textContent = S.mode === 'cut' ? 'Step out of the frame and grab the background (3 seconds). After that, anything that isn’t the background is you. Keep the camera still.' : 'No background needed: dark parts become pixels. Works best with a plain light wall behind you and light on your face.';
+    };
+  });
+  [].forEach.call($('who').children, function (b) {
+    b.onclick = function () { S.who = b.dataset.w; [].forEach.call($('who').children, function (x) { x.classList.toggle('on', x === b); }); };
+  });
+  function say(t) { msg.textContent = t; msg.style.display = t ? '' : 'none'; }
+  function countdown(n) {
+    var c = $('count'); c.classList.add('on');
+    return new Promise(function (done) { (function tick(k) { if (!k) { c.classList.remove('on'); return done(); } c.textContent = k; setTimeout(function () { tick(k - 1); }, 1000); })(n); });
+  }
+
+  // camera
+  $('start').onclick = function () {
+    navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }).then(function (st) {
+      video.srcObject = st; return video.play();
+    }).then(function () {
+      S.running = true; $('start').disabled = true; $('grab').disabled = false; $('recBtn').disabled = false; $('snap').disabled = false;
+      view.width = 960; view.height = Math.round(960 * video.videoHeight / video.videoWidth);
+      say(S.mode === 'cut' ? 'Now grab the background: press the button, step out of the frame.' : '');
+      requestAnimationFrame(frame);
+    }).catch(function (e) { say('Couldn’t open the camera: ' + e.message + '. Allow camera access for this page and try again.'); });
+  };
+
+  // the background: an average of frames with nobody in them
+  $('grab').onclick = function () {
+    say('Step out of the frame…'); $('grab').disabled = true;
+    countdown(3).then(function () {
+      var C = S.cols, R = rows(), acc = new Float32Array(C * R * 3), n = 0;
+      var t0 = performance.now();
+      (function take() {
+        var d = grabSmall(C, R);
+        for (var i = 0, j = 0; i < d.length; i += 4, j += 3) { acc[j] += d[i]; acc[j + 1] += d[i + 1]; acc[j + 2] += d[i + 2]; }
+        n++;
+        if (performance.now() - t0 < 700) return requestAnimationFrame(take);
+        for (var k = 0; k < acc.length; k++) acc[k] /= n;
+        S.bg = { C: C, R: R, d: acc }; S.state = null; $('grab').disabled = false; $('grab').textContent = 'grab background again';
+        say('Got it. Come back in!'); setTimeout(function () { say(''); }, 1600);
+      })();
+    });
+  };
+
+  function grabSmall(C, R) {
+    small.width = C; small.height = R;
+    sg.imageSmoothingEnabled = true; sg.imageSmoothingQuality = 'high';
+    sg.save(); if (S.mirror) { sg.translate(C, 0); sg.scale(-1, 1); } sg.drawImage(video, 0, 0, C, R); sg.restore();
+    return sg.getImageData(0, 0, C, R).data;
+  }
+
+  // one frame: which cells are you
+  function cells() {
+    var C = S.cols, R = rows(), d = grabSmall(C, R), N = C * R, on = new Uint8Array(N);
+    if (S.mode === 'cut') {
+      if (!S.bg || S.bg.C !== C || S.bg.R !== R) return { C: C, R: R, on: null };
+      var hi = S.thr * 1.6, lo = hi * .65, prev = S.state && S.state.length === N ? S.state : null;
+      for (var i = 0, j = 0, k = 0; k < N; i += 4, j += 3, k++) {
+        var df = Math.abs(d[i] - S.bg.d[j]) + Math.abs(d[i + 1] - S.bg.d[j + 1]) + Math.abs(d[i + 2] - S.bg.d[j + 2]);
+        on[k] = df > hi ? 1 : df < lo ? 0 : (prev ? prev[k] : 0);   // a little memory so edges don't flicker
+      }
+      S.state = on.slice();
+      clean(on, C, R);
+      // face detail: the darkest bits inside you (eyes, glasses, mouth) become gaps
+      if (S.det) for (k = 0, i = 0; k < N; k++, i += 4) if (on[k] && (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) < S.det * .8) on[k] = 0;
+    } else {
+      for (i = 0, k = 0; k < N; i += 4, k++) on[k] = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) < 255 - S.thr * 1.2 ? 1 : 0;
+      // which side is you: picked, or worked out from the edges. The top and sides of the
+      // frame are mostly room, so if most of them came out as pixels, the room is the dark part.
+      var flip = S.who === 'light';
+      if (S.who === 'auto') {
+        var e = 0, m = 0, x, y;
+        for (x = 0; x < C; x++) { e += on[x]; m++; }
+        for (y = 1; y < R; y++) { e += on[y * C] + on[y * C + C - 1]; m += 2; }
+        flip = e / m > .55;
+      }
+      if (flip) for (k = 0; k < N; k++) on[k] = 1 - on[k];
+      clean(on, C, R);
+    }
+    return { C: C, R: R, on: on };
+  }
+  // drop specks smaller than the clean-up size, and fill holes in the shape
+  function clean(on, C, R) {
+    var N = C * R, seen = new Uint8Array(N), st = [], comp = [];
+    for (var s = 0; s < N; s++) {
+      if (!on[s] || seen[s]) continue;
+      comp.length = 0; st.push(s); seen[s] = 1;
+      while (st.length) { var i = st.pop(), x = i % C, y = (i / C) | 0; comp.push(i);
+        if (x > 0 && on[i - 1] && !seen[i - 1]) { seen[i - 1] = 1; st.push(i - 1); }
+        if (x < C - 1 && on[i + 1] && !seen[i + 1]) { seen[i + 1] = 1; st.push(i + 1); }
+        if (y > 0 && on[i - C] && !seen[i - C]) { seen[i - C] = 1; st.push(i - C); }
+        if (y < R - 1 && on[i + C] && !seen[i + C]) { seen[i + C] = 1; st.push(i + C); } }
+      if (comp.length < S.spk) comp.forEach(function (j) { on[j] = 0; });
+    }
+    var out = new Uint8Array(N), q = [];
+    for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) if ((!x || !y || x === C - 1 || y === R - 1) && !on[y * C + x]) { out[y * C + x] = 1; q.push(y * C + x); }
+    while (q.length) { var i2 = q.pop(), x2 = i2 % C, y2 = (i2 / C) | 0;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (v) { var nx = x2 + v[0], ny = y2 + v[1], j = ny * C + nx; if (nx >= 0 && ny >= 0 && nx < C && ny < R && !on[j] && !out[j]) { out[j] = 1; q.push(j); } }); }
+    for (var k = 0; k < N; k++) if (!out[k]) on[k] = 1;
+  }
+
+  // draw
+  var REC = null;
+  function frame(now) {
+    var f = cells(), W = view.width, H = view.height;
+    vg.fillStyle = S.col[0]; vg.fillRect(0, 0, W, H);
+    if (!f.on) {
+      // no background yet: show the camera faintly so you can frame yourself
+      vg.globalAlpha = .35; vg.save(); if (S.mirror) { vg.translate(W, 0); vg.scale(-1, 1); } vg.drawImage(video, 0, 0, W, H); vg.restore(); vg.globalAlpha = 1;
+    } else {
+      var cw = W / f.C, ch = H / f.R; vg.fillStyle = S.col[1];
+      for (var k = 0; k < f.on.length; k++) if (f.on[k]) { var x = k % f.C, y = (k / f.C) | 0; vg.fillRect(Math.floor(x * cw), Math.floor(y * ch), Math.ceil(cw), Math.ceil(ch)); }
+      if (REC) {
+        var t = (now - REC.t0) / 1000;
+        $('time').textContent = t.toFixed(1) + 's';
+        if (!REC.last || now - REC.last >= 1000 / 30) { REC.last = now; REC.frames.push([+t.toFixed(3), pack(f.on)]); REC.C = f.C; REC.R = f.R; }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  function pack(on) { var b = new Uint8Array(Math.ceil(on.length / 8)); for (var i = 0; i < on.length; i++) if (on[i]) b[i >> 3] |= 1 << (i & 7); var s = ''; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+
+  // record
+  $('recBtn').onclick = function () {
+    if (REC) return stop();
+    if (S.mode === 'cut' && !S.bg) { say('Grab the background first.'); return; }
+    $('recBtn').disabled = true;
+    countdown(3).then(function () {
+      var st = view.captureStream(30), chunks = [];
+      var mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      var mr = new MediaRecorder(st, { mimeType: mime, videoBitsPerSecond: 4000000 });
+      mr.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+      REC = { mr: mr, chunks: chunks, t0: performance.now(), frames: [] };
+      mr.start(); $('rec').classList.add('on'); $('recBtn').disabled = false; $('recBtn').textContent = 'stop';
+    });
+  };
+  function stop() {
+    var R = REC; REC = null; $('rec').classList.remove('on'); $('recBtn').textContent = 'record (3·2·1)';
+    R.mr.onstop = function () {
+      var stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+      var vid = new Blob(R.chunks, { type: 'video/webm' }), vurl = URL.createObjectURL(vid);
+      var data = new Blob([JSON.stringify({ cols: R.C, rows: R.R, fps: 30, dur: R.frames.length ? R.frames[R.frames.length - 1][0] : 0, colours: S.col, frames: R.frames })], { type: 'application/json' });
+      var durl = URL.createObjectURL(data);
+      var el = document.createElement('div'); el.className = 'box'; el.style.padding = '10px 0 0';
+      el.innerHTML = '<video src="' + vurl + '" controls loop autoplay muted playsinline></video><div class="row"><a class="dl" download="pixel-me-' + stamp + '.webm" href="' + vurl + '">download video</a> · <a class="dl" download="pixel-me-' + stamp + '.json" href="' + durl + '">download pixel data</a></div>';
+      $('out').prepend(el);
+    };
+    R.mr.stop();
+  }
+  $('snap').onclick = function () { var a = document.createElement('a'); a.download = 'pixel-me-' + Date.now() + '.png'; a.href = view.toDataURL('image/png'); a.click(); };
+})();
+</script>
+</body>
+</html>

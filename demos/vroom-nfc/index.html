@@ -4,13 +4,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1b22;--sky:#B8E4F9;--blue:#1A6FBF;--mono:"DM Mono",ui-monospace,Menlo,monospace;--body:"Raleway",system-ui,sans-serif}
+:root{--ink:#1d1b22;--sky:#A2D4F6;--blue:#1A6FBF;--mono:"DM Mono",ui-monospace,Menlo,monospace;--body:"Raleway",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--sky);font-family:var(--mono);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.wrap{width:min(1000px,96vw)}
+/* no frame: the drawing runs edge to edge, and the page behind shows through around the bar */
+html,body{background:transparent}
+body{margin:0;font-family:var(--mono);color:var(--ink);overflow:hidden}
+.wrap{width:100%}
+/* the drawing always spans the full width. when the page says there isn't room for all of it (it's never taller than the
+   screen under the header), the stage gets shorter and crops the drawing around the dashboard instead of shrinking it */
 .stage{position:relative;width:100%;aspect-ratio:1000/640;touch-action:none;user-select:none;overflow:hidden}
-.cam{position:absolute;inset:0;transform-origin:105.7% 53.1%;transition:transform .9s cubic-bezier(.4,0,.2,1)}
-.cam.zoom{transform:scale(1.32)}
+.stage.cropped{aspect-ratio:auto}
+.cam{position:absolute;left:0;right:0;top:0;aspect-ratio:1000/640;transform-origin:105.7% 53.1%;transition:transform .9s cubic-bezier(.4,0,.2,1)}
 @media (prefers-reduced-motion:reduce){.cam{transition:none}}
 .stage svg.scene{position:absolute;inset:0;width:100%;height:100%;filter:url(#boil)}
 .ping{position:absolute;border:3px solid var(--ink);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6)}
@@ -30,19 +34,24 @@ body{margin:0;background:var(--sky);font-family:var(--mono);color:var(--ink);min
 .hint span{animation:breathe 2.6s ease-in-out infinite}
 .hint svg{width:26px;height:26px;animation:breathe 2.6s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.15}50%{opacity:1}}
+/* small screens: the phone is too small for the words, the icon stays (the line under the drawing says what to do) */
+@media (max-width:640px){.hint span{display:none}.hint svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.hint span,.hint svg{animation:none;opacity:.85}}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;letter-spacing:.06em}
+.bar{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px 16px;padding:14px clamp(16px,5vw,64px) 4px;font-size:13px;letter-spacing:.06em}
+.bar > span:last-child{display:flex;gap:8px;flex-wrap:wrap}
 .bar button{font:inherit;letter-spacing:inherit;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer}
-.bar button:hover{background:var(--ink);color:var(--sky)}
+.bar button:hover{background:var(--ink);color:#fff}
+.bar button{min-width:11.5em}
+@media (max-width:767px){.bar{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.stage svg.scene{filter:none}.ping.go{animation:none}}
 
 .liked{position:absolute;left:4.6%;top:14%;width:90.8%;height:17.8%;border:0;border-radius:6%/14%;background:transparent;cursor:pointer;display:none;padding:0;z-index:4}
 .liked.show{display:block}
-.liked::before{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid #F5B800;box-shadow:0 0 18px 8px rgba(255,196,0,.85),inset 0 0 12px 3px rgba(255,214,90,.6);animation:glow 1.6s ease-in-out infinite}
-@keyframes glow{0%,100%{opacity:0}50%{opacity:1}}
+.liked::before{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid #F5B800;box-shadow:0 0 18px 8px rgba(255,196,0,.85);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.3}}
 .liked.playing::before{display:none}
 .liked.press{transform:scale(.97);transition:transform .12s}
-.lcd{position:absolute;left:59.8%;top:61.9%;width:28.4%;height:13.75%;display:flex;flex-direction:column;justify-content:center;padding:0 3.5%;font:500 clamp(9px,1.4vw,15px)/1.3 var(--mono);color:var(--ink);overflow:hidden;pointer-events:none}
+.lcd{position:absolute;left:46.8%;top:61.9%;width:28.4%;height:13.75%;display:flex;flex-direction:column;justify-content:center;padding:0 3.5%;font:500 clamp(9px,1.4vw,15px)/1.3 var(--mono);color:var(--ink);overflow:hidden;pointer-events:none}
 .lcd .src{font-size:.75em;opacity:.7;letter-spacing:.08em}
 .lcd.idle .src{font-size:1em;opacity:1}
 .lcd .track{white-space:nowrap;overflow:hidden}
@@ -54,7 +63,12 @@ body{margin:0;background:var(--sky);font-family:var(--mono);color:var(--ink);min
 .note{position:absolute;font:700 clamp(18px,3vw,34px)/1 var(--body);color:var(--ink);pointer-events:none;animation:float 1.8s steps(9,end) forwards}
 .paused *,.paused *::before{animation-play-state:paused !important}
 @keyframes float{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90px) rotate(var(--rot))}}
-@media (prefers-reduced-motion:reduce){.note{display:none}}
+/* sound waves: arcs that leave each radio speaker and fade out */
+.wave{position:absolute;aspect-ratio:1;border:3px solid transparent;border-radius:50%;transform:translate(-50%,-50%) scale(.35);pointer-events:none;animation:wave 1.3s ease-out forwards}
+.wave.l{border-left-color:var(--ink)}
+.wave.r{border-right-color:var(--ink)}
+@keyframes wave{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.note,.wave{display:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil" x="-2%" y="-2%" width="104%" height="104%">
@@ -91,6 +105,7 @@ body{margin:0;background:var(--sky);font-family:var(--mono);color:var(--ink);min
   <circle cx="780" cy="228" r="72"/><circle cx="780" cy="228" r="56"/>
   <path d="M732 212 L828 212 M726 228 L834 228 M732 244 L828 244" fill="none"/>
   <rect x="612" y="186" width="56" height="66" rx="10"/><path d="M640 204 L656 232 L624 232 Z" fill="none"/>
+  <g transform="translate(-130 0)">
   <!-- radio -->
   <rect x="570" y="370" width="340" height="170" rx="18"/>
   <rect x="598" y="396" width="284" height="88" rx="8"/>
@@ -98,6 +113,7 @@ body{margin:0;background:var(--sky);font-family:var(--mono);color:var(--ink);min
   <path d="M645 512 L835 512" fill="none"/>
   <!-- climate knobs -->
   <circle cx="655" cy="600" r="30"/><circle cx="740" cy="600" r="30"/><circle cx="825" cy="600" r="30"/>
+  </g>
   <!-- steering wheel -->
   <circle cx="180" cy="560" r="230" fill="none" stroke-width="5"/>
   <circle cx="180" cy="560" r="196" fill="none"/>
@@ -125,23 +141,23 @@ body{margin:0;background:var(--sky);font-family:var(--mono);color:var(--ink);min
  </div>
 </div>
 </div></div>
-<div class="bar"><span id="status">vroom · opens with an NFC tag</span><span><button id="tapbtn" type="button">tap it for me</button> <button id="reset" type="button">take it off</button></span></div>
+<div class="bar"><button id="tapbtn" type="button" aria-pressed="false">tap it for me</button></div>
 </div>
 <script>
 const cam=document.getElementById('cam'),stage=document.getElementById('stage'),phone=document.getElementById('phone'),ping=document.getElementById('ping'),hint=document.getElementById('hint');
-const hintText=document.getElementById('hintText');const v1=document.getElementById('v1'),v2=document.getElementById('v2'),statusEl=document.getElementById('status');
-const MOUNT={x:500,y:262}, START={x:420,y:470}, W=1000,H=640;
+const hintText=document.getElementById('hintText');const v1=document.getElementById('v1'),v2=document.getElementById('v2'),statusEl={textContent:''};
+const MOUNT={x:500,y:262}, START={x:902,y:452}, START_R=4, W=1000,H=640;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mounted=false;
 function pct(p){return {left:(p.x/W*100)+'%',top:(p.y/H*100)+'%'}}
 function place(p,r){const q=pct(p);phone.style.left=q.left;phone.style.top=q.top;phone.style.setProperty('--r',r+'deg')}
 function hintPos(){}
-place(START,-12);hintPos();
+place(START,START_R);hintPos();
 ping.style.left=(MOUNT.x/W*100)+'%';ping.style.top=(MOUNT.y/H*100)+'%';
 ping.style.width=ping.style.height=(124/W*100)+'%';ping.style.aspectRatio='1';
 phone.addEventListener('dragstart',e=>e.preventDefault());
 // pointer drag: works on and off the mount
-let drag=null,rest={...START},restR=-12;
+let drag=null,rest={...START},restR=START_R;
 phone.addEventListener('pointerdown',e=>{phone.setPointerCapture(e.pointerId);const r=cam.getBoundingClientRect();
   drag={r,sx:e.clientX,sy:e.clientY,moved:false};phone.classList.add('drag');phone.classList.remove('snap','home');hint.style.opacity=0});
 phone.addEventListener('pointermove',e=>{if(!drag)return;const r=cam.getBoundingClientRect();
@@ -154,18 +170,27 @@ phone.addEventListener('pointerup',e=>{if(!drag)return;phone.classList.remove('d
   const x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
   if(Math.hypot(x-MOUNT.x,y-MOUNT.y)<150) mount();
   else{ // leave it where it was dropped, kept on screen
-    rest={x:Math.max(90,Math.min(W-90,x)),y:Math.max(190,Math.min(H-150,y))};restR=-8+Math.random()*-8;
+    rest={x:Math.max(88,Math.min(W-88,x)),y:Math.max(190,Math.min(H-150,y))};restR=-8+Math.random()*-8;
     phone.classList.add('home');place(rest,restR);hintText.textContent='put me back on the phone holder';setTimeout(()=>hint.style.opacity=1,400)}});
 phone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mounted?unmount():mount()}});
-document.getElementById('tapbtn').onclick=()=>mounted||mount();
-document.getElementById('reset').onclick=()=>mounted&&unmount();
-function mount(){mounted=true;hint.style.opacity=0;phone.classList.remove('home');phone.classList.add('snap');place(MOUNT,0);
+// one toggle: puts the phone on the tag, or takes it off again
+const tapBtn=document.getElementById('tapbtn');
+function syncBtn(){tapBtn.textContent=mounted?'take it off':'tap it for me';tapBtn.setAttribute('aria-pressed',mounted?'true':'false');}
+tapBtn.onclick=()=>mounted?unmount():mount();
+function mount(){mounted=true;syncBtn();hint.style.opacity=0;phone.classList.remove('home');phone.classList.add('snap');place(MOUNT,0);
   setTimeout(()=>{if(!mounted)return;ping.classList.remove('go');void ping.offsetWidth;ping.classList.add('go');
-    if(navigator.vibrate)navigator.vibrate(40);statusEl.textContent='tag read · opening vroom';cam.classList.add('zoom');
+    if(navigator.vibrate)navigator.vibrate(40);statusEl.textContent='tag read · opening vroom';
     v1.currentTime=0;v1.classList.add('on');v1.play().catch(()=>{});},reduce?0:260)}
+// the app screen (liked songs tile and all) is fully drawn by ~3s into the 4.7s intro: glow from that frame on
+const SCREEN_AT=3.0;
+function showLiked(){if(!mounted||liked.classList.contains('show'))return;liked.classList.add('show');statusEl.textContent='vroom · pick something to play'}
+function watchFrames(){if(!mounted||liked.classList.contains('show'))return;
+  if(v1.currentTime>=SCREEN_AT)showLiked();
+  v1.requestVideoFrameCallback?v1.requestVideoFrameCallback(watchFrames):requestAnimationFrame(watchFrames)}
+v1.addEventListener('play',watchFrames);
 v1.addEventListener('ended',()=>{if(!mounted)return;v2.classList.add('on');
-  setTimeout(()=>v1.classList.remove('on'),350);liked.classList.add('show');statusEl.textContent='vroom · pick something to play'});
-function lift(){mounted=false;cam.classList.remove('zoom');v1.pause();v1.classList.remove('on');v2.classList.remove('on');liked.classList.remove('show','playing');stopMusic();statusEl.textContent='off the mount'}
+  setTimeout(()=>v1.classList.remove('on'),350);showLiked()});
+function lift(){mounted=false;syncBtn();v1.pause();v1.classList.remove('on');v2.classList.remove('on');liked.classList.remove('show','playing');stopMusic();statusEl.textContent='off the mount'}
 // --- liked songs on the car radio. PLACEHOLDERS: replace with my liked songs ---
 const SONGS=[
   {t:'Kifak Inta', a:'Fairuz', d:242},
@@ -175,18 +200,26 @@ const SONGS=[
 const lcdSrc=document.getElementById('lcdSrc'),liked=document.getElementById('liked'),lcd=document.getElementById('lcd'),lcdTrack=document.getElementById('lcdTrack'),lcdTime=document.getElementById('lcdTime');
 let timer=null,secs=0,idx=0,noteT=null;
 function spawnNote(){const n=document.createElement('span');n.className='note';n.textContent=Math.random()<.5?'♪':'♫';
-  const fromLeft=Math.random()<.5,x=fromLeft?560+Math.random()*50:880+Math.random()*50,y=440+Math.random()*60;
+  const fromLeft=Math.random()<.5,x=fromLeft?430+Math.random()*50:750+Math.random()*50,y=440+Math.random()*60;
   n.style.left=(x/W*100)+'%';n.style.top=(y/H*100)+'%';n.style.setProperty('--dx',(fromLeft?-1:1)*(10+Math.random()*30)+'px');n.style.setProperty('--rot',(Math.random()*40-20)+'deg');
-  stage.appendChild(n);n.addEventListener('animationend',()=>n.remove())}
+  cam.appendChild(n);n.addEventListener('animationend',()=>n.remove())}
+// the radio's two speakers (scene coords, after the radio's -130 shift)
+const SPK=[{x:475,y:500,c:'l'},{x:745,y:500,c:'r'}];
+function spawnWave(s,delay){const w=document.createElement('span');w.className='wave '+s.c;
+  w.style.left=(s.x/W*100)+'%';w.style.top=(s.y/H*100)+'%';w.style.width=(70/W*100)+'%';w.style.animationDelay=delay+'ms';
+  cam.appendChild(w);w.addEventListener('animationend',()=>w.remove())}
+let beat=0;
+function pulse(){if(paused)return;SPK.forEach(s=>{spawnWave(s,0);spawnWave(s,220)});if(beat++%2===0)spawnNote()}
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function showSong(){const s=SONGS[idx];lcdSrc.textContent='BT-A';const one=s.t+' · '+s.a+'\u00a0\u00a0\u00a0\u00a0';lcdTrack.textContent=one+one;lcdTrack.style.animation='none';void lcdTrack.offsetWidth;lcdTrack.style.animation='';lcdTime.textContent=fmt(secs);statusEl.textContent='liked songs · playing on the car radio'}
 function startMusic(){stopMusic();idx=0;secs=0;lcd.classList.remove('idle');showSong();
+  if(!reduce){beat=0;pulse();spawnNote();noteT=setInterval(pulse,650)}
   timer=setInterval(()=>{if(paused)return;secs++;if(secs>=SONGS[idx].d){idx=(idx+1)%SONGS.length;secs=0;showSong()}else lcdTime.textContent=fmt(secs)},1000)}
 function stopMusic(){clearInterval(timer);timer=null;clearInterval(noteT);noteT=null;lcd.classList.add('idle');lcdSrc.textContent='BT-A';lcdTrack.textContent='';lcdTime.textContent=''}
 liked.addEventListener('pointerdown',e=>e.stopPropagation());
 liked.addEventListener('click',e=>{e.stopPropagation();if(!mounted)return;liked.classList.add('press');setTimeout(()=>liked.classList.remove('press'),140);
   if(navigator.vibrate)navigator.vibrate(15);liked.classList.add('playing');startMusic()});
-function unmount(){lift();rest={...START};restR=-12;phone.classList.remove('snap');phone.classList.add('home');place(rest,restR);
+function unmount(){lift();rest={...START};restR=START_R;phone.classList.remove('snap');phone.classList.add('home');place(rest,restR);
   hintText.textContent='drag me to the NFC tag on the phone holder';setTimeout(()=>hint.style.opacity=1,500);statusEl.textContent='vroom · opens with an NFC tag'}
 function goHome(){phone.classList.remove('snap');phone.classList.add('home');place(rest,restR)}
 // line boil, same rhythm as the portrait
@@ -203,5 +236,26 @@ if('IntersectionObserver' in window){
     else if(on&&paused){paused=false;document.body.classList.remove('paused');if(wasPlaying&&mounted)v1.play().catch(()=>{})}
   },{threshold:0}).observe(stage);
 }else loadMedia();
+// the page holding this tells us the most room there is (the screen minus its header). the part of the drawing that
+// always has to show runs from just above the phone on its mount (so you can reach liked songs) to the bottom of the
+// dashboard. if that fits at full width, the drawing spans the full width and is cropped from the top; if not, the
+// whole drawing zooms out just enough to fit (no zooming in, ever).
+let maxH=Infinity;
+const KEEP_TOP=88, H_UNITS=640;          // phone on the mount: y 100 to 424
+function layout(){
+  const w=stage.clientWidth, barH=document.querySelector('.bar').offsetHeight;
+  const room=Math.max(160, maxH-barH), need=(H_UNITS-KEEP_TOP)/1000;   // height per unit of width
+  let dw=w;                                 // drawing width
+  if(w*need>room) dw=room/need;             // zoom out to fit
+  const camH=dw*H_UNITS/1000, vis=Math.min(camH, room);
+  cam.style.width=dw+'px'; cam.style.left=((w-dw)/2)+'px'; cam.style.right='auto';
+  cam.style.top=(-(camH-vis))+'px';         // keep the bottom (dashboard), crop the sky
+  stage.classList.toggle('cropped', vis<camH-1 || dw<w);
+  stage.style.height=vis+'px';
+  postHeight()}
+function postHeight(){try{parent.postMessage({vroomHeight:Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)},'*')}catch(e){}}
+addEventListener('message',e=>{const m=e.data&&e.data.vroomMax;if(m&&m!==maxH){maxH=m;layout()}});
+addEventListener('resize',layout);addEventListener('load',layout);layout();
+try{parent.postMessage({vroomAsk:1},'*')}catch(e){}
 </script>
 </body></html>

@@ -2,11 +2,12 @@
 /* site.css: shared look for the built page, the project pages (case study + short) and the about page.
    colours and fonts match the homepage. */
 :root{
-  --blue:#1A6FBF; --sky:#B8E4F9; --green:#52B788; --yellow:#FFD166; --orange:#E8722A; --rust:#C94B2D;
+  --blue:#1A6FBF; --sky:#A2D4F6; --green:#52B788; --yellow:#FFD166; --orange:#E8722A; --rust:#C94B2D;
   --ink:#2A1F1A; --ink2:#1d1b22; --warm:#F7F3EC; --paper:#EFE9DE;
   --muted:rgba(42,31,26,.62); --line:rgba(42,31,26,.12);
-  --gut:clamp(1rem,4vw,2.5rem);
+  --gut:2.5rem;   /* the side margin, the same as the nav's, so text and images line up under it */
 }
+@media(max-width:600px){ :root{--gut:1rem;} }
 *,*::before,*::after{box-sizing:border-box;}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
@@ -57,6 +58,8 @@ a{color:inherit;}
 
 /* ---- case study ---- */
 .cs-head{display:grid;gap:1rem;margin-bottom:2.5rem;}
+/* short projects: the photo runs to the left edge, so the title lines up with the header's name, not the centred column */
+.short .cs-head{width:100vw;margin-left:calc(50% - 50vw);padding:0 var(--gut);box-sizing:border-box;}
 .cs-title{font-size:clamp(2.8rem,8vw,6rem);font-weight:800;line-height:.92;letter-spacing:-.02em;color:var(--ink2);margin:0;}
 .cs-line{font-size:clamp(1.05rem,2vw,1.35rem);margin:0;max-width:46ch;}
 .cs-role{font-family:'DM Mono',monospace;font-size:.85rem;color:var(--muted);margin:0;}
@@ -78,11 +81,17 @@ a{color:inherit;}
 .figs img{border-radius:12px;background:var(--paper);width:100%;}
 .figs figcaption,.cap{font-family:'DM Mono',monospace;font-size:.75rem;color:var(--muted);margin-top:.4rem;}
 .links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;}
-.btn{display:inline-flex;align-items:center;gap:.4rem;font-family:'DM Mono',monospace;font-size:.85rem;letter-spacing:.06em;text-decoration:none;
-  padding:.6rem 1.1rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;}
-.btn.solid{background:var(--ink);color:var(--warm);}
-.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
-.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+/* main actions: the same solid pill as "walk in" on the homepage */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;font:700 1.05rem 'Raleway',sans-serif;letter-spacing:.01em;text-decoration:none;
+  padding:.8rem 1.5rem;border-radius:12px;border:0;color:#fff;background:var(--blue);box-shadow:0 2px 0 #13508C,0 6px 18px rgba(26,111,191,.25);
+  transition:background .15s,transform .12s,box-shadow .12s;}
+.btn.solid{background:var(--blue);color:#fff;}
+.btn:hover{background:#155A9C;color:#fff;}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 #13508C,0 3px 10px rgba(26,111,191,.2);}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+/* smaller links: plain text in the link colour, no underline */
+.text-link{color:var(--blue);text-decoration:none;transition:color .15s;}
+.text-link:hover{color:var(--rust);}
 /* placeholders on draft pages */
 .todo{font-family:'DM Mono',monospace;font-size:.85rem;color:var(--muted);border:1.5px dashed rgba(42,31,26,.3);border-radius:10px;padding:.8rem 1rem;margin:0;}
 .draft-banner{font-family:'DM Mono',monospace;font-size:.8rem;background:var(--yellow);color:var(--ink);padding:.5rem 1rem;border-radius:8px;display:inline-block;margin-bottom:1.5rem;}
@@ -97,12 +106,43 @@ a{color:inherit;}
 
 /* ---- back link ---- */
 .back{display:inline-block;margin-top:3.5rem;font-family:'DM Mono',monospace;font-size:.95rem;letter-spacing:.06em;color:var(--blue);
-  text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:2px;}
-.back:hover{color:var(--rust);border-color:var(--rust);}
+  text-decoration:none;transition:color .15s;}
+.back:hover{color:var(--rust);}
 
 /* ---- footer (same as the homepage) ---- */
 footer.site-foot{background:var(--blue);padding:1.8rem var(--gut);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
 .site-foot .foot-name{font-size:1.2rem;font-weight:700;color:var(--warm);}
 .site-foot .foot-links{display:flex;gap:1.6rem;flex-wrap:wrap;}
-.site-foot .foot-links a{font-family:'DM Mono',monospace;font-size:.7rem;color:rgba(184,228,249,.75);text-decoration:none;letter-spacing:.08em;}
+.site-foot .foot-links a{font-family:'DM Mono',monospace;font-size:.8rem;color:rgba(226,243,252,.95);text-decoration:none;letter-spacing:.08em;}
 .site-foot .foot-links a:hover{color:var(--yellow);}
+.site-foot .foot-links a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;border-radius:2px;}
+
+/* photo rules */
+/* every real photo is either full width (edge to edge) or exactly half the screen against a page edge.
+   no rounded corners, no margins around the photo. captions sit on the photo in large white type over a soft dark fade.
+   under 768px everything is full width, with any text underneath. */
+html:has(.ph-full,.ph-split,.ph-pair){overflow-x:clip;}
+.ph-full,.ph-split,.ph-pair{width:100vw;margin-left:calc(50% - 50vw);margin-right:0;border-radius:0;}
+.ph-full{display:block;margin-top:0;margin-bottom:3rem;padding:0;position:relative;background:var(--paper);}
+.ph-full img,.ph-pair img,.ph-split .ph-half img{display:block;width:100%;height:auto;border-radius:0;margin:0;}
+.ph-full a{display:block;}
+/* half the screen, photo against the left edge (add .ph-right to put it on the right), text in the other half */
+.ph-split{display:grid;grid-template-columns:50vw 50vw;align-items:center;margin-bottom:2rem;}
+.ph-split .ph-half{position:relative;margin:0;background:var(--paper);}
+.ph-split .ph-text{padding:2rem clamp(1.5rem,5vw,5rem);}
+.ph-split .ph-text p{margin-top:0;}
+.ph-split.ph-right .ph-half{order:2;}
+/* two halves side by side, each against its own edge */
+.ph-pair{display:grid;grid-template-columns:50vw 50vw;margin-top:1.6rem;margin-bottom:3rem;}
+.ph-pair figure{position:relative;margin:0;background:var(--paper);}
+/* captions: large white text over the bottom of the photo */
+.ph-cap{position:relative;}
+.ph-cap figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:4.5rem clamp(1rem,3vw,2.5rem) clamp(1rem,2.4vw,1.8rem);
+  font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(1.3rem,2.6vw,2.4rem);line-height:1.1;letter-spacing:-.01em;color:#fff;
+  background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.28) 55%,rgba(0,0,0,0));pointer-events:none;}
+@media (max-width:767px){
+  .ph-split,.ph-pair{grid-template-columns:100vw;}
+  .ph-split.ph-right .ph-half{order:0;}
+  .ph-split .ph-text{padding:1.6rem var(--gut) 0;}
+  .ph-cap figcaption{padding-top:3.5rem;}
+}

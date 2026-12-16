@@ -43,9 +43,11 @@ The Spline gallery is the second "Untitled" tab in Spline.
 | 05 | west | pug (oil) |
 | 06 | pillar | razaan (charcoal) |
 | 07 | pillar | hands (pencil) |
-| 08 | pillar | Lola (watercolour) |
+| 08 | pets wall | two dogs (watercolour); Lola is grid only |
 | 09 | south | old man (watercolour) |
 | 10 | south | Noah (watercolour) |
+| 12 | north | boots (watercolour) |
+| 13 | south | jenna (digital), by the east corner, no label |
 | 16 | south | parallax screen |
 
 ## Free wall space
@@ -54,5 +56,5 @@ Keep at least 40 units from other paintings and labels. Stay clear of the "art."
 
 - **North wall:** x ≈ 440 to 540 (right of slot 01's label)
 - **West wall:** z ≈ 250 to 380
-- **South wall:** x ≈ −90 to 40, and x ≈ 230 to 350
+- **South wall:** x ≈ −90 to 40, and x ≈ 230 to 245 (jenna is at 290)
 - **Pillars:** each pillar has one free face left (max one extra painting per pillar).

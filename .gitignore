@@ -1,2 +1,10 @@
 node_modules/
 .DS_Store
+
+# local working files, not part of the site
+screenshots-compare/
+/IMG_1683.JPG
+/baby-artist.jpg
+me-clips/*.mov
+me-clips/*.webm
+me-clips/*-raw.json

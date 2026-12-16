@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>selected projects</title>
+<style>
+:root{--ink:#1d1b22;--ground:#F4EFE7;--blue:#155A9C}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+.spacer{height:60vh;display:flex;align-items:center;justify-content:center;font:13px ui-monospace,Menlo,monospace;opacity:.45}
+.run{position:relative;padding:14vh 5vw}
+.stick{}
+.k{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;opacity:.5;margin:0 0 4vh}
+.folder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6vw;align-items:start}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.tab{all:unset;cursor:pointer;font-weight:900;font-size:clamp(30px,3.6vw,54px);letter-spacing:-.045em;line-height:1.08;color:var(--ink);opacity:.18;transition:opacity .3s}
+.tab:hover{opacity:.45}
+.tab.on{opacity:1;color:var(--c)}
+.tab:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.card{padding-top:10px;min-height:16em}
+.card .n i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:-1px}
+.shots{display:flex;gap:12px;margin:18px 0 4px}
+.shots img{width:130px;aspect-ratio:390/600;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 1px 0 rgba(29,27,34,.08),0 8px 18px rgba(29,27,34,.14);transform:rotate(calc((var(--k) - 1) * 3deg)) translateY(calc(var(--k) * 0px))}
+.card .n{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.16em;opacity:.5}
+.card p{margin:14px 0 0;font:400 18px/1.65 ui-monospace,Menlo,monospace;max-width:540px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:10px 44px;margin:32px 0;justify-content:start}
+.facts dt{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;opacity:.5;margin-bottom:4px}
+.facts dd{margin:0;font:600 15px/1.4 ui-monospace,Menlo,monospace}
+.items,.pubs{list-style:none;padding:0;margin:26px 0 30px;max-width:620px}
+.items li,.pubs li{border-top:1.5px solid rgba(29,27,34,.14)}
+.items li:last-child,.pubs li:last-child{border-bottom:1.5px solid rgba(29,27,34,.14)}
+.items li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:13px 0;font:400 15px/1.5 ui-monospace,Menlo,monospace}
+.items b{font-weight:700}
+.pubs a{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:18px 0;color:var(--ink);text-decoration:none}
+.pubs b{font-weight:900;font-size:28px;letter-spacing:-.03em}
+.pubs span{grid-column:1;font:400 14px ui-monospace,Menlo,monospace;opacity:.65}
+.pubs a:hover b{color:var(--c)}
+.pubs i{grid-row:1/3;grid-column:2;align-self:center;font:700 14px ui-monospace,Menlo,monospace;font-style:normal;color:var(--c)}
+.pubs a:hover b{color:var(--blue)}
+.card a.go{color:var(--c);font:700 14px ui-monospace,Menlo,monospace;text-decoration:underline;text-underline-offset:4px}
+.fade{animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+ .items li{grid-template-columns:1fr;gap:2px}
+ .shots img{width:78px}
+ .folder{grid-template-columns:1fr;gap:4vh}
+ .tab{font-size:30px}
+ .card p{font-size:15px}.facts{grid-template-columns:1fr 1fr;gap:14px 20px;margin:22px 0}
+}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.tab{transition:none}}
+</style></head><body>
+<div class="spacer">↑ hero · scroll</div>
+<section class="run" id="run" aria-label="Selected projects">
+ <div class="stick">
+  <div class="k">selected projects</div>
+  <div class="folder">
+   <div class="tabs" id="tabs" role="tablist"></div>
+   <div class="card" id="card" role="tabpanel"></div>
+  </div>
+ </div>
+</section>
+<div class="spacer">↓ cups</div>
+<script>
+const P=[
+ {name:'tiny apps',c:'#D9532B',shots:['vroom-1','spendr-3','tutr-3'],line:'four small apps i built for my own day-to-day: driving, money, tutoring and work.',items:[],link:'see all four →'},
+ {name:'ui / ux',c:'#1A6FBF',line:'otto, fertai and mybird.',items:[],link:'see the work →'},
+ {name:'publications',c:'#2F9467',line:'',pubs:[['MedAraBench','ICLR 2026 · second author','#'],['MedArabiQ','MLHC 2025','#']]},
+ {name:'ecg circuit',c:'#7A52B3',line:'a pcb i designed and built.',items:[],link:'have a look →'}
+];
+const run=document.getElementById('run'),tabs=document.getElementById('tabs'),card=document.getElementById('card');
+
+tabs.innerHTML=P.map((p,i)=>`<button class="tab" role="tab" style="--c:${p.c}" data-i="${i}">${p.name}</button>`).join('');
+let cur=-1;
+function show(i){if(i===cur)return;cur=i;const p=P[i];
+ tabs.querySelectorAll('.tab').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
+ card.style.setProperty('--c',p.c);
+ let body='';
+ if(p.pubs){body=`<ul class="pubs">${p.pubs.map(([t,v,u])=>`<li><a href="${u}"><b>${t}</b><span>${v}</span><i>read ↗</i></a></li>`).join('')}</ul>`}
+ else{body=(p.line?`<p>${p.line}</p>`:'')+(p.items.length?`<ul class="items">${p.items.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>`:'')+`<a class="go" href="#">${p.link}</a>`}
+ const shots=p.shots?`<div class="shots">${p.shots.map((s,k)=>`<img src="${s}.jpg" alt="" style="--k:${k}">`).join('')}</div>`:'';
+ card.innerHTML=`<div class="fade"><div class="n"><i></i>0${i+1} / 0${P.length}</div>${shots}${body}</div>`;
+}
+const mob=matchMedia('(max-width:760px)');
+tabs.addEventListener('mouseover',e=>{if(mob.matches)return;const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
+tabs.addEventListener('focusin',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(+b.dataset.i);if(mob.matches)card.scrollIntoView({behavior:'smooth',block:'nearest'})});
+show(0);
+</script></body></html>

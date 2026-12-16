@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hi, i'm · three tries</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@900&family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+/* a test page: three ways to set a typed "hi, i'm" above the handwritten name. not linked from anywhere. */
+:root{--sky:#A2D4F6;--blue:#1A6FBF;--orange:#E8722A;--ink:#1d1b22;}
+html,body{margin:0;background:var(--sky);}
+.try{min-height:100svh;box-sizing:border-box;padding:5rem 3rem 3rem;display:flex;flex-direction:column;justify-content:center;position:relative;border-bottom:2px dashed rgba(29,27,34,.15);}
+.tag{position:absolute;top:1.4rem;left:3rem;font:400 13px/1 'DM Mono',monospace;letter-spacing:.06em;color:rgba(29,27,34,.6);}
+.tag b{color:var(--ink);font-weight:400;}
+.h1{font-size:clamp(3.6rem,min(11.4vw,18svh),10.8rem);line-height:.88;}
+.name{display:block;width:3.35em;margin:.23em 0 0 -.085em;}
+.name svg{display:block;width:100%;height:auto;color:var(--ink);transform:rotate(-2deg);transform-origin:30% 60%;}
+@media (max-width:767px){ .try{padding:4.5rem 1.5rem 2rem;align-items:center;text-align:center;} .tag{left:1.5rem;} .name{margin:.23em auto 0;} }
+
+/* ---------- 1. printed, slightly off: two ink layers that land a hair out of register ---------- */
+.print{position:relative;display:block;height:1.76em;font:900 1em/.88 Raleway,sans-serif;letter-spacing:-.02em;}
+.print span{position:absolute;left:0;top:0;white-space:pre;mix-blend-mode:multiply;filter:url(#ink);will-change:transform;}
+.print .c1{color:var(--blue);}
+.print .c2{color:var(--orange);}
+.print .c2.shadow{visibility:hidden;position:static;}   /* holds the size */
+@media (max-width:767px){ .print span{left:50%;} }
+
+/* ---------- 2. split-flap board ---------- */
+.board{display:flex;flex-direction:column;gap:.06em;font:700 1em/1 'Archivo',sans-serif;font-variation-settings:'wdth' 100;}
+.board .line{display:flex;gap:.05em;}
+@media (max-width:767px){ .board{align-items:center;} }
+.flap{position:relative;width:.66em;height:.84em;border-radius:.06em;background:#1d1b22;color:#F4EFE7;perspective:3em;box-shadow:0 .03em .06em rgba(0,0,0,.25);font-size:1em;}
+.flap .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:inherit;backface-visibility:hidden;}
+.flap .h i{position:absolute;left:0;right:0;height:200%;display:grid;place-items:center;font-style:normal;font-size:.72em;line-height:1;}
+.flap .t{top:0;border-radius:.06em .06em 0 0;transform-origin:50% 100%;}
+.flap .t i{top:0;}
+.flap .b{bottom:0;border-radius:0 0 .06em .06em;transform-origin:50% 0;}
+.flap .b i{bottom:0;}
+.flap::after{content:'';position:absolute;left:0;right:0;top:50%;height:.012em;min-height:1px;background:rgba(0,0,0,.6);z-index:5;}   /* the split */
+.flap .t{filter:brightness(1.08);}
+.flap.blank{background:transparent;box-shadow:none;}
+.flap.blank::after{display:none;}
+
+/* ---------- 3. squishy letters: each one fattens and stretches as you pass over it ---------- */
+.squish{display:block;font:400 1em/.88 'Archivo',sans-serif;color:var(--blue);user-select:none;-webkit-user-select:none;touch-action:pan-y;}
+.squish .w{display:block;white-space:pre;}
+.squish .l{display:inline-block;transform-origin:50% 85%;font-variation-settings:'wght' 700,'wdth' 80;will-change:transform;}
+</style>
+</head>
+<body>
+<!-- the ink: rough edges and uneven coverage, like a real print -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="s"/>
+  <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.85" result="holes"/>
+  <feComposite in="d" in2="holes" operator="in"/>
+</filter></svg>
+
+<section class="try" id="t1">
+  <p class="tag"><b>1 · printed, slightly off</b> · stamped in on load. move your cursor around: the two inks pull apart, and snap back when you stop</p>
+  <div class="h1"><span class="print" aria-label="hi, i'm"><span class="c2 shadow">hi,
+i'm</span><span class="c1">hi,
+i'm</span><span class="c2">hi,
+i'm</span></span><span class="name"></span></div>
+</section>
+
+<section class="try" id="t2">
+  <p class="tag"><b>2 · split-flap board</b> · clatters into place on load. hover (or tap) it to shuffle again</p>
+  <div class="h1"><div class="board" aria-label="hi, i'm"></div><span class="name"></span></div>
+</section>
+
+<section class="try" id="t3">
+  <p class="tag"><b>3 · squishy letters</b> · run your cursor (or finger) across the letters</p>
+  <div class="h1"><span class="squish" aria-label="hi, i'm"><span class="w">hi,</span><span class="w">i'm</span></span><span class="name"></span></div>
+</section>
+
+<script>
+(async function () {
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the real handwritten name, borrowed from the homepage as it is
+  try {
+    const html = await (await fetch('index_6.html')).text();
+    const svg = new DOMParser().parseFromString(html, 'text/html').getElementById('name');
+    if (svg) { svg.removeAttribute('id'); svg.style.filter = 'none'; document.querySelectorAll('.name').forEach(n => n.appendChild(svg.cloneNode(true))); }
+  } catch (e) {}
+  await document.fonts.ready;
+
+  /* ---------- 1. printed ---------- */
+  (function () {
+    const box = document.querySelector('.print'), sec = document.getElementById('t1');
+    const a = box.querySelector('.c1'), b = box.querySelectorAll('.c2')[1];
+    const rest = { ax: -.018, ay: .008, bx: .02, by: -.01 };   // how far out of register at rest, in em
+    let fs = 0, cx = 0, cy = 0, aim = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, idle = 0;
+    const size = () => { fs = parseFloat(getComputedStyle(box).fontSize); };
+    size(); addEventListener('resize', size);
+    // stamped in: the blue lands, then the orange a beat later, each pressed down from a little above
+    const stamp = (el, d, s) => el.animate([{ transform: 'translate(0,-.08em) scale(1.08)', opacity: 0 }, { opacity: 1, offset: .5 }, { transform: 'scale(.985)', offset: .8 }, { transform: 'none', opacity: 1 }],
+      { duration: REDUCE ? 1 : 420, delay: REDUCE ? 0 : d, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
+    const centre = () => { if (getComputedStyle(a).left === '50%') return 'translateX(-50%) '; return ''; };
+    stamp(a, 300); stamp(b, 560);
+    sec.addEventListener('pointermove', e => {
+      const r = box.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2;
+      // the inks drift apart toward the cursor, more the further it is from the words (capped)
+      const dx = (e.clientX - cx) / innerWidth, dy = (e.clientY - cy) / innerHeight;
+      aim = { x: Math.max(-1, Math.min(1, dx * 2)) * .05, y: Math.max(-1, Math.min(1, dy * 2)) * .05 };
+      idle = performance.now();
+    });
+    sec.addEventListener('pointerleave', () => { aim = { x: 0, y: 0 }; });
+    let v = { x: 0, y: 0 }, last = performance.now();
+    (function tick(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (now - idle > 700) aim = { x: 0, y: 0 };   // stop moving and it snaps back into (near) register
+      // a spring, so it settles with a little wobble, like the paper settling
+      v.x += ((aim.x - cur.x) * 120 - v.x * 14) * dt; v.y += ((aim.y - cur.y) * 120 - v.y * 14) * dt;
+      cur.x += v.x * dt; cur.y += v.y * dt;
+      const c = centre();
+      a.style.transform = c + `translate(${(rest.ax - cur.x) * fs}px,${(rest.ay - cur.y) * fs}px)`;
+      b.style.transform = c + `translate(${(rest.bx + cur.x) * fs}px,${(rest.by + cur.y) * fs}px)`;
+      if (!REDUCE) requestAnimationFrame(tick);
+    })(last);
+  })();
+
+  /* ---------- 2. split-flap ---------- */
+  (function () {
+    const board = document.querySelector('.board'), lines = ['HI,', "I'M"];
+    const CH = " ABCDEFGHIJKLMNOPQRSTUVWXYZ,'!?.0123456789";
+    const cells = [];
+    lines.forEach(t => {
+      const ln = document.createElement('div'); ln.className = 'line'; board.appendChild(ln);
+      [...t].forEach(ch => {
+        const f = document.createElement('span'); f.className = 'flap'; f.setAttribute('aria-hidden', 'true');
+        f.innerHTML = '<span class="h t"><i></i></span><span class="h b"><i></i></span>';
+        ln.appendChild(f); cells.push({ f, goal: ch, now: ' ' });
+      });
+    });
+    const set = (c, ch) => { c.f.querySelectorAll('.t i, .b i').forEach(i => { i.textContent = ch; }); c.now = ch; };
+    cells.forEach(c => set(c, ' '));
+    // one flip: the old top half falls forward, the new bottom half swings down after it
+    function flip(c, ch, ms) {
+      const old = c.now, t = c.f.querySelector('.t'), top = t.cloneNode(true), bot = c.f.querySelector('.b').cloneNode(true);
+      top.querySelector('i').textContent = old; bot.querySelector('i').textContent = ch;
+      top.style.zIndex = 3; bot.style.zIndex = 4; c.f.append(top, bot);
+      c.f.querySelector('.t i').textContent = ch;          // the new top is already behind the falling flap
+      const half = ms / 2;
+      top.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: half, easing: 'ease-in', fill: 'forwards' });
+      const an = bot.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }], { duration: half, delay: half, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' });
+      an.onfinish = () => { c.f.querySelector('.b i').textContent = ch; top.remove(); bot.remove(); };
+      c.now = ch;
+    }
+    let run = 0;
+    function shuffle(delay) {
+      const id = ++run;
+      cells.forEach((c, i) => {
+        // each flap spins through a few random characters, the later ones longer, then lands on its letter
+        let n = REDUCE ? 0 : 6 + i * 2 + Math.floor(Math.random() * 3);
+        const step = () => {
+          if (id !== run) return;
+          if (n-- <= 0) { if (c.now !== c.goal) flip(c, c.goal, 150); if (c.goal === ' ') c.f.classList.add('blank'); return; }
+          flip(c, CH[1 + Math.floor(Math.random() * (CH.length - 1))], 110); setTimeout(step, 75);
+        };
+        setTimeout(step, (REDUCE ? 0 : delay) + i * 40);
+      });
+    }
+    shuffle(400);
+    let lastShuffle = 0;
+    const again = () => { const now = performance.now(); if (now - lastShuffle < 1800) return; lastShuffle = now; shuffle(0); };
+    board.addEventListener('pointerenter', again); board.addEventListener('click', again);
+  })();
+
+  /* ---------- 3. squishy ---------- */
+  (function () {
+    const sq = document.querySelector('.squish'), sec = document.getElementById('t3');
+    sq.querySelectorAll('.w').forEach(w => { w.innerHTML = [...w.textContent].map(ch => '<span class="l">' + ch + '</span>').join(''); });
+    const L = [...sq.querySelectorAll('.l')].map(el => ({ el, p: 0, v: 0 }));
+    let px = -1e4, py = -1e4, last = performance.now();
+    const move = e => { px = e.clientX; py = e.clientY; };
+    sec.addEventListener('pointermove', move); sec.addEventListener('pointerdown', move);
+    sec.addEventListener('pointerleave', () => { px = py = -1e4; });
+    (function tick(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const fs = parseFloat(getComputedStyle(sq).fontSize);
+      L.forEach(o => {
+        const r = o.el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const d = Math.hypot((px - cx) / (fs * 1.1), (py - cy) / (fs * 1.1));
+        const goal = REDUCE ? 0 : Math.max(0, 1 - d);                         // 1 right under the cursor, 0 a letter away
+        o.v += ((goal - o.p) * 260 - o.v * 13) * dt; o.p += o.v * dt;          // a springy rubber: it overshoots, then settles
+        const p = o.p, k = Math.max(0, p);
+        o.el.style.fontVariationSettings = `'wght' ${Math.round(700 + 200 * Math.min(1, k))},'wdth' ${(80 + 45 * Math.min(1, k)).toFixed(1)}`;
+        o.el.style.transform = `scale(${(1 - .05 * p).toFixed(3)},${(1 + .3 * p).toFixed(3)})`;
+      });
+      requestAnimationFrame(tick);
+    })(last);
+  })();
+})();
+</script>
+</body>
+</html>

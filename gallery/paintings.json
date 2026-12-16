@@ -13,7 +13,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/oils/img-0657"
+    "web": "images/art/oils/img-0657",
+    "alt": "oil painting of a grey rabbit peeking out of a red leather boot"
   },
   {
     "id": "p02",
@@ -29,7 +30,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/oils/img-0824"
+    "web": "images/art/oils/img-0824",
+    "alt": "oil painting after Vermeer's Girl with a Pearl Earring"
   },
   {
     "id": "p03",
@@ -45,7 +47,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/oils/dog"
+    "web": "images/art/oils/dog",
+    "alt": "oil painting of a black pug in a light blue shirt"
   },
   {
     "id": "p04",
@@ -61,7 +64,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/oils/hand-bulb"
+    "web": "images/art/oils/hand-bulb",
+    "alt": "oil painting of two hands cupped around a glowing light bulb, on black"
   },
   {
     "id": "p05",
@@ -77,7 +81,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/watercolour/img-0491"
+    "web": "images/art/watercolour/img-0491",
+    "alt": "watercolour of a dog with its tongue out, above a banner reading Noah"
   },
   {
     "id": "p06",
@@ -93,7 +98,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/watercolour/img-2029"
+    "web": "images/art/watercolour/img-2029",
+    "alt": "watercolour of eight dogs in a row"
   },
   {
     "id": "p07",
@@ -109,11 +115,12 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/watercolour/img-5469"
+    "web": "images/art/watercolour/img-5469",
+    "alt": "watercolour portrait of an older man with a white beard, sunglasses, a hat and a scarf"
   },
   {
     "id": "p08",
-    "slot": 8,
+    "slot": null,
     "image": "Art/Watercolour/Untitled_Artwork 4.jpg",
     "pixels": [
       1499,
@@ -124,8 +131,9 @@
     "medium": "watercolour",
     "size": "",
     "description": "",
-    "in_gallery": true,
-    "web": "images/art/watercolour/untitled-artwork-4"
+    "in_gallery": false,
+    "web": "images/art/watercolour/untitled-artwork-4",
+    "alt": "watercolour of a dog above a banner reading Lola, held up outdoors"
   },
   {
     "id": "p09",
@@ -141,7 +149,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/charcoals-and-pencils/razaan"
+    "web": "images/art/charcoals-and-pencils/razaan",
+    "alt": "charcoal portrait of a woman with long dark hair and a tie, looking through her fingers"
   },
   {
     "id": "p10",
@@ -157,7 +166,8 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/charcoals-and-pencils/untitled-artwork-4"
+    "web": "images/art/charcoals-and-pencils/untitled-artwork-4",
+    "alt": "charcoal drawing of two wrinkled hands, one resting on the other"
   },
   {
     "id": "p11",
@@ -173,7 +183,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/digital/img-0902"
+    "web": "images/art/digital/img-0902",
+    "alt": "digital painting of a desk piled with notebooks, glasses, trainers and a red box"
   },
   {
     "id": "p12",
@@ -189,7 +200,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/digital/img-0947"
+    "web": "images/art/digital/img-0947",
+    "alt": "digital painting of a figure with a pumpkin head playing a ukulele on a jetty"
   },
   {
     "id": "p13",
@@ -205,7 +217,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/digital/img-0995"
+    "web": "images/art/digital/img-0995",
+    "alt": "digital painting of a living room in teal and grey, with plants and big windows"
   },
   {
     "id": "p14",
@@ -221,7 +234,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/digital/img-1210"
+    "web": "images/art/digital/img-1210",
+    "alt": "digital portrait of a curly-haired man in sunglasses with a backpack"
   },
   {
     "id": "p15",
@@ -237,7 +251,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/digital/img-1482"
+    "web": "images/art/digital/img-1482",
+    "alt": "digital piece of overlapping blue shapes and a thin white line"
   },
   {
     "id": "p16",
@@ -253,7 +268,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/digital/untitled-artwork-2"
+    "web": "images/art/digital/untitled-artwork-2",
+    "alt": "digital painting of a person in glasses wrapped in a white cloth, beside a pale curtain"
   },
   {
     "id": "p17",
@@ -269,7 +285,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/digital/4.background"
+    "web": "images/art/digital/4.background",
+    "alt": "digital drawing of a large house in black and white under a blue sky"
   },
   {
     "id": "p18",
@@ -285,7 +302,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/photography/000087000003"
+    "web": "images/art/photography/000087000003",
+    "alt": "photograph of a street corner with blue tents, orange barriers and a sidewalk closed sign"
   },
   {
     "id": "p19",
@@ -301,7 +319,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/photography/000087000011"
+    "web": "images/art/photography/000087000011",
+    "alt": "photograph of people crossing a city street"
   },
   {
     "id": "p20",
@@ -317,7 +336,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/photography/000087000012"
+    "web": "images/art/photography/000087000012",
+    "alt": "photograph of a park with a fountain and people walking"
   },
   {
     "id": "p21",
@@ -333,7 +353,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/photography/000087000017"
+    "web": "images/art/photography/000087000017",
+    "alt": "photograph of buildings silhouetted against a pink evening sky"
   },
   {
     "id": "p22",
@@ -349,7 +370,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/photography/000087000019"
+    "web": "images/art/photography/000087000019",
+    "alt": "photograph of a park with a white stone arch and a tall building behind it"
   },
   {
     "id": "p23",
@@ -365,7 +387,8 @@
     "size": "",
     "description": "",
     "in_gallery": false,
-    "web": "images/art/photography/000087010006"
+    "web": "images/art/photography/000087010006",
+    "alt": "photograph of a fountain and a white stone arch on a sunny day"
   },
   {
     "id": "p24",
@@ -381,7 +404,76 @@
     "size": "",
     "description": "",
     "in_gallery": true,
-    "web": "images/art/watercolour/arrak"
+    "web": "images/art/watercolour/arrak",
+    "alt": "watercolour of a puppy with big ears above a bone reading Arrak"
+  },
+  {
+    "id": "p25",
+    "slot": 12,
+    "image": "Art/Watercolour/SHOES.jpeg",
+    "pixels": [
+      2400,
+      1724
+    ],
+    "title": "",
+    "year": "",
+    "medium": "watercolour",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/watercolour/shoes-jpeg",
+    "alt": "watercolour of a pair of worn yellow leather boots with loose laces"
+  },
+  {
+    "id": "p26",
+    "slot": 8,
+    "image": "Art/Watercolour/two-dogs.jpg",
+    "pixels": [
+      1500,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "watercolour",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/watercolour/two-dogs",
+    "alt": "watercolour of two ginger dogs sitting side by side, one with a black collar, one with a red harness and a blue tag"
+  },
+  {
+    "id": "p27",
+    "slot": 13,
+    "image": "Art/Digital/jenna.jpeg",
+    "pixels": [
+      1962,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": true,
+    "web": "images/art/digital/jenna",
+    "alt": "blue pencil-style digital portrait of a woman with shoulder-length hair, laughing"
+  },
+  {
+    "id": "p28",
+    "slot": null,
+    "image": "Art/Digital/baby-and-me.jpg",
+    "pixels": [
+      1514,
+      2000
+    ],
+    "title": "",
+    "year": "",
+    "medium": "digital",
+    "size": "",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/digital/baby-and-me",
+    "alt": "digital drawing of a laughing baby in blue dungarees held by a person with curly hair and glasses, by a window with tied-back curtains"
   },
   {
     "id": "screen-parallax",

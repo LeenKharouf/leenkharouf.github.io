@@ -11,7 +11,7 @@
   var css = document.createElement('style');
   css.textContent = [
     // (sizes live in js/site-header.js)
-    'nav .nav-name,nav .nav-links a{transition:color 0.25s,text-shadow 0.25s,opacity 0.25s;}',
+    'nav .nav-name,nav .nav-links a{transition:color 0.2s,text-shadow 0.2s,opacity 0.2s,border-color 0.2s;}',
     'nav .nav-name.nc-light{color:rgb(' + INK + ') !important;}',
     'nav .nav-name.nc-dark{color:rgb(' + WARM + ') !important;}',
     'nav .nav-links a.nc-light{color:rgba(' + INK + ',0.7) !important;opacity:1 !important;}',
@@ -92,7 +92,9 @@
   function behind(x, y, w, h) {
     // once the header has its own solid background (js/site-header.js), that's what the text sits on
     var navEl = document.querySelector('nav');
-    var own = navEl && solid(getComputedStyle(navEl).backgroundColor);
+    // the shared header says which colour it's going to (data-bg), so the text never reacts to a half-faded background
+    var target = navEl && navEl.hasAttribute('data-bg') ? navEl.getAttribute('data-bg') : (navEl && getComputedStyle(navEl).backgroundColor);
+    var own = target && solid(target);
     if (own) return { lum: relLum(own[0], own[1], own[2]), overImage: false };
     var els = document.elementsFromPoint(x, y) || [];
     for (var i = 0; i < els.length; i++) {
@@ -139,6 +141,15 @@
   }
 
   paint();
+  if (document.querySelector('nav.site-nav')) {
+    // the shared header: repaint only when its colour changes (js/site-header.js), never on scroll
+    window.addEventListener('site-nav-bg', schedule);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', paint);
+    setTimeout(paint, 400);
+    return;
+  }
+  // older pages without the shared header
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   window.addEventListener('load', paint);

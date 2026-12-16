@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>page transition ideas (test)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&display=swap">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#141414;color:#eee;font:15px/1.4 system-ui,sans-serif;padding:28px;}
+  h1{font:900 26px/1 'Archivo',sans-serif;margin:0 0 6px;letter-spacing:-.01em;}
+  .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+  .top p{margin:0;color:#aaa;}
+  button.all{font:700 14px system-ui;padding:10px 18px;border-radius:99px;border:0;background:#fff;color:#111;cursor:pointer;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+  .demo{background:#1E1E1E;border-radius:14px;padding:12px;}
+  .demo h2{font:700 15px system-ui;margin:4px 4px 2px;}
+  .demo h2 b{display:inline-block;width:22px;height:22px;border-radius:50%;background:#fff;color:#111;text-align:center;line-height:22px;font-size:12px;margin-right:6px;}
+  .demo p{margin:0 4px 10px;color:#9a9a9a;font-size:13px;min-height:2.8em;}
+  .stage{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#F7F7F6;cursor:pointer;perspective:900px;}
+  .stage .fill{position:absolute;inset:0;opacity:0;}
+  .stage .hint{position:absolute;right:10px;bottom:8px;font:600 11px system-ui;color:#999;}
+  /* the name card */
+  .card{position:absolute;left:50%;top:50%;width:132px;height:176px;margin:-88px 0 0 -66px;transform-style:preserve-3d;}
+  .face{position:absolute;inset:0;backface-visibility:hidden;}
+  .back{transform:rotateY(180deg);}
+  .gridf{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);background:#0B0B0E;border:3px solid #0B0B0E;gap:3px;}
+  .cell{background:#fff;display:grid;place-items:center;font:900 30px/1 'Archivo',sans-serif;color:#0B0B0E;}
+  .cell.dot::after{content:'';width:9px;height:9px;background:#0B0B0E;}
+  .rows{display:flex;flex-direction:column;gap:3px;background:transparent;transform-style:preserve-3d;}
+  .row{position:relative;flex:1;transform-style:preserve-3d;}
+  .row .rf{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#0B0B0E;padding:0 3px;backface-visibility:hidden;}
+  .row:first-child .rf{padding-top:3px;} .row:last-child .rf{padding-bottom:3px;}
+  .row .rb{position:absolute;inset:0;backface-visibility:hidden;transform:rotateX(180deg);}
+  /* a mini nav for the last one */
+  .nav{position:absolute;top:10px;right:12px;display:flex;gap:14px;font:900 13px/1 'Archivo',sans-serif;color:#0B0B0E;}
+  .nav span{padding:3px 6px;border-radius:3px;}
+  .nav span.hit{background:#0B0B0E;color:#fff;}
+  .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(0,0,0,.25),rgba(255,255,255,0) 60%);opacity:0;}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>page transition ideas</h1><p>Click any box to play it again. Each one ends on the colour of the page you're going to (it changes every play).</p></div>
+  <button class="all" type="button">play all</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<script>
+(function () {
+  var NAME = ['L','E','E','N','.','K','H','A','R','O','U','F'];
+  var DEST = [['craft', '#E8722A'], ['build', '#0B0B0E'], ['about', '#1A6FBF'], ['home', '#A2D4F6'], ['projects', '#52B788']];
+  var di = 0;
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var ease = 'cubic-bezier(.65,0,.35,1)', out = 'cubic-bezier(.2,.8,.2,1)', inn = 'cubic-bezier(.6,0,.9,.4)';
+
+  function cells(list) { return list.map(function (c) { return '<span class="cell' + (c === '.' ? ' dot' : '') + '">' + (c === '.' ? '' : c) + '</span>'; }).join(''); }
+  function card(kind, dest) {
+    var el = document.createElement('div'); el.className = 'card';
+    if (kind === 'rows') {
+      el.innerHTML = '<div class="face rows">' + [0, 1, 2, 3].map(function (r) {
+        return '<div class="row"><div class="rf">' + cells(NAME.slice(r * 3, r * 3 + 3)) + '</div><div class="rb" style="background:' + dest + '"></div></div>';
+      }).join('') + '</div>';
+    } else {
+      el.innerHTML = '<div class="face gridf">' + cells(NAME) + '</div><div class="face back" style="background:' + (kind === 'nav' ? '#0B0B0E' : dest) + '"></div><div class="shade"></div>';
+    }
+    return el;
+  }
+  // finish: the destination colour takes the box
+  function cover(st, dest, ms) { var f = st.querySelector('.fill'); f.style.background = dest; return f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms || 260, fill: 'forwards' }).finished; }
+
+  var DEMOS = [
+    { t: 'peel', d: 'The card peels off from one corner like a sticker, showing the next page’s colour on its back, and flicks away.',
+      run: function (st, dest) {
+        var c = card('grid', dest); st.appendChild(c); c.style.transformOrigin = '0 0';
+        var sh = c.querySelector('.shade');
+        sh.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 650, fill: 'forwards' });
+        return wait(250).then(function () {
+          return c.animate([
+            { transform: 'rotate3d(1,-1,0,0deg)' },
+            { transform: 'rotate3d(1,-1,0,-110deg)', offset: .55 },
+            { transform: 'translate(260px,-220px) rotate3d(1,-1,0,-180deg) rotate(40deg)' }
+          ], { duration: 750, easing: ease, fill: 'forwards' }).finished;
+        }).then(function () { return cover(st, dest); });
+      } },
+    { t: 'fold up like a letter', d: 'The four rows fold over each other like a letter into one thin strip, and the strip zips off sideways.',
+      run: function (st, dest) {
+        var c = card('rows', dest); st.appendChild(c);
+        var rows = [].slice.call(c.querySelectorAll('.row')), H = 176 / 4;
+        // row 1 folds down onto row 2, row 4 folds up onto row 3, then the top half folds down onto the bottom half
+        rows[0].style.transformOrigin = '50% 100%'; rows[3].style.transformOrigin = '50% 0%';
+        return wait(200).then(function () {
+          return Promise.all([
+            rows[0].animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-180deg)' }], { duration: 380, easing: ease, fill: 'forwards' }).finished,
+            rows[3].animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(180deg)' }], { duration: 380, delay: 90, easing: ease, fill: 'forwards' }).finished
+          ]);
+        }).then(function () {
+          rows[3].style.visibility = 'hidden';
+          var top = document.createElement('div'); // the top half as one piece folding down
+          return Promise.all([
+            rows[0].animate([{ transform: 'rotateX(-180deg)' }, { transform: 'translateY(' + H + 'px) rotateX(-180deg) scaleY(0)' }], { duration: 300, easing: ease, fill: 'forwards' }).finished,
+            rows[1].animate([{ transform: 'none' }, { transform: 'translateY(' + H + 'px) scaleY(.06)' }], { duration: 300, easing: ease, fill: 'forwards' }).finished,
+            rows[2].animate([{ transform: 'none' }, { transform: 'translateY(-' + (H * .1) + 'px) scaleY(.12)' }], { duration: 300, easing: ease, fill: 'forwards' }).finished
+          ]);
+        }).then(function () {
+          return c.animate([{ transform: 'none' }, { transform: 'translateX(-30px)', offset: .3 }, { transform: 'translateX(420px)' }], { duration: 420, easing: inn, fill: 'forwards' }).finished;
+        }).then(function () { return cover(st, dest); });
+      } },
+    { t: 'letters scatter, then regroup', d: 'The 12 letters drift apart and turn like fridge magnets, then snap back together into a tiny block and vanish.',
+      run: function (st, dest) {
+        var c = card('grid', dest); st.appendChild(c);
+        var g = c.querySelector('.gridf'); g.style.background = 'transparent'; g.style.borderColor = 'transparent';
+        var cs = [].slice.call(c.querySelectorAll('.cell'));
+        cs.forEach(function (e) { e.style.outline = '3px solid #0B0B0E'; });
+        return wait(200).then(function () {
+          return Promise.all(cs.map(function (e, i) {
+            var x = rnd(-90, 90), y = rnd(-60, 60), r = rnd(-50, 50);
+            return e.animate([
+              { transform: 'none' },
+              { transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg)', offset: .5, easing: 'cubic-bezier(.3,0,.3,1)' },
+              { transform: 'translate(' + (x * .9) + 'px,' + (y * .9) + 'px) rotate(' + (r * 1.1) + 'deg)', offset: .62, easing: inn },
+              { transform: 'translate(' + ((1 - i % 3) * 30) + 'px,' + ((1.5 - Math.floor(i / 3)) * 30) + 'px) scale(.3) rotate(0deg)', opacity: 1, offset: .9 },
+              { transform: 'translate(' + ((1 - i % 3) * 43) + 'px,' + ((1.5 - Math.floor(i / 3)) * 43) + 'px) scale(0)', opacity: 0 }
+            ], { duration: 1100, delay: i * 18, fill: 'forwards' }).finished;
+          }));
+        }).then(function () { return cover(st, dest); });
+      } },
+    { t: 'venetian blind', d: 'Each row flips over on its own, top to bottom. The back of every row is the next page’s colour, so the flip becomes the page.',
+      run: function (st, dest) {
+        var c = card('rows', dest); st.appendChild(c);
+        var rows = [].slice.call(c.querySelectorAll('.row'));
+        return wait(200).then(function () {
+          return Promise.all(rows.map(function (r, i) {
+            return r.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(180deg)' }], { duration: 460, delay: i * 90, easing: ease, fill: 'forwards' }).finished;
+          }));
+        }).then(function () {
+          return c.animate([{ transform: 'none' }, { transform: 'scale(4.2)' }], { duration: 380, easing: inn, fill: 'forwards' }).finished;
+        }).then(function () { return cover(st, dest, 60); });
+      } },
+    { t: 'squeeze and pop', d: 'The card gets squeezed from the sides like a stress ball, wobbles once, and pops down to a dot.',
+      run: function (st, dest) {
+        var c = card('grid', dest); st.appendChild(c);
+        return wait(200).then(function () {
+          return c.animate([
+            { transform: 'scale(1,1)' },
+            { transform: 'scale(.62,1.28)', offset: .28, easing: 'cubic-bezier(.3,1.6,.6,1)' },
+            { transform: 'scale(1.18,.84)', offset: .5 },
+            { transform: 'scale(.94,1.06)', offset: .64 },
+            { transform: 'scale(1.06,.96)', offset: .74, easing: inn },
+            { transform: 'scale(0)' }
+          ], { duration: 1000, fill: 'forwards' }).finished;
+        }).then(function () { return cover(st, dest); });
+      } },
+    { t: 'flip into the nav', d: 'The card flips over and shrinks into the nav word for where you’re going (build, craft, about), so you see where it took you.',
+      run: function (st, dest, name) {
+        var nav = document.createElement('div'); nav.className = 'nav';
+        var words = ['build', 'craft', 'about']; if (words.indexOf(name) < 0) words[1] = name;
+        nav.innerHTML = words.map(function (w) { return '<span>' + w + '</span>'; }).join(''); st.appendChild(nav);
+        var target = [].slice.call(nav.children).filter(function (s) { return s.textContent === name; })[0];
+        var c = card('nav', dest); st.appendChild(c);
+        var sr = st.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        var dx = tr.left + tr.width / 2 - (sr.left + sr.width / 2), dy = tr.top + tr.height / 2 - (sr.top + sr.height / 2);
+        var sx = tr.width / 132, sy = tr.height / 176;
+        return wait(200).then(function () {
+          return c.animate([
+            { transform: 'none' },
+            { transform: 'translate(' + dx * .35 + 'px,' + dy * .35 + 'px) rotateY(100deg) scale(.7)', offset: .45 },
+            { transform: 'translate(' + dx + 'px,' + dy + 'px) rotateY(180deg) scale(' + sx + ',' + sy + ')' }
+          ], { duration: 820, easing: ease, fill: 'forwards' }).finished;
+        }).then(function () {
+          target.classList.add('hit'); c.style.visibility = 'hidden';
+          return wait(180);
+        }).then(function () { return cover(st, dest); });
+      } }
+  ];
+
+  var grid = document.getElementById('grid');
+  var stages = DEMOS.map(function (D, i) {
+    var box = document.createElement('div'); box.className = 'demo';
+    box.innerHTML = '<h2><b>' + (i + 1) + '</b>' + D.t + '</h2><p>' + D.d + '</p><div class="stage" role="button" tabindex="0" aria-label="play ' + D.t + '"><div class="fill"></div><span class="hint">click to replay</span></div>';
+    grid.appendChild(box);
+    var st = box.querySelector('.stage'), busy = false;
+    function play() {
+      if (busy) return; busy = true;
+      [].slice.call(st.querySelectorAll('.card,.nav')).forEach(function (e) { e.remove(); });
+      var f = st.querySelector('.fill'); f.getAnimations().forEach(function (a) { a.cancel(); }); f.style.opacity = 0;
+      var d = DEST[di++ % DEST.length];
+      D.run(st, d[1], d[0]).then(function () { return wait(900); }).then(function () {
+        // reset to the starting card
+        [].slice.call(st.querySelectorAll('.card,.nav')).forEach(function (e) { e.remove(); });
+        f.getAnimations().forEach(function (a) { a.cancel(); });
+        st.appendChild(card('grid', '#fff')); busy = false;
+      });
+    }
+    st.addEventListener('click', play);
+    st.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+    st.appendChild(card('grid', '#fff'));
+    return play;
+  });
+  document.querySelector('.all').addEventListener('click', function () { stages.forEach(function (p) { p(); }); });
+  document.fonts && document.fonts.ready.then(function () { setTimeout(function () { stages.forEach(function (p) { p(); }); }, 400); });
+})();
+</script>
+</body>
+</html>

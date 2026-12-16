@@ -1,0 +1,110 @@
+/* little moments (js/moments.js). no lines, borders or boxes; focus rings only for the keyboard. */
+.mo-stage{position:relative;user-select:none;-webkit-user-select:none;}
+.mo-stage canvas.fx{position:absolute;left:0;top:0;pointer-events:none;z-index:5;}
+.mo [role=button]:focus,.mo-stage [role=button]:focus{outline:none;}
+.mo [role=button]:focus-visible,.mo-stage [role=button]:focus-visible{outline:2px solid #1A6FBF;outline-offset:6px;border-radius:8px;}
+
+/* 1. cookies: the held cookie and its crumbs sit over the whole page */
+.mo-held{position:fixed;left:0;top:0;z-index:10001;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(29,27,34,.25));will-change:transform;}
+.mo-crumbs{position:fixed;inset:0;pointer-events:none;z-index:10000;}
+.jar-stage{width:230px;height:380px;margin-top:1.5rem;}
+.jar{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:230px;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;}
+.jar svg{display:block;width:100%;overflow:visible;}
+.jar .lid{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.2,1.6,.4,1);}
+.jar.pop .lid{transform:translate(26px,-90px) rotate(28deg);}
+@media (hover:hover){ .jar:hover:not(.pop) .lid{transform:translateY(-5px) rotate(-3deg);} }
+.jar.wiggle .lid{animation:mo-wig .5s;}
+@keyframes mo-wig{25%{transform:rotate(-6deg) translateY(-6px)}50%{transform:rotate(5deg) translateY(-3px)}75%{transform:rotate(-3deg)}}
+.another{position:absolute;left:50%;bottom:290px;transform:translateX(-50%);white-space:nowrap;font-family:'Raleway',sans-serif;font-size:17px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:4;}
+.another.on{opacity:.75;}
+
+/* 2. vroom: "vr" + the car + "m" in Figtree 900. the car's wheels are the two o's */
+.brand{position:relative;display:flex;align-items:baseline;font-family:Figtree,system-ui,sans-serif;font-size:76px;font-weight:900;letter-spacing:-.045em;line-height:1;color:#1D1B22;}
+.brand .car{display:block;height:1.02em;width:auto;cursor:pointer;position:relative;z-index:6;transform-origin:50% 100%;overflow:visible;-webkit-tap-highlight-color:transparent;}
+.brand .car.rev{animation:mo-rev .45s linear;}
+@keyframes mo-rev{0%,100%{transform:none}20%{transform:translate(-2px,0) rotate(-1deg)}40%{transform:translate(2px,-2px) rotate(1deg)}60%{transform:translate(-2px,0) rotate(-1.5deg)}80%{transform:translate(1px,-1px)}}
+.brand .puff{position:absolute;width:26px;height:26px;border-radius:50%;background:#dcd5ca;pointer-events:none;z-index:5;animation:mo-puff .9s ease-out forwards;}
+@keyframes mo-puff{to{transform:translate(-60px,-26px) scale(2.6);opacity:0}}
+/* holding (or clicking) the key: the car pulses a soft glow. key close enough: full glow */
+.brand .car.ready{animation:mo-glow 1.1s ease-in-out infinite;}
+@keyframes mo-glow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,211,107,.55))}50%{filter:drop-shadow(0 0 12px rgba(255,211,107,.95))}}
+.brand .car.near{animation:none;filter:drop-shadow(0 0 14px rgba(255,211,107,1)) drop-shadow(0 0 5px rgba(255,200,80,1));}
+@media (prefers-reduced-motion:reduce){.brand .car.ready{animation:none;filter:drop-shadow(0 0 8px rgba(255,211,107,.9));}}
+/* the key: sways next to the wordmark, drag it onto the car */
+.vroom-row{display:flex;align-items:center;gap:30px;padding-top:58px;}
+.key-spot{position:relative;flex:none;}
+.key{position:relative;width:52px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;z-index:7;transform-origin:50% 12%;}
+.key.idle{animation:mo-sway 2.6s ease-in-out infinite;}
+.key.drag{cursor:grabbing;animation:none;z-index:50;}
+.key svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(29,27,34,.22));pointer-events:none;}
+@keyframes mo-sway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-4deg)}}
+.key:focus{outline:none;}
+.key:focus-visible{outline:2px solid #1A6FBF;outline-offset:6px;border-radius:8px;}
+.bubble{position:absolute;right:-6px;bottom:calc(100% + 4px);background:#fff;padding:9px 14px;border-radius:16px;font-family:"Raleway",sans-serif;font-size:15px;font-weight:600;line-height:1.3;color:#1D1B22;white-space:nowrap;box-shadow:0 2px 10px rgba(29,27,34,.1);transition:opacity .3s;pointer-events:none;}
+/* above the key, pointing down at it */
+.bubble::before{content:"";position:absolute;right:22px;bottom:-7px;border:8px solid transparent;border-top-color:#fff;border-bottom:0;}
+.bubble.gone{opacity:0;}
+@media (max-width:640px){
+  .vroom-row{gap:18px;}
+  .key{width:44px;}
+}
+@media (prefers-reduced-motion:reduce){.key.idle{animation:none;transform:rotate(-8deg);}}
+
+/* 3. carve: a slab of wood is set down on the page as you scroll (js/moments.js drives --land and the pose).
+   the instruction is carved into it; you carve with your finger (the pointer); "go" pops up on the wood */
+#st-wood{--T:22px;--land:1;}
+.slab-scene{position:absolute;left:clamp(14px,4vw,72px);right:clamp(14px,4vw,72px);top:clamp(16px,4%,40px);bottom:clamp(44px,9%,80px);z-index:1;}
+/* one flat layer that tilts as a whole (no stacked 3D parts, so nothing flickers); js sets the transform while it's on the way */
+.slab{position:absolute;inset:0;border-radius:8px;transform-origin:50% 50%;}
+.slab.moving{will-change:transform;}
+.slab.thud{animation:slab-thud .38s cubic-bezier(.2,.9,.3,1);}
+@keyframes slab-thud{0%{transform:scale(1.006);}35%{transform:scale(.996) translateY(1px);}100%{transform:none;}}
+/* the slab's front edge: its thickness */
+.slab-edge{position:absolute;left:0;right:0;top:calc(100% - 8px);height:calc(var(--T) + 8px);border-radius:0 0 9px 9px;
+  background:linear-gradient(to bottom,rgba(255,226,180,.18),rgba(0,0,0,0) 30%,rgba(30,14,4,.35)),url(../assets/moments/edge-pine.webp) center/auto 100% repeat-x,#7a4a22;box-shadow:inset 0 1px 0 rgba(255,220,170,.3);}
+.slab-edge::after{content:none;}
+/* two shadows on the page: a soft far one while it's held up, a tight dark one once it's down. only opacity and transform change */
+.slab-shadow{position:absolute;inset:0 0 calc(var(--T) * -1);pointer-events:none;}
+.slab-shadow::before,.slab-shadow::after{content:'';position:absolute;inset:0;border-radius:10px;}
+/* the shadow stays on the table: wide, soft and faint while the slab is high, pulling in tight and dark as it lands */
+.slab-shadow::before{background:rgba(60,34,12,.5);filter:blur(5px);transform:translate(2px,8px);opacity:max(0, (var(--land) - .8) * 5);}
+.slab-shadow::after{background:rgba(60,34,12,.42);filter:blur(36px);opacity:calc(.25 + var(--land) * .4);
+  transform:translate(calc((1 - var(--land)) * 60px), calc((1 - var(--land)) * 110px + 14px)) scale(calc(1 + (1 - var(--land)) * .22));}
+.board{position:absolute;inset:0;touch-action:none;border-radius:8px;overflow:hidden;cursor:pointer;background:#c98f52;}
+.board.chiselled{cursor:none;}
+/* light from the upper left, a sheen along the grain, a soft eased edge all round */
+.board::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(120% 90% at 22% 8%,rgba(255,248,230,.16),rgba(255,248,230,0) 55%),linear-gradient(to bottom,rgba(255,255,255,.03),rgba(70,36,10,.12));
+  box-shadow:inset 0 0 0 1px rgba(80,44,16,.35),inset 0 2px 1px rgba(255,238,210,.55),inset 2px 0 1px rgba(255,238,210,.3),inset 0 -3px 5px rgba(70,35,10,.3),inset -2px 0 4px rgba(70,35,10,.18);}
+.board canvas{display:block;width:100%;height:100%;}
+/* not yet set down: no carving */
+#st-wood:not(.landed) .board{pointer-events:none;}
+/* the chisel: tip on the pointer, leaning back over the hand */
+.chisel{position:absolute;left:0;top:0;width:64px;height:330px;z-index:9;pointer-events:none;opacity:0;transform-origin:32px 318px;transition:opacity .2s;
+  filter:drop-shadow(14px 18px 9px rgba(50,26,8,.32)) drop-shadow(2px 3px 2px rgba(50,26,8,.3));will-change:transform;}
+.chisel.on{opacity:1;}
+.chisel svg{display:block;}
+@media (max-width:640px){ #st-wood{--T:14px;} .slab-scene{left:12px;right:12px;bottom:clamp(40px,9%,64px);} }
+@media (prefers-reduced-motion:reduce){ .slab{transform:none !important;} .slab.thud{animation:none;} }
+#st-wood .enter{position:absolute;left:50%;bottom:16%;z-index:8;margin:0;min-width:120px;justify-content:center;font-size:1.25rem;
+  opacity:0;transform:translateX(-50%) scale(.3);pointer-events:none;transition:opacity .2s,transform .45s cubic-bezier(.2,1.7,.4,1);}
+#st-wood .enter.on,#st-wood .enter:focus-visible{opacity:1;transform:translateX(-50%) scale(1);pointer-events:auto;}
+#st-wood .enter:active{transform:translateX(-50%) translateY(2px);}
+/* "sand it down": a small pill, not an underlined link */
+#st-wood .again{all:unset;opacity:.85 !important;pointer-events:auto !important;position:absolute;right:clamp(1rem,3vw,2rem);bottom:clamp(1.4rem,4%,2.2rem);z-index:8;font-family:"Raleway",sans-serif;font-size:14px;font-weight:600;color:#5a3417;background:rgba(251,250,247,.92);border-radius:999px;padding:7px 15px;box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer;transition:opacity .4s,background .15s;}
+#st-wood .again.on{opacity:.85;pointer-events:auto;}
+#st-wood .again:hover{opacity:1 !important;background:#fff;}
+#st-wood .again:focus-visible{opacity:1;outline:2px solid #1A6FBF;outline-offset:4px;border-radius:4px;}
+
+/* 4. watermelons: the photo at the bottom of its section, they pile up around it */
+.wm{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(540px,104vw);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;}
+.wm{aspect-ratio:753/898;}
+.wm img{width:100%;height:100%;max-width:none;display:block;pointer-events:none;}
+.wm.shake{animation:mo-shk .4s;}
+/* reaching the bottom of the page: the painting squishes and a watermelon pops out */
+.wm.squeeze{transform-origin:50% 100%;animation:mo-squeeze .6s cubic-bezier(.3,1.4,.5,1);}
+@keyframes mo-squeeze{0%,100%{transform:translateX(-50%)}35%{transform:translateX(-50%) scale(1.05,.92)}60%{transform:translateX(-50%) scale(.97,1.05)}82%{transform:translateX(-50%) scale(1.01,.99)}}
+@media (prefers-reduced-motion:reduce){.wm.squeeze{animation:none;}}
+@keyframes mo-shk{20%{transform:translateX(calc(-50% - 6px)) rotate(-1deg)}40%{transform:translateX(calc(-50% + 6px)) rotate(1deg)}60%{transform:translateX(calc(-50% - 4px))}80%{transform:translateX(calc(-50% + 3px))}}
+
+@media (prefers-reduced-motion:reduce){ .jar .lid{transition:none;} }

@@ -200,12 +200,13 @@ export async function mountCups(el, opts = {}) {
 
   // ---------- camera ----------
   const cam = { c: [0, 260, 0], dist: 4200, el: 4, yaw: -24 };
-  let orbitYaw = 0;
+  let orbitYaw = 0, yawV = 0;   // the whole arrangement turns as you drag the ground (all the way round), and keeps a little momentum
   function goalFor() {
     const v = V[arrangement];
     const aspect = el.clientWidth / Math.max(1, el.clientHeight);
     const t = Math.tan(FOV * D2R / 2);
-    const dist = 1.04 * Math.max(v.hh / t, v.hw / (t * aspect)) + 120;
+    // a little room all round, plus more as it turns: the near end of a row comes toward you
+    const dist = 1.16 * Math.max(v.hh / t, v.hw / (t * aspect)) + 120 + v.hw * 1.15 * Math.abs(Math.sin(orbitYaw * D2R));
     return { c: v.c, dist, el: v.el, yaw: v.yaw + orbitYaw };
   }
   function placeCamera() {
@@ -235,7 +236,8 @@ export async function mountCups(el, opts = {}) {
       c.entrance = false;
       c.tiltGoal = 0;
     });
-    orbitYaw *= 0.3;
+    // keep the turn short way round, then ease most of it back so the new arrangement faces you
+    const w = ((orbitYaw + 180) % 360 + 360) % 360 - 180; cam.yaw += w - orbitYaw; orbitYaw = w * 0.3; yawV = 0;
   }
 
   // ---------- input ----------
@@ -277,7 +279,7 @@ export async function mountCups(el, opts = {}) {
       c.tiltA = c.tiltGoal; c.tiltV = 0;
       if (drag.moved > 6) firstInteract();
     } else {
-      orbitYaw = clamp(orbitYaw - dx * 0.12, -35, 35);
+      const d = -dx * 0.28; orbitYaw += d; yawV = clamp(d / dt, -420, 420); if (drag.moved > 6) firstInteract();
     }
     drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = performance.now();
   });
@@ -300,6 +302,7 @@ export async function mountCups(el, opts = {}) {
     } else if (drag.cup >= 0 && performance.now() - drag.lt > 90) {
       cups[drag.cup].spinV = 0;
     }
+    if (drag.cup < 0 && performance.now() - drag.lt > 90) yawV = 0;   // let go after stopping: no fling
     drag = null;
   }
   canvas.addEventListener('pointerup', end);
@@ -377,6 +380,7 @@ export async function mountCups(el, opts = {}) {
       c.spin.rotation.y = c.spinA;
     });
 
+    if (!drag && Math.abs(yawV) > 0.5) { orbitYaw += yawV * dt; yawV *= Math.exp(-dt * 4); } else if (!drag) yawV = 0;
     const g = goalFor();
     const k = REDUCED ? 1 : 1 - Math.exp(-dt * 2.6);
     for (let j = 0; j < 3; j++) cam.c[j] = lerp(cam.c[j], g.c[j], k);

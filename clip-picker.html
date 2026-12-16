@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>clip picker · pick the part of a pixel clip for the page transition</title>
+<style>
+  body{margin:0;background:#141414;color:#eee;font:15px/1.45 system-ui,sans-serif;padding:24px;}
+  h1{font:800 22px/1.1 system-ui;margin:0 0 4px;}
+  .sub{color:#999;margin:0 0 18px;max-width:900px;}
+  .wrap{max-width:1200px;margin:0 auto;}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0;}
+  button,select{font:600 14px system-ui;padding:9px 14px;border-radius:99px;border:1px solid #444;background:#1e1e1e;color:#eee;cursor:pointer;}
+  button.main{background:#FF5500;border-color:#FF5500;color:#fff;}
+  button:disabled{opacity:.4;cursor:default;}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;}
+  .box{background:#000;border-radius:12px;overflow:hidden;position:relative;}
+  .box video{display:block;width:100%;aspect-ratio:16/9;background:#000;}
+  .label{font:600 12px system-ui;color:#999;margin:0 0 6px;}
+  /* the timeline: the whole clip, the chosen part in orange, a playhead; drag the ends or click to move the playhead */
+  .tl{position:relative;height:54px;border-radius:10px;background:#222;margin:14px 0 6px;cursor:pointer;user-select:none;touch-action:none;}
+  .tl canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;opacity:.55;}
+  .tl .sel{position:absolute;top:0;bottom:0;background:rgba(255,85,0,.35);border-left:3px solid #FF5500;border-right:3px solid #FF5500;}
+  .tl .h{position:absolute;top:-6px;bottom:-6px;width:16px;margin-left:-8px;cursor:ew-resize;}
+  .tl .h::after{content:'';position:absolute;left:5px;top:0;bottom:0;width:6px;border-radius:3px;background:#FF5500;}
+  .tl .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;pointer-events:none;}
+  .times{display:flex;justify-content:space-between;color:#aaa;font:13px ui-monospace,Menlo,monospace;}
+  .times b{color:#fff;}
+  .stage{position:relative;aspect-ratio:1440/900;border-radius:12px;overflow:hidden;background:#000 center/cover no-repeat;}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;}
+  .out{font:13px ui-monospace,Menlo,monospace;background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:10px 12px;color:#ddd;flex:1;min-width:260px;}
+  .msg{color:#8f8;font-size:13px;min-height:1.2em;}
+  @media (max-width:860px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>clip picker</h1>
+  <p class="sub">Pick which part of a clip plays in the page transition. Drag the two orange ends on the timeline (or play the clip and press "start here" / "end here"). "Preview transition" plays exactly that part, then the pixels fill the page and dissolve onto the next one. When you like it, press "copy" and send me the line.</p>
+
+  <div class="row">
+    <select id="clip">
+      <option value="me-clips/pixel-me-2026-12-15-20-26-17.webm">blue (20-26-17)</option>
+      <option value="me-clips/pixel-me-2026-12-15-20-28-53.webm">green, dancing and jumping (20-28-53)</option>
+      <option value="me-clips/pixel-me-2026-12-15-18-57-32.webm">old take (18-57-32)</option>
+    </select>
+    <span class="msg" id="msg">loading…</span>
+  </div>
+
+  <div class="tl" id="tl"><canvas id="strip"></canvas><div class="sel" id="sel"></div><div class="h" id="hA"></div><div class="h" id="hB"></div><div class="ph" id="ph"></div></div>
+  <div class="times"><span>start <b id="tA">0.00</b>s</span><span>now <b id="tN">0.00</b>s</span><span>end <b id="tB">0.00</b>s</span><span>length <b id="tL">0.00</b>s</span></div>
+
+  <div class="row">
+    <button id="play">play / pause</button>
+    <button id="back">−0.1s</button><button id="fwd">+0.1s</button>
+    <button id="setA">start here</button><button id="setB">end here</button>
+    <button id="playSel">play the part</button>
+    <button id="prev" class="main">preview transition</button>
+  </div>
+
+  <div class="grid">
+    <div><p class="label">the clip</p><div class="box"><video id="v" muted playsinline></video></div></div>
+    <div><p class="label">the transition, with your part</p><div class="stage" id="stage"><canvas id="cv"></canvas></div></div>
+  </div>
+
+  <div class="row">
+    <div class="out" id="out"></div>
+    <button id="copy">copy</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var v = $('v'), tl = $('tl'), sel = $('sel'), hA = $('hA'), hB = $('hB'), ph = $('ph'), msg = $('msg');
+  var FROM = 'images/transition-test/from.jpg', TOS = ['images/transition-test/to.jpg', 'images/transition-test/to2.jpg'], ti = 0;
+  var D = 0, A = 0, B = 0, url = null;
+  // a starting part for each clip, the ones the test page uses now
+  var START = { 'me-clips/pixel-me-2026-12-15-20-26-17.webm': [165.35, 168.7], 'me-clips/pixel-me-2026-12-15-20-28-53.webm': [7.71, 10.04], 'me-clips/pixel-me-2026-12-15-18-57-32.webm': [0.13, 2.48] };
+  // how each recording was made: grid width, and which colour channel I show up pale in (the old take was 56 wide, me in blue)
+  var GRID = { 'me-clips/pixel-me-2026-12-15-18-57-32.webm': { cols: 56, ch: 2 } };
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem('clip-picks') || '{}'); } catch (e) {}
+
+  // these recordings have no length written in them, so the browser can't jump around in them until it's been made to
+  // read to the end once: load the whole file, ask for a far-off time, then come back to the start
+  function load(src) {
+    msg.textContent = 'loading…'; D = 0;
+    fetch(src).then(function (r) { return r.blob(); }).then(function (b) {
+      if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); v.src = url;
+      v.onloadedmetadata = function () {
+        var go = function () {
+          D = v.duration; v.ondurationchange = null;
+          var p = saved[src] || START[src] || [0, Math.min(3, D)]; A = Math.min(p[0], D); B = Math.min(p[1], D);
+          v.currentTime = A; draw(); strip(); msg.textContent = 'ready · ' + D.toFixed(1) + 's long';
+        };
+        if (v.duration === Infinity || isNaN(v.duration)) { v.ondurationchange = function () { if (v.duration !== Infinity) { v.currentTime = 0; go(); } }; v.currentTime = 1e101; }
+        else go();
+      };
+    });
+  }
+  // a strip of little frames along the timeline, so you can see where things happen
+  function strip() {
+    var c = $('strip'), r = tl.getBoundingClientRect(), n = Math.max(8, Math.round(r.width / 80)), k = 0;
+    c.width = r.width; c.height = r.height; var g = c.getContext('2d'), w2 = document.createElement('video');
+    w2.muted = true; w2.src = url;
+    w2.onloadedmetadata = function () {
+      var next = function () { if (k >= n) return; w2.currentTime = Math.min(D - .05, (k + .5) / n * D); };
+      w2.onseeked = function () { g.drawImage(w2, k * r.width / n, 0, r.width / n, r.height); k++; next(); };
+      if (w2.duration === Infinity || isNaN(w2.duration)) { w2.ondurationchange = function () { if (w2.duration !== Infinity) { w2.ondurationchange = null; next(); } }; w2.currentTime = 1e101; } else next();
+    };
+  }
+  function draw() {
+    if (!D) return;
+    var pa = A / D * 100, pb = B / D * 100;
+    sel.style.left = pa + '%'; sel.style.width = (pb - pa) + '%'; hA.style.left = pa + '%'; hB.style.left = pb + '%';
+    ph.style.left = (v.currentTime / D * 100) + '%';
+    $('tA').textContent = A.toFixed(2); $('tB').textContent = B.toFixed(2); $('tN').textContent = v.currentTime.toFixed(2); $('tL').textContent = (B - A).toFixed(2);
+    var name = $('clip').value.split('/').pop();
+    $('out').textContent = name + '  start ' + A.toFixed(2) + 's  end ' + B.toFixed(2) + 's';
+    saved[$('clip').value] = [+A.toFixed(2), +B.toFixed(2)]; try { localStorage.setItem('clip-picks', JSON.stringify(saved)); } catch (e) {}
+  }
+  (function tick() { draw(); if (playSel && v.currentTime >= B) { v.pause(); playSel = false; } requestAnimationFrame(tick); })();
+  var playSel = false;
+
+  // dragging the ends, or clicking the timeline to move the playhead
+  var tAt = function (e) { var r = tl.getBoundingClientRect(); return Math.max(0, Math.min(D, (e.clientX - r.left) / r.width * D)); };
+  var drag = null;
+  tl.addEventListener('pointerdown', function (e) {
+    if (!D) return; tl.setPointerCapture(e.pointerId);
+    drag = e.target === hA ? 'A' : e.target === hB ? 'B' : 'P';
+    if (drag === 'P') v.currentTime = tAt(e);
+  });
+  tl.addEventListener('pointermove', function (e) {
+    if (!drag) return; var t = tAt(e);
+    if (drag === 'A') { A = Math.min(t, B - .2); v.currentTime = A; } else if (drag === 'B') { B = Math.max(t, A + .2); v.currentTime = B; } else v.currentTime = t;
+  });
+  tl.addEventListener('pointerup', function () { drag = null; });
+
+  $('play').onclick = function () { playSel = false; v.paused ? v.play() : v.pause(); };
+  $('back').onclick = function () { v.pause(); v.currentTime = Math.max(0, v.currentTime - .1); };
+  $('fwd').onclick = function () { v.pause(); v.currentTime = Math.min(D, v.currentTime + .1); };
+  $('setA').onclick = function () { A = Math.min(v.currentTime, B - .2); };
+  $('setB').onclick = function () { B = Math.max(v.currentTime, A + .2); };
+  $('playSel').onclick = function () { v.currentTime = A; playSel = true; v.play(); };
+  $('copy').onclick = function () { navigator.clipboard.writeText($('out').textContent).then(function () { msg.textContent = 'copied: send it to me'; }); };
+  $('clip').onchange = function () { load(this.value); };
+  addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'SELECT') return;
+    if (e.key === ' ') { e.preventDefault(); $('play').onclick(); }
+    if (e.key === 'ArrowLeft') $('back').onclick(); if (e.key === 'ArrowRight') $('fwd').onclick();
+    if (e.key === '[') $('setA').onclick(); if (e.key === ']') $('setB').onclick();
+  });
+
+  // ---- the preview: plays the chosen part, turning each frame into the pixel grid as it goes (the same way the
+  // transition does: pale cells are me, the gaps inside me pale, the rest see-through), then fills and dissolves
+  var stage = $('stage'), cv = $('cv'), busy = false;
+  stage.style.backgroundImage = 'url(' + FROM + ')';
+  $('prev').onclick = function () {
+    if (busy || !D) return; busy = true; v.pause(); playSel = false;
+    var to = TOS[ti++ % TOS.length];
+    var r = stage.getBoundingClientRect(), W = r.width, H = r.height, dpr = devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr; var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
+    stage.style.backgroundImage = 'url(' + FROM + ')';
+    var cfg = GRID[$('clip').value] || { cols: 77, ch: 0 }, CH = cfg.ch;
+    var C = cfg.cols, R = Math.round(C * v.videoHeight / v.videoWidth), N = C * R, cw = v.videoWidth / C, chh = v.videoHeight / R;
+    var s = Math.max(W / C, H / R), ox = (W - C * s) / 2, oy = (H - R * s) / 2;
+    var grab = document.createElement('canvas'); grab.width = v.videoWidth; grab.height = v.videoHeight; var gg = grab.getContext('2d', { willReadFrequently: true });
+    var sm = document.createElement('canvas'); sm.width = C; sm.height = R; var sg = sm.getContext('2d'), id = sg.createImageData(C, R), px = id.data;
+    var on = new Uint8Array(N), out = new Uint8Array(N), q = new Int32Array(N), lab = new Int32Array(N);
+    function read() {
+      gg.drawImage(v, 0, 0); var d = gg.getImageData(0, 0, grab.width, grab.height).data;
+      for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) { var i = (Math.floor((y + .5) * chh) * grab.width + Math.floor((x + .5) * cw)) * 4; on[y * C + x] = d[i + CH] > 140 ? 1 : 0; }
+      // keep me: the biggest blob, and any at least a third its size
+      lab.fill(0); var sizes = [0], n = 0, k;
+      for (k = 0; k < N; k++) if (on[k] && !lab[k]) { n++; var m = 0, st = [k]; lab[k] = n;
+        while (st.length) { var j = st.pop(), xx = j % C, yy = (j / C) | 0; m++;
+          if (xx > 0 && on[j - 1] && !lab[j - 1]) { lab[j - 1] = n; st.push(j - 1); } if (xx < C - 1 && on[j + 1] && !lab[j + 1]) { lab[j + 1] = n; st.push(j + 1); }
+          if (yy > 0 && on[j - C] && !lab[j - C]) { lab[j - C] = n; st.push(j - C); } if (yy < R - 1 && on[j + C] && !lab[j + C]) { lab[j + C] = n; st.push(j + C); } }
+        sizes.push(m); }
+      var big = Math.max.apply(null, sizes); for (k = 0; k < N; k++) if (on[k] && sizes[lab[k]] < Math.max(8, big * .3)) on[k] = 0;
+    }
+    function outside() {
+      out.fill(0); var n = 0, k, x, y;
+      for (k = 0; k < N; k++) { x = k % C; y = (k / C) | 0; if ((!x || !y || x === C - 1 || y === R - 1) && !on[k]) { out[k] = 1; q[n++] = k; } }
+      while (n) { k = q[--n]; x = k % C; y = (k / C) | 0;
+        if (x > 0 && !out[k - 1] && !on[k - 1]) { out[k - 1] = 1; q[n++] = k - 1; } if (x < C - 1 && !out[k + 1] && !on[k + 1]) { out[k + 1] = 1; q[n++] = k + 1; }
+        if (y > 0 && !out[k - C] && !on[k - C]) { out[k - C] = 1; q[n++] = k - C; } if (y < R - 1 && !out[k + C] && !on[k + C]) { out[k + C] = 1; q[n++] = k + C; } }
+    }
+    function me() {
+      outside();
+      for (var i = 0; i < N; i++) { var p = i * 4; if (on[i]) { px[p] = 255; px[p + 1] = 85; px[p + 2] = 0; px[p + 3] = 255; } else if (!out[i]) { px[p] = 255; px[p + 1] = 220; px[p + 2] = 203; px[p + 3] = 255; } else px[p + 3] = 0; }
+      sg.putImageData(id, 0, 0); g.drawImage(sm, ox, oy, C * s, R * s);
+    }
+    var gx0 = ox - Math.ceil(ox / s) * s, gy0 = oy - Math.ceil(oy / s) * s, GC = Math.ceil((W - gx0) / s), GR = Math.ceil((H - gy0) / s), GN = GC * GR;
+    var ord = new Float32Array(GN), off = new Float32Array(GN);
+    function order() {
+      var d = new Float32Array(GN).fill(1e9), qq = [], k, far = 1;
+      for (k = 0; k < GN; k++) { var cx = Math.floor((gx0 + (k % GC + .5) * s - ox) / s), cy = Math.floor((gy0 + ((k / GC | 0) + .5) * s - oy) / s);
+        if (cx >= 0 && cy >= 0 && cx < C && cy < R && on[cy * C + cx]) { d[k] = 0; qq.push(k); } }
+      if (!qq.length) { var c0 = (GR >> 1) * GC + (GC >> 1); d[c0] = 0; qq.push(c0); }
+      for (var h = 0; h < qq.length; h++) { k = qq[h]; var x = k % GC, y = (k / GC) | 0;
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (o) { var nx = x + o[0], ny = y + o[1], j = ny * GC + nx; if (nx >= 0 && ny >= 0 && nx < GC && ny < GR && d[j] > d[k] + 1) { d[j] = d[k] + 1; qq.push(j); } }); }
+      for (k = 0; k < GN; k++) far = Math.max(far, d[k]);
+      for (k = 0; k < GN; k++) { ord[k] = .8 * d[k] / far + .2 * Math.random(); off[k] = Math.random(); }
+    }
+    var squares = function (test) { g.fillStyle = '#FF5500'; for (var k = 0; k < GN; k++) if (test(k)) g.fillRect(Math.floor(gx0 + (k % GC) * s), Math.floor(gy0 + ((k / GC) | 0) * s), Math.ceil(s) + 1, Math.ceil(s) + 1); };
+    var FILL = .55, HOLD = .08, GONE = .6, LEN = B - A, F0 = Math.max(0, LEN - FILL * .75), ordered = false;
+    var ez = function (u) { return u * u; }, eo = function (u) { return 1 - (1 - u) * (1 - u); };
+    v.currentTime = A;
+    v.onseeked = function () {
+      v.onseeked = null; v.play(); var t0 = performance.now(), swapped = false;
+      (function fr(now) {
+        var e = (now - t0) / 1000; g.clearRect(0, 0, W, H);
+        if (e < F0 + FILL) {
+          if (v.currentTime >= B) v.pause();
+          read(); me();
+          if (e > F0) { if (!ordered) { ordered = true; order(); } var f = eo((e - F0) / FILL) * 1.02; squares(function (k) { return ord[k] < f; }); }
+        } else if (e < F0 + FILL + HOLD) {
+          v.pause(); if (!swapped) { swapped = true; stage.style.backgroundImage = 'url(' + to + ')'; }
+          g.fillStyle = '#FF5500'; g.fillRect(0, 0, W, H);
+        } else if (e < F0 + FILL + HOLD + GONE) {
+          var u = ez((e - F0 - FILL - HOLD) / GONE) * 1.02; squares(function (k) { return off[k] >= u; });
+        } else { g.clearRect(0, 0, W, H); busy = false; setTimeout(function () { stage.style.backgroundImage = 'url(' + FROM + ')'; }, 1200); return; }
+        requestAnimationFrame(fr);
+      })(t0);
+    };
+  };
+
+  load($('clip').value);
+})();
+</script>
+</body>
+</html>

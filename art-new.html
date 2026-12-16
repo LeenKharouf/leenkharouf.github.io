@@ -102,7 +102,7 @@ footer a{color:var(--blue);text-decoration:none;border-bottom:1.5px solid var(--
 </style>
 </head>
 <body>
-<script src="js/site-header.js"></script>
+<script src="js/site-header.js?v=30"></script>
 
 <section class="hero">
  <div class="art" role="img" aria-label="Leen peeking out from behind one of her artworks">
@@ -262,7 +262,7 @@ if(reduce){loaded=true;shown=target=1;render(1);}else{setTimeout(()=>{loaded=tru
     return `<picture><source type="image/webp" srcset="${set(e, 'webp')}" sizes="${sizes}"><img src="${enc(e.base)}-${mid}.${e.fallback}" srcset="${set(e, e.fallback)}" sizes="${sizes}" width="${e.width}" height="${e.height}"${lazy ? ' loading="lazy"' : ''} decoding="async" alt="${alt}"></picture>`;
   };
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const title = p => p.title || 'untitled';
+  const title = p => p.title || '';
   const meta = p => [p.year, p.medium, p.size].filter(Boolean).join(' · ');
   const alt = p => esc(p.title ? `${p.title}, ${p.medium}` : `${p.medium} by leen kharouf`);
 

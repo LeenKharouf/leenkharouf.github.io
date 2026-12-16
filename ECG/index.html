@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="../img/LK_logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=4">
 <style>
 /* page-specific bits for the ecg case study */
 .cs-meta{font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.04em;color:var(--muted);margin:0;}
@@ -24,18 +24,16 @@
 </style>
 </head>
 <body>
-<script src="../js/site-header.js"></script>
+<script src="../js/site-header.js?v=30"></script>
 
 <main class="page">
   <header class="cs-head">
     <h1 class="cs-title">ecg circuit design</h1>
-    <p class="cs-line">a heartbeat, routed onto copper.</p>
-    <ul class="tags"><li class="tag t-engineering">engineering</li></ul>
+    <p class="cs-line">A heartbeat, routed onto copper.</p>
     <p class="cs-role">my role: <b>design, layout, assembly</b></p>
-    <p class="cs-meta">pcb design · hardware · biomed &nbsp;/&nbsp; cadence design systems · altium · instrumentation amplifier &nbsp;/&nbsp; sep – oct 2024</p>
   </header>
 
-  <figure class="cs-hero">
+  <figure class="ph-full">
     <img src="pcblong.png" alt="close-up of the ecg pcb render: op-amps, resistors, capacitors and the output header" width="1358" height="702">
   </figure>
 
@@ -51,31 +49,31 @@
     <div>
       <p class="sub-label">how it works</p>
       <ul class="how">
-        <li>Schematic capture of the instrumentation amplifier in Cadence</li>
-        <li>PCB layout, ground planes and routing in Altium Designer</li>
-        <li>Component placement optimised for signal integrity</li>
-        <li>Sent out for fabrication with a manufacturer</li>
-        <li>Hand assembly and soldering of the populated board</li>
+        <li>schematic capture of the instrumentation amplifier in cadence</li>
+        <li>PCB layout, ground planes and routing in altium designer</li>
+        <li>component placement optimised for signal integrity</li>
+        <li>sent out for fabrication with a manufacturer</li>
+        <li>hand assembly and soldering of the populated board</li>
       </ul>
 
       <h3>schematic and layout, side by side.</h3>
       <p>Open the smart PDF to see the schematic and PCB design — every net, component and layer is navigable inside the document.</p>
-      <div class="figs">
-        <figure>
-          <a href="ECGLeenOct11.pdf" target="_blank" rel="noopener"><img src="SmartPreview.png" alt="preview of the smart pdf: the pcb layout with labelled components" width="1470" height="1222" loading="lazy"></a>
-          <figcaption>smart pdf preview</figcaption>
-        </figure>
-      </div>
-      <div class="links"><a class="btn" href="ECGLeenOct11.pdf" target="_blank" rel="noopener">open smart pdf ↗</a></div>
+      <div class="links"><a class="btn" href="ECGLeenOct11.pdf" target="_blank" rel="noopener">open smart pdf</a></div>
     </div>
   </section>
+
+  <!-- the smart pdf preview: full width, caption on the photo -->
+  <figure class="ph-full ph-cap">
+    <a href="ECGLeenOct11.pdf" target="_blank" rel="noopener"><img src="SmartPreview.png" alt="preview of the smart pdf: the pcb layout with labelled components" width="1470" height="1222" loading="lazy"></a>
+    <figcaption>smart pdf preview</figcaption>
+  </figure>
 
   <section class="cs-sec">
     <h2>key decisions</h2>
     <ol class="decisions">
       <li>
         <h3>cadence for the schematics, then altium for the layout</h3>
-        <p>I developed the schematics using Cadence, and then transitioned to Altium Designer to create the PCB layout.</p>
+        <p>I developed the schematics using cadence, and then transitioned to altium designer to create the PCB layout.</p>
       </li>
       <li>
         <h3>placement, ground planes and routing for signal integrity</h3>
@@ -93,20 +91,24 @@
     <div>
       <p>This project highlights a complete design flow from concept to physical board implementation.</p>
       <p class="sub-label">pcb board: 3d view · 4 views</p>
-      <div class="figs">
-        <figure><img src="PCBprint.png" alt="front view of pcb" width="1569" height="1317" loading="lazy"><figcaption>front view of PCB: the finished board</figcaption></figure>
-        <figure><img src="PCBprintback.png" alt="back view of pcb" width="1569" height="1317" loading="lazy"><figcaption>back view of PCB</figcaption></figure>
-        <figure><img src="TopLayer.PNG" alt="top layer view" width="978" height="823" loading="lazy"><figcaption>top layer view</figcaption></figure>
-        <figure><img src="BottomLayer.PNG" alt="bottom layer view" width="982" height="828" loading="lazy"><figcaption>bottom layer view</figcaption></figure>
-      </div>
       <div class="links">
-        <a class="btn solid" href="https://www.canva.com/design/DAGXvQnwTU4/-s7WqGr6Ypt8jZI1bZ2tGQ/view?utm_content=DAGXvQnwTU4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hd718b2ef6f" target="_blank" rel="noopener">watch presentation ↗</a>
-        <a class="btn" href="ECGLeenOct11.pdf" target="_blank" rel="noopener">open smart pdf ↗</a>
+        <a class="btn solid" href="https://www.canva.com/design/DAGXvQnwTU4/-s7WqGr6Ypt8jZI1bZ2tGQ/view?utm_content=DAGXvQnwTU4&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=hd718b2ef6f" target="_blank" rel="noopener">watch presentation</a>
+        <a class="btn" href="ECGLeenOct11.pdf" target="_blank" rel="noopener">open smart pdf</a>
       </div>
     </div>
   </section>
 
-  <a class="back" href="../built.html">← back to built</a>
+  <!-- the board, four views: each photo half the screen, against the left or right edge -->
+  <div class="ph-pair">
+    <figure class="ph-cap"><img src="PCBprint.png" alt="front view of pcb" width="1569" height="1317" loading="lazy"><figcaption>front view of PCB: the finished board</figcaption></figure>
+    <figure class="ph-cap"><img src="PCBprintback.png" alt="back view of pcb" width="1569" height="1317" loading="lazy"><figcaption>back view of PCB</figcaption></figure>
+  </div>
+  <div class="ph-pair">
+    <figure class="ph-cap"><img src="TopLayer.PNG" alt="top layer view" width="978" height="823" loading="lazy"><figcaption>top layer view</figcaption></figure>
+    <figure class="ph-cap"><img src="BottomLayer.PNG" alt="bottom layer view" width="982" height="828" loading="lazy"><figcaption>bottom layer view</figcaption></figure>
+  </div>
+
+  <a class="back" href="../built.html">back to build</a>
 </main>
 
 <footer class="site-foot">
@@ -115,7 +117,7 @@
     <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
     <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
     <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
-    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+    <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
   </div>
 </footer>
 <script src="../js/protect-images.js"></script>

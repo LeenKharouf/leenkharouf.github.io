@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>page transition ideas, round 2 (test)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&display=swap">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#141414;color:#eee;font:15px/1.4 system-ui,sans-serif;padding:24px;}
+  h1{font:900 24px/1 'Archivo',sans-serif;margin:0 0 6px;}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;max-width:1200px;margin:0 auto 14px;}
+  .top p{margin:0;color:#aaa;max-width:640px;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;}
+  .tabs button{font:700 14px system-ui;padding:10px 16px;border-radius:99px;border:1px solid #444;background:none;color:#ddd;cursor:pointer;}
+  .tabs button.on{background:#fff;color:#111;border-color:#fff;}
+  .speed{margin-top:10px;align-items:center;} .speed span{font:600 13px system-ui;color:#999;margin-right:4px;} .speed button{padding:6px 12px;font-size:13px;}
+  .desc{max-width:1200px;margin:0 auto 12px;color:#bbb;min-height:1.4em;}
+  .stage{position:relative;max-width:1200px;margin:0 auto;aspect-ratio:1440/900;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;perspective:1800px;}
+  .stage > *{position:absolute;inset:0;}
+  .pg{background-size:100% 100%;}
+  canvas{width:100%;height:100%;display:block;}
+  .strip{position:absolute;left:0;right:0;transform-style:preserve-3d;}
+  .strip > i{position:absolute;inset:0;backface-visibility:hidden;background-size:100% 400%;}
+  .strip > i.b{transform:rotateX(180deg);}
+  .strip > b{position:absolute;inset:0;pointer-events:none;opacity:0;}
+  .tile{position:absolute;background-repeat:no-repeat;}
+  .tile.l{background:var(--tc,#fff) !important;box-shadow:inset 0 0 0 2px var(--tl,#0B0B0E);display:grid;place-items:center;font:900 3.2vw/1 'Archivo',sans-serif;color:var(--ti,#0B0B0E);}
+  .tile.l.dot::after{content:'';width:22%;height:22%;background:var(--ti,#0B0B0E);}
+  .opt{display:none;gap:8px;align-items:center;max-width:1200px;margin:0 auto 12px;color:#aaa;font-size:13px;}
+  .opt.show{display:flex;}
+  .opt button{font:600 13px system-ui;padding:7px 12px;border-radius:99px;border:1px solid #444;background:none;color:#ddd;cursor:pointer;}
+  .opt button.on{background:#ddd;color:#111;}
+  .tear{position:absolute;left:0;right:0;}
+  .tear > i{position:absolute;inset:0;background-size:100% 400%;}
+  .tear > i.edge{background:#FBFAF6;}
+  .tear > b{position:absolute;inset:0;pointer-events:none;opacity:0;}
+  .hint{position:absolute;inset:auto 14px 12px auto !important;font:600 12px system-ui;color:rgba(0,0,0,.45);background:rgba(255,255,255,.7);padding:4px 8px;border-radius:99px;pointer-events:none;}
+  @font-face{font-family:'Leen Cut';src:url('fonts/leen-cut.woff?v=2') format('woff');font-display:block;}
+  .band{position:absolute;left:-25%;right:-25%;height:150%;}
+  .band .wd{position:absolute;left:0;right:0;top:66%;text-align:center;font:400 9vw/1 'Leen Cut',sans-serif;}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>page transitions, round 2: the whole page</h1>
+  <p>Real screenshots: you're on about, and clicking goes to craft (then build, alternating). Click anywhere on the page to play it; peel and the wave start from where you click.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="tabs speed" id="speed" aria-label="speed"><span>speed</span><button type="button" data-x="1" class="on">1×</button><button type="button" data-x="1.25">1.25×</button><button type="button" data-x="1.5">1.5×</button><button type="button" data-x="2">2×</button></div>
+</div>
+<p class="desc" id="desc"></p>
+<div class="opt" id="opt">letters: <button type="button" data-m="dest" class="on">where you're going</button><button type="button" data-m="name">my name</button></div>
+<div class="stage" id="stage"><span class="hint">click to play</span></div>
+
+<script>
+(function () {
+  var FROM = 'images/transition-test/from.jpg', TOS = ['images/transition-test/to.jpg', 'images/transition-test/to2.jpg'], ti = 0;
+  var NAME = ['L','E','E','N','.','K','H','A','R','O','U','F'], waveMode = 'dest';
+  // where each screenshot goes: the word the wave spells, and that page's colour (craft's orange, build's black)
+  var DEST = { 'images/transition-test/to.jpg': { word: 'CRAFT', bg: '#E8722A', ink: '#fff', name: 'craft', bands: ['#FFD83B', '#FF5A1F', '#E8722A'] },
+                 'images/transition-test/to2.jpg': { word: 'BUILD', bg: '#0B0B0E', ink: '#fff', name: 'build', bands: ['#9B5CFF', '#2D7CFF', '#0B0B0E'] } };
+  var stage = document.getElementById('stage'), hint = stage.querySelector('.hint');
+  var ease = 'cubic-bezier(.65,0,.35,1)';
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var imgs = {}; [FROM].concat(TOS).forEach(function (s) { var im = new Image(); im.src = s; imgs[s] = im; });
+  // the pixel take: me-clips/take1.json, made with pixel-camera.html
+  var take = function (url) { return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    return { cols: d.cols, rows: d.rows, fr: d.frames.map(function (f) { var a = atob(f[1]), b = new Uint8Array(a.length); for (var i = 0; i < a.length; i++) b[i] = a.charCodeAt(i); return { t: f[0], b: b }; }) };
+  }); };
+  var ME = take('me-clips/take1.json');
+  // the green take (pixel-me-2026-12-15-20-28-53.webm): 77x43, the room's armchair taken out (me-clips/jump53-raw.json is as recorded)
+  var JUMP = take('me-clips/jump53.json');
+  // the new takes: each one plays, the page fills with pixels from me outwards over its last moments, then dissolves to `to`
+  var WALK = fetch('me-clips/walkins.json').then(function (r) { return r.json(); }).then(function (d) {
+    var dec = function (s) { var a = atob(s), b = new Uint8Array(a.length); for (var i = 0; i < a.length; i++) b[i] = a.charCodeAt(i); return b; };
+    var T = {}; d.takes.forEach(function (k) { T[k.name] = { dur: k.dur, cols: k.cols, rows: k.rows, fr: k.frames.map(function (f) { return { t: f[0], b: dec(f[1]) }; }) }; });
+    return { cols: d.cols, rows: d.rows, takes: T };
+  });
+  // the speed switch under the tabs: 1x is as recorded
+  var SPEED = 1;
+  document.getElementById('speed').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return; SPEED = +b.getAttribute('data-x');
+    [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+  });
+  function walkIn(to, name, exit, rate) {
+    rate = rate || 1;   // the take's own speed (blue and the old take play at 1.25x, green as recorded)
+    exit = exit || 'rain';   // how the squares leave: rain (fall), left (fly off to the bottom left), burst (explode out from me)
+    var r = stage.getBoundingClientRect(), W = r.width, H = r.height, dpr = devicePixelRatio || 1;
+    var under = page(FROM);
+    var cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr; stage.insertBefore(cv, hint);
+    var g = cv.getContext('2d'); g.scale(dpr, dpr); g.imageSmoothingEnabled = false;
+    var PAL = ['#FFDCCB', '#FF5500'], hex = function (h) { return [1, 3, 5].map(function (k) { return parseInt(h.substr(k, 2), 16); }); }, PALE = hex(PAL[0]), INK = hex(PAL[1]);
+    return WALK.then(function (M) {
+      var K = M.takes[name], C = K.cols || M.cols, R = K.rows || M.rows, N = C * R, i;
+      // the whole camera frame covers the screen (cropped at the sides or top/bottom, never squashed)
+      var s = Math.max(W / C, H / R), ox = (W - C * s) / 2, oy = (H - R * s) / 2;
+      var sm = document.createElement('canvas'); sm.width = C; sm.height = R; var sg = sm.getContext('2d'), id = sg.createImageData(C, R), px = id.data;
+      var idx = function (t) { var lo = 0, hi = K.fr.length - 1; while (lo < hi) { var m = (lo + hi + 1) >> 1; if (K.fr[m].t <= t) lo = m; else hi = m - 1; } return lo; };
+      var maj = new Uint8Array(Math.ceil(N / 8)), majFor = -1;
+      var at = function (t) {
+        var j = idx(t); if (j === majFor) return maj;
+        var a = K.fr[Math.max(0, j - 1)].b, b = K.fr[j].b, c = K.fr[Math.min(K.fr.length - 1, j + 1)].b;
+        for (var k = 0; k < maj.length; k++) maj[k] = (a[k] & b[k]) | (a[k] & c[k]) | (b[k] & c[k]);
+        majFor = j; return maj;
+      };
+      var on = function (b, k) { return b[k >> 3] & (1 << (k & 7)); };
+      var out = new Uint8Array(N), q = new Int32Array(N);
+      function outside(b) {
+        out.fill(0); var n = 0, k, x, y;
+        for (k = 0; k < N; k++) { x = k % C; y = (k / C) | 0; if ((!x || !y || x === C - 1 || y === R - 1) && !on(b, k)) { out[k] = 1; q[n++] = k; } }
+        while (n) { k = q[--n]; x = k % C; y = (k / C) | 0;
+          if (x > 0 && !out[k - 1] && !on(b, k - 1)) { out[k - 1] = 1; q[n++] = k - 1; }
+          if (x < C - 1 && !out[k + 1] && !on(b, k + 1)) { out[k + 1] = 1; q[n++] = k + 1; }
+          if (y > 0 && !out[k - C] && !on(b, k - C)) { out[k - C] = 1; q[n++] = k - C; }
+          if (y < R - 1 && !out[k + C] && !on(b, k + C)) { out[k + C] = 1; q[n++] = k + C; } }
+      }
+      // the squares over the whole screen, lined up with mine. each gets its turn to fill: nearest to me first (from the
+      // frame where the fill starts), with a little randomness so the edge is ragged; and its own random turn to dissolve
+      var FILL = .55, HOLD = .08, GONE = exit === 'burst' ? 1.3 : 1.1, F0 = Math.max(0, K.dur - FILL * .75);
+      var gx0 = ox - Math.ceil(ox / s) * s, gy0 = oy - Math.ceil(oy / s) * s, GC = Math.ceil((W - gx0) / s), GR = Math.ceil((H - gy0) / s), GN = GC * GR;
+      var ord = new Float32Array(GN), off = new Float32Array(GN), vx = new Float32Array(GN), vy = new Float32Array(GN), sp = new Float32Array(GN);
+      (function () {
+        var b = at(F0), d = new Float32Array(GN).fill(1e9), qq = [], k, far = 1;
+        // distance (in squares) from my pixels, by a flood out from every square I'm in
+        for (k = 0; k < GN; k++) { var gx = k % GC, gy = (k / GC) | 0, cx = Math.floor((gx0 + (gx + .5) * s - ox) / s), cy = Math.floor((gy0 + (gy + .5) * s - oy) / s);
+          if (cx >= 0 && cy >= 0 && cx < C && cy < R && on(b, cy * C + cx)) { d[k] = 0; qq.push(k); } }
+        if (!qq.length) { var c0 = (GR >> 1) * GC + (GC >> 1); d[c0] = 0; qq.push(c0); }
+        for (var h = 0; h < qq.length; h++) { k = qq[h]; var x = k % GC, y = (k / GC) | 0;
+          [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (v) { var nx = x + v[0], ny = y + v[1], j = ny * GC + nx; if (nx >= 0 && ny >= 0 && nx < GC && ny < GR && d[j] > d[k] + 1) { d[j] = d[k] + 1; qq.push(j); } }); }
+        for (k = 0; k < GN; k++) far = Math.max(far, d[k]);
+        for (k = 0; k < GN; k++) { ord[k] = .8 * d[k] / far + .2 * Math.random(); }
+        // the rain: each column lets go at its own moment, bottom squares first, with a little jitter per square
+        var diag = Math.hypot(W, H), a2;
+        if (exit === 'rain') {
+          // each column lets go at its own moment, bottom squares first, with a little jitter per square
+          var colAt = []; for (k = 0; k < GC; k++) colAt.push(Math.random());
+          for (k = 0; k < GN; k++) { var ry = (k / GC) | 0; off[k] = .45 * colAt[k % GC] + .25 * (1 - ry / GR) + .1 * Math.random(); vx[k] = 0; vy[k] = 1; sp[k] = H * 4.5; }
+        } else if (exit === 'left') {
+          // they peel off from the bottom-left corner first and fly away down and to the left, each at a slightly different angle
+          for (k = 0; k < GN; k++) { var fx = (k % GC) / GC, fy = ((k / GC) | 0) / GR;
+            off[k] = .4 * (.6 * fx + .4 * (1 - fy)) + .15 * Math.random();
+            a2 = Math.PI * .75 + (Math.random() - .5) * .7; vx[k] = Math.cos(a2); vy[k] = Math.sin(a2); sp[k] = diag * (2.6 + 2 * Math.random()); }
+        } else {
+          // they explode outwards from me: the ones nearest me go first and fastest
+          var mx = 0, my = 0, mn = 0;
+          for (k = 0; k < GN; k++) if (d[k] === 0) { mx += k % GC; my += (k / GC) | 0; mn++; }
+          if (mn) { mx /= mn; my /= mn; } else { mx = GC / 2; my = GR / 2; }
+          for (k = 0; k < GN; k++) { var ex = k % GC - mx, ey = ((k / GC) | 0) - my, el = Math.hypot(ex, ey) || 1;
+            a2 = Math.atan2(ey, ex) + (Math.random() - .5) * .5; vx[k] = Math.cos(a2); vy[k] = Math.sin(a2);
+            off[k] = .18 * el / Math.hypot(GC, GR) + .08 * Math.random(); sp[k] = diag * (.45 + .6 * Math.random()); }
+        }
+      })();
+      var rnd = new Float32Array(N); for (i = 0; i < N; i++) rnd[i] = Math.random();
+      function me(b, appear) {
+        outside(b);
+        for (i = 0; i < N; i++) {
+          var p = i * 4, c = null;
+          if (on(b, i)) c = INK; else if (!out[i]) c = PALE;
+          if (appear !== undefined && rnd[i] > appear) c = null;
+          if (c) { px[p] = c[0]; px[p + 1] = c[1]; px[p + 2] = c[2]; px[p + 3] = 255; } else px[p + 3] = 0;
+        }
+        sg.putImageData(id, 0, 0); g.drawImage(sm, ox, oy, C * s, R * s);
+      }
+      var squares = function (test) { g.fillStyle = PAL[1]; for (var k = 0; k < GN; k++) if (test(k)) g.fillRect(Math.floor(gx0 + (k % GC) * s), Math.floor(gy0 + ((k / GC) | 0) * s), Math.ceil(s) + 1, Math.ceil(s) + 1); };
+      var ez = function (u) { return u * u; }, eo = function (u) { return 1 - (1 - u) * (1 - u); };
+      var T1 = F0 + FILL, T2 = T1 + HOLD, T3 = T2 + GONE, swapped = false, t0 = performance.now();
+      return new Promise(function (done) {
+        (function fr(now) {
+          var e = (now - t0) / 1000 * SPEED * rate;   // the speed switch plays the whole thing faster
+          g.clearRect(0, 0, W, H);
+          if (e < T1) {
+            // the page washes out behind me so I read clearly (a pale screen, like the camera's own background)
+            g.fillStyle = 'rgba(255,220,203,' + (.92 * Math.min(1, e / .25)) + ')'; g.fillRect(0, 0, W, H);
+            // the clip plays (it holds its last frame if the fill is still going)
+            me(at(Math.min(e, K.dur)));
+            if (e > F0) { var f = eo((e - F0) / FILL) * 1.02; squares(function (k) { return ord[k] < f; }); }
+          } else if (e < T2) {
+            if (!swapped) { swapped = true; under.style.backgroundImage = 'url(' + to + ')'; }
+            g.fillStyle = PAL[1]; g.fillRect(0, 0, W, H);
+          } else if (e < T3) {
+            // it all breaks up: the squares drop out in their own random order and the new page shows through
+            var u = (e - T2) / GONE * 1.4; g.fillStyle = PAL[1];
+            // the squares rain down: each one falls (speeding up) once its turn comes, off the bottom of the screen
+            for (var k = 0; k < GN; k++) { var tt = Math.max(0, u - off[k]), dd = exit === 'burst' ? (tt * .6 + tt * tt * 1.2) * sp[k] : tt * tt * sp[k];
+              var xx = gx0 + (k % GC) * s + vx[k] * dd, yy = gy0 + ((k / GC) | 0) * s + vy[k] * dd;
+              // flying ones shrink a little as they go
+              var sz = exit === 'rain' ? Math.ceil(s) + 1 : (Math.ceil(s) + 1) * Math.max(.35, 1 - tt * 1.1);
+              if (xx > W || yy > H || xx < -sz || yy < -sz) continue;
+              g.fillRect(Math.floor(xx), Math.floor(yy), sz, sz); }
+          } else { cv.remove(); return done(); }
+          requestAnimationFrame(fr);
+        })(t0);
+      });
+    });
+  }
+  function clear() { [].slice.call(stage.children).forEach(function (e) { if (e !== hint) e.remove(); }); }
+  function page(src) { var d = document.createElement('div'); d.className = 'pg'; d.style.backgroundImage = 'url(' + src + ')'; stage.insertBefore(d, hint); return d; }
+
+  // the tile wave: tiles of the old page flip (from pt outward) into letter tiles of where you are going, then flip away
+  // to the new page. o: cols, rows, spread (ms from first to last), flip (ms per half turn), hold, radius (only tiles this
+  // many tiles from the click take part), solid (start as plain letter tiles, no old page), noBase (the page is already there)
+  function tileWave(to, pt, o) {
+    to = to || o.to;
+    if (!o.noBase) page(to);
+    var r = stage.getBoundingClientRect(), W = r.width, H = r.height, tw = W / o.cols, th = H / o.rows, D = DEST[to];
+    var SEQ = D.word.split('').concat('.'), all = [], far = 0;
+    for (var y = 0; y < o.rows; y++) for (var x = 0; x < o.cols; x++) {
+      var cx = x * tw + tw / 2, cy = y * th + th / 2, dd = Math.hypot(cx - pt.x, cy - pt.y);
+      if (o.radius && dd > o.radius * Math.max(tw, th)) continue;
+      var t = document.createElement('div'); t.className = 'tile';
+      t.style.cssText = 'left:' + x * tw + 'px;top:' + y * th + 'px;width:' + (tw + .5) + 'px;height:' + (th + .5) + 'px;background-image:url(' + FROM + ');background-size:' + W + 'px ' + H + 'px;background-position:-' + x * tw + 'px -' + y * th + 'px;font-size:' + th * .46 + 'px;';
+      t.style.setProperty('--tc', D.bg); t.style.setProperty('--ti', D.ink); t.style.setProperty('--tl', 'rgba(255,255,255,.28)');
+      t._d = dd; t._n = SEQ[(x + y * 3) % SEQ.length]; far = Math.max(far, dd);
+      var letter = function (t) { t.classList.add('l'); if (t._n === '.') t.classList.add('dot'); else t.textContent = t._n; };
+      if (o.solid) letter(t);
+      stage.insertBefore(t, hint); all.push(t);
+    }
+    return Promise.all(all.map(function (t) {
+      var delay = far ? t._d / far * o.spread : 0, p = wait(delay);
+      if (!o.solid) p = p.then(function () {
+        return t.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: o.flip, easing: 'ease-in', fill: 'forwards' }).finished;
+      }).then(function () {
+        t.classList.add('l'); if (t._n === '.') t.classList.add('dot'); else t.textContent = t._n;
+        return t.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: o.flip, easing: 'ease-out', fill: 'forwards' }).finished;
+      });
+      return p.then(function () { return wait(o.hold); }).then(function () {
+        return t.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: o.flip, easing: 'ease-in', fill: 'forwards' }).finished;
+      }).then(function () { t.remove(); });
+    }));
+  }
+
+  // a ragged tear line along an axis: n+1 points, a slow wander plus small sharp teeth (cross positions in px)
+  function tearLine(n, base, amp) {
+    var ph = [Math.random() * 6, Math.random() * 6, Math.random() * 6], out = [];
+    for (var i = 0; i <= n; i++) { var t = i / n; out.push(base + amp * (.55 * Math.sin(t * 5.3 + ph[0]) + .3 * Math.sin(t * 11.7 + ph[1]) + .15 * Math.sin(t * 23 + ph[2])) + (Math.random() - .5) * 7); }
+    return out;
+  }
+  // the tear strip: a thick band is pulled out of the middle (left to right, or top to bottom), folding back on itself as
+  // it goes; then the pieces either side move apart and the new page is underneath
+  function tearStrip(to, vertical) {
+    page(to);
+    var r = stage.getBoundingClientRect(), W = r.width, H = r.height, L = vertical ? H : W, X = vertical ? W : H, N = 90;
+    var c = X * (.48 + Math.random() * .04), half = X * .16;
+    var l1 = tearLine(N, c - half, X * .012), l2 = tearLine(N, c + half, X * .012);
+    var P = function (a, cc) { return vertical ? (cc.toFixed(1) + 'px ' + a.toFixed(1) + 'px') : (a.toFixed(1) + 'px ' + cc.toFixed(1) + 'px'); };
+    var along = function (i) { return i / N * L; };
+    // polygons: the side before the band (off: how far past the line), the side after, and the band itself
+    var before = function (off) { var pts = [P(0, -2), P(L, -2)]; for (var i = N; i >= 0; i--) pts.push(P(along(i), l1[i] + off)); return 'polygon(' + pts.join(',') + ')'; };
+    var after = function (off) { var pts = []; for (var i = 0; i <= N; i++) pts.push(P(along(i), l2[i] - off)); pts.push(P(L, X + 2), P(0, X + 2)); return 'polygon(' + pts.join(',') + ')'; };
+    var band = function (grow) { var pts = []; for (var i = 0; i <= N; i++) pts.push(P(along(i), l1[i] - grow)); for (i = N; i >= 0; i--) pts.push(P(along(i), l2[i] + grow)); return 'polygon(' + pts.join(',') + ')'; };
+    var img = 'background:url(' + FROM + ') 0 0/100% 100%;';
+    var mk = function (html) { var d = document.createElement('div'); d.innerHTML = html; stage.insertBefore(d, hint); return d; };
+    // the two pieces left behind: their torn edges show white paper once the band is gone
+    var A = mk('<i style="position:absolute;inset:0;background:#FBFAF6;clip-path:' + before(6) + '"></i><i style="position:absolute;inset:0;' + img + 'clip-path:' + before(1) + '"></i>');
+    var B = mk('<i style="position:absolute;inset:0;background:#FBFAF6;clip-path:' + after(6) + '"></i><i style="position:absolute;inset:0;' + img + 'clip-path:' + after(1) + '"></i>');
+    // the band (still in place, shrinking from the start end) and the part already pulled, folded back (its paper underside)
+    var S = mk('<span style="position:absolute;inset:0"><i style="position:absolute;inset:0;' + img + 'clip-path:' + band(2) + '"></i></span>');
+    var F = mk('<span style="position:absolute;inset:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"><i style="position:absolute;inset:0;background:linear-gradient(' + (vertical ? '180deg' : '90deg') + ',#d6d1c7,#fbfaf6 30%,#efece5);clip-path:' + band(4) + '"></i></span>');
+    var sIn = S.firstChild, fIn = F.firstChild;
+    var ins = function (a, b) { return vertical ? 'inset(' + a + 'px 0 ' + b + 'px 0)' : 'inset(0 ' + b + 'px 0 ' + a + 'px)'; };
+    sIn.style.clipPath = ins(0, 0); fIn.style.clipPath = ins(0, L);
+    // the pull has resistance only at the start: a tug that barely moves it and springs back a touch, then it runs
+    var KP = [[0, 0], [.12, .035], [.19, .02], [.6, .62], [1, 1]];
+    var resist = function (k) { for (var j = 1; j < KP.length; j++) if (k <= KP[j][0]) { var a = KP[j - 1], b = KP[j], u = (k - a[0]) / (b[0] - a[0]); u = u * u * (3 - 2 * u); return a[1] + (b[1] - a[1]) * u; } return 1; };
+    var t0 = performance.now(), MS = 1050, last = 0;
+    return new Promise(function (done) {
+      (function fr(now) {
+        var k = Math.min(1, (now - t0) / MS), e = resist(k), p = e * L;
+        // while it sticks, the paper either side is dragged toward the strip and trembles a little
+        var stuck = k < .2 ? Math.sin(k / .2 * Math.PI) : 0; last = e;
+        var pull = stuck * 2.5, ax = vertical ? 'translateX(' : 'translateY(';
+        A.style.transform = ax + pull + 'px)'; B.style.transform = ax + (-pull) + 'px)';
+        sIn.style.clipPath = ins(p, 0);
+        // the folded part lies from the pull point forward, as long as what has been pulled, lifted a little off the page
+        fIn.style.clipPath = ins(p, Math.max(0, L - 2 * p));
+        F.style.transform = (vertical ? 'translateX(' : 'translateY(') + (-4 - 6 * Math.sin(k * Math.PI) - stuck * 2) + 'px)';
+        if (k < 1) requestAnimationFrame(fr); else done();
+      })(t0);
+    }).then(function () {
+      S.remove(); F.remove(); A.style.transform = B.style.transform = '';
+      var away = function (el, d) {
+        var ax = vertical ? 'translateX(' : 'translateY(';
+        return el.animate([{ transform: 'none' }, { transform: ax + d * 1.5 + '%) rotate(' + (-d * .4) + 'deg)', offset: .18 }, { transform: ax + d * 106 + '%) rotate(' + (-d * 3) + 'deg)' }],
+          { duration: 620, easing: 'cubic-bezier(.45,0,.6,1)', fill: 'forwards' }).finished;
+      };
+      [A, B].forEach(function (el) { el.animate([{ filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))' }, { filter: 'drop-shadow(0 0 20px rgba(0,0,0,.4))' }], { duration: 300, fill: 'forwards' }); });
+      return Promise.all([away(A, -1), away(B, 1)]);
+    });
+  }
+
+  var DEMOS = {
+    // ---- me, from the new clips (me-clips/walkins.json): I come into the frame, the page fills up with pixels from me outwards,
+    // then it all breaks up and dissolves away onto the new page. I don't come back after.
+    walk: { name: 'me: blue (165.35–168.70)', d: 'The part you picked from the blue clip (pixel-me-2026-12-15-20-26-17, 165.35s to 168.70s). It plays, the pixels spread out from me until the page is filled, then they fly off towards the bottom left and leave the new page.',
+      run: function (to) { return walkIn(to, 'blue', 'left', 1.25); } },
+    pop: { name: 'me: green (7.71–10.04)', d: 'The part you picked from the green clip (pixel-me-2026-12-15-20-28-53, 7.71s to 10.04s), with the armchair taken out. It plays, the pixels fill the page from me outwards, then explode outwards from me and leave the new page.',
+      run: function (to) { return walkIn(to, 'green', 'burst'); } },
+    jump: { name: 'me: old take (0.13–2.48)', d: 'The part you picked from the first clip (pixel-me-2026-12-15-18-57-32, 0.13s to 2.48s, a coarser 56-wide grid). It plays, the pixels fill the page from me outwards, then rain down off the screen onto the new page.',
+      run: function (to) { return walkIn(to, 'old', 'rain', 1.25); } },
+    flow: { name: 'flowing bands', d: 'The colour bands as water: three layers wash across from a random direction each time, their edges rippling as they move, each layer at its own angle and pace. The last one carries the page name, and they wash on through to leave the new page.',
+      run: function (to) {
+        page(to);
+        var D0 = DEST[to], C = D0.bands, r = stage.getBoundingClientRect(), W = r.width, H = r.height, dpr = devicePixelRatio || 1;
+        var cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr; stage.insertBefore(cv, hint);
+        var g = cv.getContext('2d'); g.scale(dpr, dpr);
+        var from = imgs[FROM], DG = Math.hypot(W, H), th = Math.random() * Math.PI * 2;
+        var rnd = function (a, b) { return a + Math.random() * (b - a); };
+        // each band: its own angle (near the main one), its own two wavy edges (leading and trailing)
+        var edge = function () { return { a1: DG * rnd(.035, .06), a2: DG * rnd(.015, .03), k1: rnd(2.2, 3.4) / DG * Math.PI, k2: rnd(6, 9) / DG * Math.PI, p1: rnd(0, 6), p2: rnd(0, 6), w1: rnd(1.5, 3), w2: rnd(3, 5) }; };
+        var B = C.map(function (col, i) { return { col: col, th: th + rnd(-.22, .22), lead: edge(), trail: edge(), din: i * rnd(.1, .16), dout: (2 - i) * rnd(.09, .14) }; });
+        var off = function (e, s, t) { return e.a1 * Math.sin(e.k1 * s + e.p1 + e.w1 * t) + e.a2 * Math.sin(e.k2 * s + e.p2 - e.w2 * t); };
+        var ez = function (u) { u = Math.max(0, Math.min(1, u)); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+        var IN = .62, HOLD = .42, OUT = .62, TOTAL = .16 * 2 + IN + HOLD + OUT + .3, far = DG / 2 + DG * .1;
+        var t0 = performance.now(), word = D0.name, ink = 'color-mix(in srgb, ' + C[2] + ' 55%, ' + (C[2] === '#0B0B0E' ? '#fff' : '#000') + ')';
+        // the band's shape at time t: everything between its trailing and leading edge, in its own turned frame
+        function shape(b, t) {
+          var L = -far + 2 * far * ez((t - b.din) / IN), T = -far + 2 * far * ez((t - (Math.max.apply(null, B.map(function (x) { return x.din; })) + IN + HOLD + b.dout)) / OUT);
+          if (L <= -far + 1) return null;
+          g.save(); g.translate(W / 2, H / 2); g.rotate(b.th); g.beginPath();
+          var N = 60, sMin = -DG / 2, sMax = DG / 2, i, sv;
+          for (i = 0; i <= N; i++) { sv = sMin + (sMax - sMin) * i / N; var x = L + off(b.lead, sv, t); i ? g.lineTo(x, sv) : g.moveTo(x, sv); }
+          for (i = N; i >= 0; i--) { sv = sMin + (sMax - sMin) * i / N; g.lineTo(Math.max(-far * 1.3, T + off(b.trail, sv, t) - (T <= -far + 1 ? DG : 0)), sv); }
+          g.closePath(); g.restore(); return true;
+        }
+        return document.fonts.load(H * .2 + 'px "Leen Cut"').then(function () {
+          return new Promise(function (done) {
+            (function fr(now) {
+              var t = (now - t0) / 1000, coverDone = Math.max.apply(null, B.map(function (x) { return x.din; })) + IN;
+              g.clearRect(0, 0, W, H);
+              // the old page stays until the bands have covered it
+              if (t < coverDone) g.drawImage(from, 0, 0, W, H);
+              B.forEach(function (b, i) {
+                if (!shape(b, t)) return;
+                g.fillStyle = b.col; g.fill();
+                if (i === 2) {   // the page name rides on the last band, washed off with it
+                  g.save(); g.clip(); g.fillStyle = ink; g.font = (H * .2) + 'px "Leen Cut"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+                  var wa = Math.max(0, Math.min(1, (t - coverDone + .05) / .2)); g.globalAlpha = wa; g.fillText(word, W / 2, H / 2); g.restore();
+                }
+              });
+              if (t < TOTAL) requestAnimationFrame(fr); else done();
+            })(t0);
+          });
+        });
+      } },
+    bands: { name: 'colour bands', d: 'Three curved bands in the site’s colours sweep down over the page, the last one in the colour of where you are going with its name on it; then they arch away downwards, one after another, and the new page is there.',
+      run: function (to) {
+        page(FROM);
+        var D = DEST[to], C = D.bands, H = stage.getBoundingClientRect().height;
+        var mk = function (col, top) {
+          var b = document.createElement('div'); b.className = 'band';
+          // coming in, the leading (bottom) edge sags in the middle; going out, the trailing (top) edge arches up
+          b.style.cssText = 'background:' + col + ';' + (top ? 'top:-60%;height:170%;border-radius:0 0 50% 50% / 0 0 23% 23%;' : 'top:-18%;border-radius:50% 50% 0 0 / 26% 26% 0 0;');
+          stage.insertBefore(b, hint); return b;
+        };
+        var IN = C.map(function (c) { return mk(c, true); });
+        var last = IN[2];
+        var wd = document.createElement('div'); wd.className = 'wd'; wd.textContent = D.name;
+        wd.style.color = 'color-mix(in srgb, ' + C[2] + ' 55%, ' + (C[2] === '#0B0B0E' ? '#fff' : '#000') + ')'; wd.style.opacity = 0; wd.style.top = 'calc(' + (H * 1.1) + 'px - .5em)'; last.appendChild(wd);
+        return Promise.all(IN.map(function (b, i) {
+          return b.animate([{ transform: 'translateY(-75%)' }, { transform: 'translateY(0)' }], { duration: 560, delay: i * 110, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'both' }).finished;
+        })).then(function () {
+          return wd.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out', fill: 'forwards' }).finished;
+        }).then(function () { return wait(260); }).then(function () {
+          // swap the covering for the leaving bands (same colours, arched tops), the new page underneath
+          [].slice.call(stage.children).forEach(function (e) { if (e !== hint && IN.indexOf(e) < 0) e.remove(); });
+          page(to); stage.insertBefore(stage.lastChild.previousSibling, stage.firstChild);
+          var OUT = [mk(C[0]), mk(C[1]), mk(C[2])];
+          var wd2 = wd.cloneNode(true); wd2.style.opacity = 1; wd2.style.transform = 'none'; wd2.style.top = 'calc(' + (H * .68) + 'px - .5em)'; OUT[2].appendChild(wd2);
+          IN.forEach(function (b) { b.remove(); });
+          return Promise.all(OUT.slice().reverse().map(function (b, i) {
+            return b.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(80%)' }], { duration: 560, delay: i * 100, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' }).finished;
+          }));
+        });
+      } },
+    stripLR: { name: 'tear strip: left to right', d: 'A wide tear strip (about a third of the screen) is pulled out of the middle from left to right, folding back on itself; it resists for a moment at the start, then runs; then the pieces above and below move away and the new page is underneath.',
+      run: function (to) { return tearStrip(to, false); } },
+    stripTB: { name: 'tear strip: top to bottom', d: 'The same, the strip pulled down the middle from top to bottom; then the left and right pieces move away.',
+      run: function (to) { return tearStrip(to, true); } },
+    glue: { name: 'put back together', d: 'The big rip backwards: the new page comes in as two torn halves, top from above and bottom from below, slowing as they near, one end meeting first, and they press together. Then the seam goes.',
+      run: function (to) {
+        page(FROM);
+        var r = stage.getBoundingClientRect(), W = r.width, H = r.height, N = 90, line = tearLine(N, H * (.47 + Math.random() * .06), H * .022);
+        var fromLeft = Math.random() < .5, sg = fromLeft ? 1 : -1, hinge = line[fromLeft ? N : 0];
+        var P = function (i, y) { return (i / N * W).toFixed(1) + 'px ' + y.toFixed(1) + 'px'; };
+        var poly = function (off, top) { var pts = line.map(function (y, i) { return P(i, y + off + (Math.random() - .5) * 4); }); if (top) pts = [P(0, -2), P(N, -2)].concat(pts.reverse()); else pts = pts.concat([P(N, H + 2), P(0, H + 2)]); return 'polygon(' + pts.join(',') + ')'; };
+        var mk = function (top) {
+          var d = document.createElement('div');
+          d.innerHTML = '<i class="wh" style="position:absolute;inset:0;background:#FBFAF6;clip-path:' + poly(top ? 8 : -8, top) + '"></i><i style="position:absolute;inset:0;background:url(' + to + ') 0 0/100% 100%;clip-path:' + poly(top ? 3 : -3, top) + '"></i>';
+          d.style.transformOrigin = (fromLeft ? W : 0) + 'px ' + hinge + 'px';
+          d.style.filter = 'drop-shadow(0 0 20px rgba(0,0,0,.38))'; stage.insertBefore(d, hint); return d;
+        };
+        var T = mk(true), B = mk(false);
+        var come = function (el, d) {
+          return el.animate([
+            { transform: 'translateY(' + d * 108 + '%) rotate(' + (-d * sg * 7) + 'deg)', easing: 'cubic-bezier(.2,.6,.35,1)' },
+            { transform: 'translateY(' + d * 8 + 'px) rotate(' + (-d * sg * 2.6) + 'deg)', offset: .6, easing: 'cubic-bezier(.4,0,.3,1)' },   // nearly there, one end meeting first
+            { transform: 'none' }                                                                                  // and pressed shut
+          ], { duration: 1000, fill: 'both' }).finished;
+        };
+        return Promise.all([come(T, -1), come(B, 1)]).then(function () {
+          // pressed together: the shadows and the white seam fade, and it's just the page
+          [T, B].forEach(function (el) { el.animate([{ filter: 'drop-shadow(0 0 20px rgba(0,0,0,.38))' }, { filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))' }], { duration: 350, fill: 'forwards' }); });
+          var c = page(to); return c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }).finished;
+        });
+      } },
+    rip: { name: 'big rip', d: 'One big tear right across the middle: it rips from one side to the other, the two halves split open, then get pulled apart (top up, bottom down) and the new page is underneath. Different tear every time.',
+      run: function (to) {
+        page(to);
+        var r = stage.getBoundingClientRect(), W = r.width, H = r.height, mid = H * (.47 + Math.random() * .06);
+        var fromLeft = Math.random() < .5;
+        // the tear line: a slow wander (a few random waves) plus small sharp teeth
+        var ph = [Math.random() * 6, Math.random() * 6, Math.random() * 6], N = 90, line = [];
+        for (var i = 0; i <= N; i++) {
+          var x = i / N, y = mid + H * (.022 * Math.sin(x * 5.3 + ph[0]) + .012 * Math.sin(x * 11.7 + ph[1]) + .006 * Math.sin(x * 23 + ph[2])) + (Math.random() - .5) * 7;
+          line.push([x * W, y]);
+        }
+        var poly = function (off, jit, top) {
+          var pts = line.map(function (p) { return [p[0], p[1] + off + (jit ? (Math.random() - .5) * jit : 0)]; });
+          if (top) pts = [[0, -2], [W, -2]].concat(pts.slice().reverse());
+          else pts = pts.concat([[W, H + 2], [0, H + 2]]);
+          return 'polygon(' + pts.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(',') + ')';
+        };
+        var piece = function (top) {
+          var w = document.createElement('div');
+          w.innerHTML = '<span class="run" style="position:absolute;inset:0"><i style="position:absolute;inset:0;background:#FBFAF6;clip-path:' + poly(top ? 8 : -8, 4, top) + '"></i></span>' +
+            '<i style="position:absolute;inset:0;background:url(' + FROM + ') 0 0/100% 100%;clip-path:' + poly(top ? 3 : -3, 4, top) + '"></i>';
+          var yEdge = line[fromLeft ? N : 0][1];
+          w.style.transformOrigin = (fromLeft ? W : 0) + 'px ' + yEdge + 'px';   // it hinges at the end the rip hasn't reached yet
+          stage.insertBefore(w, hint); return w;
+        };
+        var T = piece(true), B = piece(false), sg = fromLeft ? 1 : -1;
+        // the white torn edge races across from where the rip starts, before the halves open
+        var hid = fromLeft ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+        var at = function (pc) { return fromLeft ? 'inset(0 ' + pc + '% 0 0)' : 'inset(0 0 0 ' + pc + '%)'; };
+        // the rip runs across with resistance: it starts, sticks, runs, sticks again, then goes
+        [T, B].forEach(function (el) { el.querySelector('.run').animate([{ clipPath: hid }, { clipPath: hid, offset: .18 }, { clipPath: at(0) }], { duration: 620, easing: 'ease-in-out', fill: 'forwards' }); });
+        var shadow = [{ filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))' }, { filter: 'drop-shadow(0 0 22px rgba(0,0,0,.4))' }];
+        T.animate(shadow, { duration: 700, fill: 'forwards' }); B.animate(shadow, { duration: 700, fill: 'forwards' });
+        var go = function (el, up) {
+          var d = up ? -1 : 1;
+          return el.animate([
+            { transform: 'none' },
+            { transform: 'translateY(' + d * 2.5 + 'px)', offset: .07 },                                 // a tug
+            { transform: 'translateY(' + d * 1 + 'px)', offset: .12 },
+            { transform: 'translateY(' + d * 7 + 'px) rotate(' + (-d * sg * 2.6) + 'deg)', offset: .48, easing: 'cubic-bezier(.45,0,.6,1)' },   // the rip runs across and it splits open
+            { transform: 'translateY(' + d * 108 + '%) rotate(' + (-d * sg * 7) + 'deg)' }                  // pulled away
+          ], { duration: 1300, fill: 'forwards' }).finished;
+        };
+        return Promise.all([go(T, true), go(B, false)]);
+      } },
+    peel: { name: 'page peel', d: 'The whole page peels off like a sticker from the corner nearest where you clicked, with the curl and its shadow, and the next page is underneath.',
+      run: function (to, pt) {
+        page(to);
+        var r = stage.getBoundingClientRect(), dpr = devicePixelRatio || 1, W = r.width, H = r.height;
+        var cv = document.createElement('canvas'); cv.width = W * dpr; cv.height = H * dpr; stage.insertBefore(cv, hint);
+        var g = cv.getContext('2d'); g.scale(dpr, dpr);
+        var C = { x: pt.x < W / 2 ? 0 : W, y: pt.y < H / 2 ? 0 : H }, O = { x: W - C.x, y: H - C.y };
+        var ux = O.x - C.x, uy = (O.y - C.y) * .75, L = Math.hypot(ux, uy); ux /= L; uy /= L;
+        var rect = [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
+        var dot = function (p) { return (p.x - C.x) * ux + (p.y - C.y) * uy; };
+        var dmax = Math.max.apply(null, rect.map(dot));
+        // keep the part of a polygon on one side of the fold line (Sutherland-Hodgman, one edge)
+        function clip(poly, d, keepFar) {
+          var out = [], n = poly.length;
+          for (var i = 0; i < n; i++) {
+            var a = poly[i], b = poly[(i + 1) % n], da = dot(a) - d, db = dot(b) - d;
+            var ina = keepFar ? da >= 0 : da <= 0, inb = keepFar ? db >= 0 : db <= 0;
+            if (ina) out.push(a);
+            if (ina !== inb) { var t = da / (da - db); out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }); }
+          }
+          return out;
+        }
+        var path = function (poly) { g.beginPath(); poly.forEach(function (p, i) { i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); }); g.closePath(); };
+        var from = imgs[FROM], t0 = performance.now(), MS = 1050;
+        return new Promise(function (done) {
+          (function frame(now) {
+            var k = Math.min(1, (now - t0) / MS), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+            var d = e * (dmax + 4);
+            g.clearRect(0, 0, W, H);
+            var keep = clip(rect, d, true), lift = clip(rect, d, false);
+            if (keep.length) {
+              g.save(); path(keep); g.clip(); g.drawImage(from, 0, 0, W, H);
+              // a soft shade on the page along the fold
+              var F = { x: C.x + ux * d, y: C.y + uy * d }, sg = g.createLinearGradient(F.x, F.y, F.x + ux * 80, F.y + uy * 80);
+              sg.addColorStop(0, 'rgba(0,0,0,.18)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sg; g.fill(); g.restore();
+            }
+            if (lift.length > 2) {
+              var flap = lift.map(function (p) { var s = 2 * (dot(p) - d); return { x: p.x - s * ux, y: p.y - s * uy }; });
+              var F2 = { x: C.x + ux * d, y: C.y + uy * d }, Cr = { x: C.x + 2 * d * ux, y: C.y + 2 * d * uy };
+              var fg = g.createLinearGradient(F2.x, F2.y, Cr.x, Cr.y);
+              fg.addColorStop(0, '#cfcac0'); fg.addColorStop(.18, '#f4f2ed'); fg.addColorStop(.55, '#ffffff'); fg.addColorStop(1, '#e3dfd7');
+              g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40; g.shadowOffsetX = ux * 12; g.shadowOffsetY = uy * 12;
+              path(flap); g.fillStyle = fg; g.fill(); g.restore();
+            }
+            if (k < 1) requestAnimationFrame(frame); else done();
+          })(t0);
+        });
+      } },
+    blinds: { name: 'page blinds', d: 'The page splits into four strips (the four rows of the name card) and each one flips over, top to bottom, with the next page on its back.',
+      run: function (to) {
+        page(to);
+        var strips = [0, 1, 2, 3].map(function (i) {
+          var s = document.createElement('div'); s.className = 'strip'; s.style.top = (i * 25) + '%'; s.style.height = '25%';
+          s.innerHTML = '<i class="f" style="background-image:url(' + FROM + ');background-position:0 ' + (i / 3 * 100) + '%"></i><i class="b" style="background-image:url(' + to + ');background-position:0 ' + (i / 3 * 100) + '%"></i><b style="background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0))"></b>';
+          stage.insertBefore(s, hint); return s;
+        });
+        // the page underneath only matters at the very end, so the strips show the old page until they turn
+        return Promise.all(strips.map(function (s, i) {
+          s.lastChild.animate([{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: 760, delay: i * 95, easing: ease });
+          return s.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(200deg)', offset: .78 }, { transform: 'rotateX(180deg)' }], { duration: 760, delay: i * 95, easing: ease, fill: 'forwards' }).finished;
+        }));
+      } },
+    wave: { name: 'letter wave', d: 'From where you click, the page breaks into tiles that flip in a wave: each one turns into a letter (of where you are going, in its colour, or of your name), then into the next page.',
+      run: function (to, pt) {
+        page(to);
+        var r = stage.getBoundingClientRect(), W = r.width, H = r.height, cols = 16, rows = 10, tw = W / cols, th = H / rows;
+        var all = [], D = DEST[to], SEQ = waveMode === 'dest' ? D.word.split('').concat('.') : NAME;
+        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+          var t = document.createElement('div'); t.className = 'tile';
+          t.style.cssText = 'left:' + x * tw + 'px;top:' + y * th + 'px;width:' + (tw + .5) + 'px;height:' + (th + .5) + 'px;background-image:url(' + FROM + ');background-size:' + W + 'px ' + H + 'px;background-position:-' + x * tw + 'px -' + y * th + 'px;';
+          t._d = Math.hypot(x * tw + tw / 2 - pt.x, y * th + th / 2 - pt.y); t._n = SEQ[(x + y * 5) % SEQ.length];
+          if (waveMode === 'dest') { t.style.setProperty('--tc', D.bg); t.style.setProperty('--ti', D.ink); t.style.setProperty('--tl', 'rgba(255,255,255,.35)'); }
+          stage.insertBefore(t, hint); all.push(t);
+        }
+        var half = 150;
+        return Promise.all(all.map(function (t) {
+          var delay = t._d * .55;
+          return wait(delay).then(function () {
+            return t.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: half, easing: 'ease-in', fill: 'forwards' }).finished;
+          }).then(function () {
+            t.classList.add('l'); if (t._n === '.') t.classList.add('dot'); else t.textContent = t._n;
+            return t.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: half, easing: 'ease-out', fill: 'forwards' }).finished;
+          }).then(function () { return wait(120); }).then(function () {
+            return t.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: half, easing: 'ease-in', fill: 'forwards' }).finished;
+          }).then(function () { t.remove(); });
+        }));
+      } },
+    tear: { name: 'tear-off strips', d: 'The page rips off in four strips like pages off a pad: ragged torn edges with the white paper showing, a tug, then each strip tears away from one side, bottom one first.',
+      run: function (to) {
+        page(to);
+        var r = stage.getBoundingClientRect(), Hs = r.height / 4;
+        // a ragged edge: little random teeth along the top and bottom (straight where the strip meets the page edge)
+        function jag(amp, ins, top, bot) {
+          var pts = [], x;
+          for (x = 0; x <= 100; x += 1.6) pts.push(Math.min(x, 100) + '% ' + (top ? (ins + Math.random() * amp).toFixed(1) : 0) + 'px');
+          for (x = 100; x >= 0; x -= 1.6) pts.push(Math.max(x, 0) + '% calc(100% - ' + (bot ? (ins + Math.random() * amp).toFixed(1) : 0) + 'px)');
+          return 'polygon(' + pts.join(',') + ')';
+        }
+        var strips = [0, 1, 2, 3].map(function (i) {
+          var s = document.createElement('div'); s.className = 'tear';
+          s.style.top = (i * Hs - (i ? 5 : 0)) + 'px'; s.style.height = (Hs + (i ? 5 : 0) + (i < 3 ? 5 : 0)) + 'px';
+          s.style.transformOrigin = (i % 2 ? '100%' : '0%') + ' 0';
+          var top = i > 0, bot = i < 3, pos = 'background-position:0 ' + (i / 3 * 100) + '%';
+          s._top = top; s._bot = bot;
+          s.innerHTML = '<i class="edge" style="opacity:0"></i>' +
+            '<i class="f" style="background-image:url(' + FROM + ');' + pos + ';background-size:100% ' + (r.height / (Hs + 10) * 100) + '%;background-position:0 ' + (-(i * Hs - (i ? 5 : 0))) + 'px"></i>' +
+            '<b style="background:linear-gradient(' + (i % 2 ? '270deg' : '90deg') + ',rgba(0,0,0,0),rgba(0,0,0,.28))"></b>';
+          stage.insertBefore(s, hint); return s;
+        });
+        strips.forEach(function (s) { s.querySelector('.f').style.backgroundSize = r.width + 'px ' + r.height + 'px'; });
+        return Promise.all(strips.map(function (s, i) {
+          var order = 3 - i, g = i % 2 ? 1 : -1, delay = order * 170, D = 980;   // g: which way it rips (the far end lifts first)
+          // the strips sit whole until each one goes: then its edges turn ragged (white paper showing), and the strip above
+          // is left with a ragged bottom where this one tore off
+          setTimeout(function () {
+            var e = s.querySelector('.edge'), f = s.querySelector('.f');
+            e.style.clipPath = jag(7, 0, s._top, s._bot); e.style.opacity = 1; f.style.clipPath = jag(6, 3, s._top, s._bot);
+            var up = strips[i - 1]; if (up) up.querySelector('.f').style.clipPath = jag(6, 0, false, true);
+          }, delay);
+          s.lastChild.animate([{ opacity: 0 }, { opacity: .2, offset: .2 }, { opacity: 1 }], { duration: D, delay: delay, fill: 'forwards' });
+          s.animate([{ filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))' }, { filter: 'drop-shadow(0 26px 24px rgba(0,0,0,.35))' }], { duration: D * .6, delay: delay, fill: 'forwards' });
+          return s.animate([
+            { transform: 'none', opacity: 1, easing: 'ease-out' },
+            { transform: 'translateY(-2px) rotate(' + g * 1.2 + 'deg)', offset: .1, easing: 'ease-in-out' },          // the tug
+            { transform: 'translateY(1px) rotate(' + g * .3 + 'deg)', offset: .17, easing: 'ease-in-out' },
+            { transform: 'translateY(-4px) rotate(' + g * 2.4 + 'deg)', offset: .27, easing: 'cubic-bezier(.5,0,.8,.4)' }, // it gives
+            { transform: 'translate(' + (-g * 4) + '%, -60%) rotate(' + g * 14 + 'deg) rotateX(28deg)', opacity: 1, offset: .6, easing: 'cubic-bezier(.3,0,.6,1)' },
+            { transform: 'translate(' + (-g * 14) + '%, -260%) rotate(' + g * 30 + 'deg) rotateX(60deg)', opacity: 0 }
+          ], { duration: D, delay: delay, fill: 'forwards' }).finished;
+        }));
+      } }
+,
+    // ---- round 3: short, from the click, in the site's own language
+    fast: { name: 'tuned wave: first time', d: 'The wave, tuned: big tiles, one flip each (page, letter of where you are going, next page), out from the click, about 0.6s. This is the version you would see on your first click of a visit.',
+      run: function (to, pt) { return tileWave(to, pt, { cols: 8, rows: 5, spread: 260, flip: 105, hold: 40 }); } },
+    quick: { name: 'tuned wave: after that', d: 'Every click after the first: just a little burst of letter tiles where you clicked while the next page fades in underneath. About 0.4s, so it never gets in the way.',
+      run: function (to, pt) {
+        var under = page(to); under.style.opacity = 0;
+        var top = page(FROM);
+        top.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: 60, easing: 'ease-in', fill: 'forwards' });
+        under.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, fill: 'forwards' });
+        return tileWave(null, pt, { cols: 8, rows: 5, spread: 140, flip: 90, hold: 20, radius: 1.6, noBase: true, to: to });
+      } },
+    grow: { name: 'grow + tiles', d: 'The nav word you clicked: its box grows and swallows the screen in that page’s colour, breaks into letter tiles, and they flip away from the word into the new page. About 0.7s.',
+      run: function (to) {
+        page(to);
+        var r = stage.getBoundingClientRect(), W = r.width, H = r.height, sx = W / 1440, sy = H / 900, D = DEST[to];
+        // where the nav word sits on the real page (1440 wide): craft and build
+        var NAV = { CRAFT: [1133, 15, 98, 39, 'craft'], BUILD: [978, 13, 92, 39, 'build'] }, n = NAV[D.word];
+        var over = page(FROM);
+        var box = document.createElement('div');
+        box.style.cssText = 'position:absolute;left:' + n[0] * sx + 'px;top:' + n[1] * sy + 'px;width:' + n[2] * sx + 'px;height:' + n[3] * sy + 'px;background:' + D.bg + ';border-radius:3px;display:grid;place-items:center;color:' + D.ink + ';font:900 ' + 24 * sx + 'px/1 Archivo,sans-serif;transform-origin:0 0;';
+        box.textContent = n[4]; stage.insertBefore(box, hint);
+        var k = { x: W / (n[2] * sx), y: H / (n[3] * sy) };
+        var cx = (n[0] + n[2] / 2) * sx, cy = (n[1] + n[3] / 2) * sy;
+        return box.animate([
+          { transform: 'none', borderRadius: '3px', color: D.ink },
+          { transform: 'translate(-2px,-2px) scale(1.12)', color: D.ink, offset: .18 },
+          { transform: 'translate(' + (-n[0] * sx * .3) + 'px,' + (-n[1] * sy * .3) + 'px) scale(' + (1 + (k.x - 1) * .12) + ',' + (1 + (k.y - 1) * .12) + ')', color: 'rgba(0,0,0,0)', offset: .45 },
+          { transform: 'translate(' + (-n[0] * sx) + 'px,' + (-n[1] * sy) + 'px) scale(' + k.x + ',' + k.y + ')', borderRadius: '0px', color: 'rgba(0,0,0,0)' }
+        ], { duration: 300, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).finished.then(function () {
+          over.remove();
+          var p = tileWave(null, { x: cx, y: cy }, { cols: 8, rows: 5, spread: 240, flip: 100, hold: 0, solid: true, to: to, noBase: true });
+          box.remove(); return p;
+        });
+      } }
+  };
+
+  var cur = 'walk', busy = false;
+  var tabs = document.getElementById('tabs'), desc = document.getElementById('desc');
+  Object.keys(DEMOS).forEach(function (k) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = DEMOS[k].name; b.dataset.k = k;
+    b.onclick = function () { if (busy) return; cur = k; sync(); rest(); setTimeout(function () { play({ x: stage.clientWidth * .82, y: stage.clientHeight * .8 }); }, 350); };
+    tabs.appendChild(b);
+  });
+  var opt = document.getElementById('opt');
+  [].forEach.call(opt.querySelectorAll('button'), function (b) { b.onclick = function () { waveMode = b.dataset.m; [].forEach.call(opt.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); }); if (!busy) play({ x: stage.clientWidth * .5, y: stage.clientHeight * .5 }); }; });
+  function sync() { [].forEach.call(tabs.children, function (b) { b.classList.toggle('on', b.dataset.k === cur); }); desc.textContent = DEMOS[cur].d; opt.classList.toggle('show', cur === 'wave'); }
+  function rest() { clear(); page(FROM); hint.style.display = ''; }
+  function play(pt) {
+    if (busy) return; busy = true; hint.style.display = 'none';
+    var to = TOS[ti++ % TOS.length];
+    clear();
+    DEMOS[cur].run(to, pt).then(function () { return wait(1300); }).then(function () { rest(); busy = false; });
+  }
+  stage.addEventListener('click', function (e) { var r = stage.getBoundingClientRect(); play({ x: e.clientX - r.left, y: e.clientY - r.top }); });
+  sync(); rest();
+})();
+</script>
+</body>
+</html>

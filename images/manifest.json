@@ -99,6 +99,30 @@
    "fallback": "jpg",
    "hash": "befb73122a5ed00d"
   },
+  "Art/Digital/baby-and-me.jpg": {
+   "base": "images/art/digital/baby-and-me",
+   "width": 1514,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "da75fd72d7251665"
+  },
+  "Art/Digital/jenna copy.jpeg": {
+   "base": "images/art/digital/jenna-copy",
+   "width": 1962,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "7fc2f247606ef5dd"
+  },
   "Art/Digital/jenna.jpeg": {
    "base": "images/art/digital/jenna",
    "width": 1962,
@@ -197,6 +221,18 @@
    "fallback": "png",
    "hash": "6a77bfc73eb8de72"
   },
+  "Art/Watercolour/two-dogs.jpg": {
+   "base": "images/art/watercolour/two-dogs",
+   "width": 1500,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "7abc1d63107f1f80"
+  },
   "Art/charcoals and pencils/Untitled_Artwork 4.jpg": {
    "base": "images/art/charcoals-and-pencils/untitled-artwork-4",
    "width": 1450,
@@ -232,6 +268,17 @@
    ],
    "fallback": "jpg",
    "hash": "b59c78352ad9ada4"
+  },
+  "Art/me-and-dogs.jpeg": {
+   "base": "images/art/me-and-dogs",
+   "width": 960,
+   "height": 1280,
+   "widths": [
+    800,
+    1280
+   ],
+   "fallback": "jpg",
+   "hash": "8b0485d8fcb70983"
   },
   "Art/oils/HAND BULB.jpeg": {
    "base": "images/art/oils/hand-bulb",
@@ -383,6 +430,41 @@
    "fallback": "jpg",
    "hash": "c4dcf8b5b71f2369"
   },
+  "about/baby-artist.jpg": {
+   "base": "images/about/baby-artist",
+   "width": 2000,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "0797357d0e879a7f"
+  },
+  "about/cartoon.jpg": {
+   "base": "images/about/cartoon",
+   "width": 2000,
+   "height": 2000,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "043643d647e4ac1c"
+  },
+  "about/cutterboard.jpg": {
+   "base": "images/about/cutterboard",
+   "width": 896,
+   "height": 1195,
+   "widths": [
+    800,
+    1195
+   ],
+   "fallback": "jpg",
+   "hash": "fb65bda7a6837826"
+  },
   "art-page/bump.png": {
    "base": "images/art-page/bump",
    "width": 190,
@@ -439,7 +521,19 @@
     2280
    ],
    "fallback": "jpg",
-   "hash": "d67fc1b72a405483"
+   "hash": "97b22006d6ba8635"
+  },
+  "gallery/gallery-inside.png": {
+   "base": "images/gallery/gallery-inside",
+   "width": 2000,
+   "height": 1095,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "b63ea7eeb90d7528"
   },
   "img/cache.jpeg": {
    "base": "images/img/cache",

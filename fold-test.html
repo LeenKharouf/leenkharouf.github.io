@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fold test · leen kharouf</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="images/favicon/lk-192.png"><link rel="apple-touch-icon" href="images/favicon/lk-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+/* a test: the name cut into letter tiles, printed on a sheet that folds into one shape after another as you scroll.
+   not linked from anywhere. */
+:root{--bg:#FF4A12;}
+html,body{margin:0;background:var(--bg);}
+.intro,.outro{height:70svh;display:grid;place-items:center;font:400 14px/1.6 'DM Mono',monospace;color:#0B0B0E;text-align:center;letter-spacing:.04em;}
+.fold{height:700svh;position:relative;}
+.fold .stage{position:sticky;top:0;height:100svh;}
+.fold canvas{display:block;width:100%;height:100%;}
+</style>
+</head>
+<body>
+<p class="intro">fold test · scroll ↓</p>
+<section class="fold" id="fold"><div class="stage"><canvas id="c" role="img" aria-label="leen kharouf, in big letter tiles that fold into shapes as you scroll"></canvas></div></section>
+<p class="outro">and back to flat · that's the whole idea</p>
+
+<script>
+(async function () {
+  // ---------- the poster: 3 columns x 4 rows of letter tiles, black on white and white on black, alternating ----------
+  const LETTERS = ['L', 'E', 'E', 'N', '.', 'K', 'H', 'A', 'R', 'O', 'U', 'F'];
+  const COLS = 3, ROWS = 4, T = 420;   // tile size in the texture
+  await document.fonts.load('900 200px Archivo');
+  const tex = document.createElement('canvas'); tex.width = COLS * T; tex.height = ROWS * T;
+  const g = tex.getContext('2d');
+  LETTERS.forEach((ch, i) => {
+    const c = i % COLS, r = Math.floor(i / COLS), x = c * T, y = r * T, inv = (c + r) % 2 === 1;
+    const ink = inv ? '#fff' : '#0B0B0E', paper = inv ? '#0B0B0E' : '#fff';
+    g.fillStyle = '#0B0B0E'; g.fillRect(x, y, T, T);                        // the black frame between tiles
+    g.fillStyle = paper; g.fillRect(x + 12, y + 12, T - 24, T - 24);
+    if (inv) { g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(x + 22, y + 22, T - 44, T - 44); }
+    // the letter stretched to fill its tile, like the poster
+    g.font = '900 300px Archivo'; g.textBaseline = 'alphabetic';
+    const m = g.measureText(ch), gw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, gh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    const pad = ch === '.' ? T * .36 : T * .13, bw = T - pad * 2, bh = T - pad * 2;
+    g.save(); g.translate(x + pad, y + pad); g.scale(bw / gw, bh / gh);
+    g.fillStyle = ink; g.fillText(ch, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent); g.restore();
+  });
+
+  // ---------- the shapes: where each tile corner sits (4 x 5 points, 0..1 across and down the poster) ----------
+  const S = (X, Y) => ({ X, Y });
+  const flat = S(
+    [[0, 1/3, 2/3, 1], [0, 1/3, 2/3, 1], [0, 1/3, 2/3, 1], [0, 1/3, 2/3, 1], [0, 1/3, 2/3, 1]],
+    [[0, 0, 0, 0], [.25, .25, .25, .25], [.5, .5, .5, .5], [.75, .75, .75, .75], [1, 1, 1, 1]]);
+  const diamond = S(
+    [[.13, .30, .70, .87], [.22, .40, .60, .78], [0, .25, .75, 1], [.22, .40, .60, .78], [.13, .30, .70, .87]],
+    [[.09, 0, 0, .09], [.24, .155, .155, .24], [.5, .5, .5, .5], [.76, .845, .845, .76], [.91, 1, 1, .91]]);
+  const hourglass = S(
+    [[0, .33, .67, 1], [0, .33, .67, 1], [.28, .42, .58, .72], [0, .33, .67, 1], [0, .33, .67, 1]],
+    [[0, .15, .15, 0], [.25, .25, .25, .25], [.5, .5, .5, .5], [.75, .75, .75, .75], [1, .85, .85, 1]]);
+  const room = S(
+    [[0, .33, .67, 1], [0, .33, .67, 1], [0, .45, .55, 1], [0, .33, .67, 1], [0, .33, .67, 1]],
+    [[0, .17, .17, 0], [.42, .37, .37, .42], [.5, .5, .5, .5], [.58, .63, .63, .58], [1, .83, .83, 1]]);
+  const lean = S(
+    [[.16, .60, .72, .95], [.04, .52, .72, 1], [0, .46, .70, .84], [.12, .50, .67, .95], [.26, .60, .76, .98]],
+    [[.10, 0, 0, .12], [.25, .24, .26, .28], [.49, .5, .51, .52], [.76, .76, .77, .79], [.98, .98, 1, 1]]);
+  const twist = S(
+    [[.08, .30, .68, .88], [.04, .28, .70, .82], [.13, .45, .72, .86], [.15, .52, .78, .92], [.06, .42, .76, 1]],
+    [[.03, .08, .03, .10], [.35, .20, .27, .30], [.53, .50, .55, .60], [.80, .83, .85, .86], [1, .98, .99, 1]]);
+  const KEYS = [flat, diamond, hourglass, room, lean, twist, flat];
+
+  // ---------- webgl: each tile is a fine mesh, mapped onto its four corners in perspective ----------
+  const cv = document.getElementById('c');
+  const gl = cv.getContext('webgl2', { antialias: true, premultipliedAlpha: false });
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
+    in vec2 p; in vec2 t; uniform vec2 res; out vec2 vt;
+    void main(){ vt = t; gl_Position = vec4(p / res * 2.0 - 1.0, 0, 1); gl_Position.y *= -1.0; }`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
+    precision highp float; in vec2 vt; uniform sampler2D tx; out vec4 o;
+    void main(){ o = texture(tx, vt); }`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+
+  const N = 28, cells = COLS * ROWS, vpc = (N + 1) * (N + 1);
+  const pos = new Float32Array(cells * vpc * 2), uv = new Float32Array(cells * vpc * 2), idx = [];
+  for (let k = 0; k < cells; k++) {
+    const c = k % COLS, r = Math.floor(k / COLS);
+    for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) {
+      const o = (k * vpc + j * (N + 1) + i) * 2; uv[o] = (c + i / N) / COLS; uv[o + 1] = (r + j / N) / ROWS;
+      if (i < N && j < N) { const a = k * vpc + j * (N + 1) + i, b = a + 1, d = a + N + 1, e = d + 1; idx.push(a, b, d, b, e, d); }
+    }
+  }
+  const buf = (data, loc, usage) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage); const l = gl.getAttribLocation(pr, loc); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); return b; };
+  const pb = buf(pos, 'p', gl.DYNAMIC_DRAW); buf(uv, 't', gl.STATIC_DRAW);
+  const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(idx), gl.STATIC_DRAW);
+  const uRes = gl.getUniformLocation(pr, 'res');
+
+  // the unit square onto a quad, in perspective (so the far side of a fold squeezes the letters, like print on a turned sheet)
+  function homography(q) {
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
+    // a tile folded past edge-on (not convex) would blow up in perspective: map it flat instead
+    const cr = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - by) - (by - ay) * (cx - bx);
+    const z = [cr(x0, y0, x1, y1, x2, y2), cr(x1, y1, x2, y2, x3, y3), cr(x2, y2, x3, y3, x0, y0), cr(x3, y3, x0, y0, x1, y1)];
+    if (!(z.every(v => v > 0) || z.every(v => v < 0))) return (u, v) => [x0 + (x1 - x0) * u + (x3 - x0) * v + (x0 - x1 + x2 - x3) * u * v, y0 + (y1 - y0) * u + (y3 - y0) * v + (y0 - y1 + y2 - y3) * u * v];
+    const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+    let a, b, c = x0, d, e, f = y0, gg = 0, h = 0;
+    if (Math.abs(sx) < 1e-9 && Math.abs(sy) < 1e-9) { a = x1 - x0; b = x3 - x0; d = y1 - y0; e = y3 - y0; }
+    else {
+      const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, den = dx1 * dy2 - dx2 * dy1;
+      gg = (sx * dy2 - dx2 * sy) / den; h = (dx1 * sy - sx * dy1) / den;
+      a = x1 - x0 + gg * x1; b = x3 - x0 + h * x3; d = y1 - y0 + gg * y1; e = y3 - y0 + h * y3;
+    }
+    if ([1, gg + 1, gg + h + 1, h + 1].some(w => w < .25)) return homography.flat(q);
+    return (u, v) => { const w = gg * u + h * v + 1; return [(a * u + b * v + c) / w, (d * u + e * v + f) / w]; };
+  }
+
+  homography.flat = ([x0, y0, x1, y1, x2, y2, x3, y3]) => (u, v) => [x0 + (x1 - x0) * u + (x3 - x0) * v + (x0 - x1 + x2 - x3) * u * v, y0 + (y1 - y0) * u + (y3 - y0) * v + (y0 - y1 + y2 - y3) * u * v];
+
+  // ---------- scroll: hold each shape a moment, then fold smoothly into the next ----------
+  const sec = document.getElementById('fold');
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let shown = 0, W = 0, H = 0, D = 1;
+  function target() {
+    const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+    return Math.max(0, Math.min(1, -r.top / span));
+  }
+  function lattice(p, time) {
+    const seg = KEYS.length - 1, s = Math.min(seg - 1e-6, p * seg), i = Math.floor(s), f = s - i;
+    const t = ease(Math.max(0, Math.min(1, (f - .2) / .8)));   // the first fifth of each step holds the shape
+    const A = KEYS[i], B = KEYS[i + 1], L = { X: [], Y: [] };
+    // a slow breath while it's folded, so it never sits dead still (none when flat)
+    const bend = REDUCE ? 0 : Math.sin(Math.PI * p) * .006;
+    for (let r = 0; r <= ROWS; r++) { L.X.push([]); L.Y.push([]); for (let c = 0; c <= COLS; c++) {
+      L.X[r][c] = A.X[r][c] + (B.X[r][c] - A.X[r][c]) * t + bend * Math.sin(time * .9 + r * 1.3 + c);
+      L.Y[r][c] = A.Y[r][c] + (B.Y[r][c] - A.Y[r][c]) * t + bend * Math.cos(time * .8 + c * 1.7 + r);
+    } }
+    return L;
+  }
+  function resize() {
+    D = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * D; cv.height = H * D; gl.viewport(0, 0, cv.width, cv.height);
+  }
+  addEventListener('resize', resize); resize();
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const tg = REDUCE ? 0 : target(); shown += (tg - shown) * (1 - Math.exp(-dt * 7));
+    const L = lattice(shown, now / 1000);
+    // the poster fits the screen at 4:5, with a margin
+    const ph = Math.min(H * .86, W * .9 * 1.25), pw = ph * .8, ox = (W - pw) / 2, oy = (H - ph) / 2;
+    const P = (r, c) => [ox + L.X[r][c] * pw, oy + L.Y[r][c] * ph];
+    for (let k = 0; k < cells; k++) {
+      const c = k % COLS, r = Math.floor(k / COLS);
+      const m = homography([...P(r, c), ...P(r, c + 1), ...P(r + 1, c + 1), ...P(r + 1, c)]);
+      for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) {
+        const o = (k * vpc + j * (N + 1) + i) * 2, q = m(i / N, j / N); pos[o] = q[0] * D; pos[o + 1] = q[1] * D;
+      }
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
+    gl.uniform2f(uRes, cv.width, cv.height);
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    const n = parseInt(bg.slice(1), 16); gl.clearColor((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

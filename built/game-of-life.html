@@ -2,24 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../images/favicon/lk-192.png"><link rel="apple-touch-icon" href="../images/favicon/lk-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>game of life: a life in colour · leen kharouf</title>
+<title>game of life · leen kharouf</title>
+<meta name="description" content="A version of Conway's Game of Life in colour, made in Unity by leen kharouf.">
+<meta property="og:description" content="A version of Conway's Game of Life in colour, made in Unity by leen kharouf.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=4">
 </head>
 <body>
-<script src="../js/site-header.js"></script>
+<script src="../js/site-header.js?v=30"></script>
 
 <main class="page short">
   <header class="cs-head">
-    <h1 class="cs-title">game of life: a life in colour</h1>
-    <ul class="tags"><li class="tag t-experiments">experiments</li></ul>
+    <h1 class="cs-title">game of life</h1>
   </header>
-  <div class="media"><picture><source type="image/webp" srcset="../images/img/gameoflife-800.webp 800w, ../images/img/gameoflife-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 860px"><img src="../images/img/gameoflife-1400.jpg" alt="game of life: a life in colour"></picture></div>
-  <p>Developed in C# using the Unity game engine, this project is a modified version of the classic Game of Life simulation. The canvas is segmented into areas with defined boundaries, each assigning a unique color to cells within it. This addition introduces a visual dimension to the cell behavior, enhancing the aesthetics of the simulation.</p>
-  <div class="links"><a class="btn" href="https://leen265.itch.io/gameoflife" target="_blank" rel="noopener">view project ↗</a></div>
-  <a class="back" href="../built.html">← back to built</a>
+  <!-- photo: half the screen against the left edge, the words in the other half -->
+  <section class="ph-split">
+    <div class="ph-half"><picture><source type="image/webp" srcset="../images/img/gameoflife-800.webp 800w, ../images/img/gameoflife-1400.webp 1400w" sizes="(max-width: 767px) 100vw, 50vw"><img src="../images/img/gameoflife-1400.jpg" alt="game of life"></picture></div>
+    <div class="ph-text">
+      <p>A version of conway's game of life, made in Unity with c#. The canvas is split into areas, and each area gives its cells their own colour, so you can see where cells come from as they spread.</p>
+      <div class="links"><a class="btn" href="https://leen265.itch.io/gameoflife" target="_blank" rel="noopener">view project</a></div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -28,7 +34,7 @@
     <a href="https://www.instagram.com/leenkharouf.art/" target="_blank" rel="noopener">instagram</a>
     <a href="https://linkedin.com/in/leenkharouf" target="_blank" rel="noopener">linkedin</a>
     <a href="https://github.com/LeenKharouf" target="_blank" rel="noopener">github</a>
-    <a href="mailto:lk2616@nyu.edu" style="color:var(--yellow);">email</a>
+    <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
   </div>
 </footer>
 <script src="../js/protect-images.js"></script>

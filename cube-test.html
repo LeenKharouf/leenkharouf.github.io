@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cube test</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&display=swap" rel="stylesheet">
+<style>
+  /* test: the name as the front of a 3 x 4 x 3 block; each row is a slab that twists like a rubik's cube.
+     it starts scrambled and the rows twist back until the front reads LEEN.KHAROUF. click to replay. */
+  html,body{margin:0;height:100%;background:#FF4A12;overflow:hidden;font-family:system-ui,sans-serif;}
+  .scene{position:fixed;inset:0;display:grid;place-items:center;perspective:1800px;cursor:pointer;}
+  .body{--s:min(17svh,22vw);position:relative;width:calc(var(--s)*3);height:calc(var(--s)*4 + var(--g)*3);--g:calc(var(--s)*.04);transform-style:preserve-3d;}
+  .slab{position:absolute;left:0;width:calc(var(--s)*3);height:var(--s);transform-style:preserve-3d;}
+  .face{position:absolute;left:0;top:0;width:calc(var(--s)*3);height:var(--s);display:flex;backface-visibility:hidden;background:#0B0B0E;}
+  .face.f0{transform:translateZ(calc(var(--s)*1.5));}
+  .face.f1{transform:rotateY(90deg) translateZ(calc(var(--s)*1.5));}
+  .face.f2{transform:rotateY(180deg) translateZ(calc(var(--s)*1.5));}
+  .face.f3{transform:rotateY(-90deg) translateZ(calc(var(--s)*1.5));}
+  .face.cap{height:calc(var(--s)*3);top:calc(var(--s)*-1);flex-wrap:wrap;}
+  .face.up{transform:rotateX(90deg) translateZ(calc(var(--s)*.5));}
+  .face.down{transform:rotateX(-90deg) translateZ(calc(var(--s)*.5));}
+  .tile{width:var(--s);height:var(--s);background-size:100% 100%;flex:none;}
+  .hint{position:fixed;left:0;right:0;bottom:24px;text-align:center;font:500 14px/1 'DM Mono',ui-monospace,monospace;color:rgba(255,255,255,.8);letter-spacing:.04em;}
+</style>
+</head>
+<body>
+<div class="scene" id="scene"><div class="body" id="body"></div></div>
+<p class="hint">click to play it again</p>
+<script>
+(async function () {
+  const NAME = ['L','E','E','N','.','K','H','A','R','O','U','F'], ROWS = 4, COLS = 3;
+  try { await document.fonts.load('900 200px Archivo'); } catch (e) {}
+  // one tile picture per letter and colourway, drawn the same way as the folding name (js/fold-type.js)
+  const cache = {};
+  function tile(ch, inv) {
+    const k = ch + inv; if (cache[k]) return cache[k];
+    const T = 300, c = document.createElement('canvas'); c.width = c.height = T; const g = c.getContext('2d');
+    const ink = inv ? '#fff' : '#0B0B0E', paper = inv ? '#0B0B0E' : '#fff';
+    g.fillStyle = '#0B0B0E'; g.fillRect(0, 0, T, T); g.fillStyle = paper; g.fillRect(9, 9, T - 18, T - 18);
+    if (inv) { g.strokeStyle = '#fff'; g.lineWidth = 4.5; g.strokeRect(16, 16, T - 32, T - 32); }
+    if (ch) {
+      g.font = '900 220px Archivo, "Arial Black", sans-serif';
+      const m = g.measureText(ch), gw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, gh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      const pad = ch === '.' ? T * .36 : T * .13, bw = T - pad * 2; let sx = bw / gw, sy = bw / gh, ox = 0;
+      if (sx > sy * 2) { sx = sy * 2; ox = (bw - gw * sx) / 2; }
+      g.save(); g.translate(pad + ox, pad); g.scale(sx, sy); g.fillStyle = ink; g.fillText(ch, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent); g.restore();
+    }
+    return cache[k] = 'url(' + c.toDataURL() + ')';
+  }
+  const body = document.getElementById('body'), slabs = [];
+  for (let r = 0; r < ROWS; r++) {
+    const slab = document.createElement('div'); slab.className = 'slab';
+    slab.style.top = 'calc(' + r + ' * (var(--s) + var(--g)))';
+    // the four sides of row r carry rows r, r+1, r+2, r+3 of the name, so a twisted row shows letters from another row
+    for (let f = 0; f < 4; f++) {
+      const face = document.createElement('div'); face.className = 'face f' + f; const src = (r + f) % ROWS;
+      for (let c = 0; c < COLS; c++) { const t = document.createElement('div'); t.className = 'tile'; t.style.backgroundImage = tile(NAME[src * COLS + c], (c + r + f) % 2 === 1); face.appendChild(t); }
+      slab.appendChild(face);
+    }
+    // the top of the block and the bottom get letters too; the faces between slabs are plain black
+    if (r === 0 || r === ROWS - 1) {
+      const cap = document.createElement('div'); cap.className = 'face cap ' + (r === 0 ? 'up' : 'down');
+      for (let i = 0; i < 9; i++) { const t = document.createElement('div'); t.className = 'tile'; t.style.backgroundImage = tile(NAME[(i * 5 + r) % NAME.length], i % 2 === 1); cap.appendChild(t); }
+      slab.appendChild(cap);
+    }
+    body.appendChild(slab); slabs.push(slab);
+  }
+
+  const TILT = 'rotateX(-24deg) rotateY(36deg) scale(.82)';
+  function play() {
+    // scramble: every row a quarter, half or three-quarter turn out, the whole block tilted to show its sides
+    body.style.transition = 'none'; body.style.transform = TILT;
+    const turns = slabs.map(() => 1 + Math.floor(Math.random() * 3));
+    slabs.forEach((s, i) => { s.style.transition = 'none'; s.style.transform = 'rotateY(' + turns[i] * 90 + 'deg)'; });
+    void body.offsetHeight;
+    // solve: rows twist home one after another (shortest way round), and the block turns to face you
+    slabs.forEach((s, i) => {
+      const back = turns[i] === 3 ? 360 : 0;
+      s.style.transition = 'transform 560ms cubic-bezier(.7,0,.3,1) ' + (120 + i * 140) + 'ms';
+      s.style.transform = 'rotateY(' + back + 'deg)';
+    });
+    body.style.transition = 'transform 1100ms cubic-bezier(.6,0,.2,1) 520ms';
+    body.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+  }
+  requestAnimationFrame(play);
+  document.getElementById('scene').addEventListener('click', play);
+})();
+</script>
+</body>
+</html>
