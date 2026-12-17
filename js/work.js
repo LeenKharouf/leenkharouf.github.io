@@ -135,11 +135,12 @@
                  'the creatures, and the merch they go on: tees, hoodies, jackets and patches',
                  'the website, mybird.com',
                  'the product catalogue and the company profile'],
-        image: 'images/mybird-brand/website.webp',
-        media: [{ v: 'images/mybird-brand/site-hero-mission-2.webm', ms: 5800, fit: 'cover', bg: '#3676BB', label: 'mybird.com, recorded as it plays: the hero, the squid surfacing, then the page turns over to the mission count, 2,000 kg of marine waste removed from UAE waters so far' },
+        image: 'images/mybird-brand/squid-tee-beach.webp',
+        media: [{ img: 'images/mybird-brand/squid-tee-beach.webp', label: 'the squid tee, worn on the beach' },
+                { v: 'images/mybird-brand/site-hero-mission-2.webm', ms: 5800, fit: 'cover', bg: '#3676BB', label: 'mybird.com, recorded as it plays: the hero, the squid surfacing, then the page turns over to the mission count, 2,000 kg of marine waste removed from UAE waters so far' },
                 ...[['cover', 'single-use'], ['hot-cups', 'coasters'], ['creatures', 'lets-talk']].map(pr => ({ pages: pr.map(n => 'images/mybird-brand/cat26-' + n + '.webp'), ms: 2600, label: 'the product catalogue' })),
-                // the merch, then the instagram posts (shown as posts), then the rest of the merch
-                ...['squid-tee-navy', 'squid-tee-white'].map(n => ({ img: 'images/mybird-brand/' + n + '.webp' })),
+                // the merch and the gift box, then the instagram posts (shown as posts), then the rest of the merch
+                ...['squid-tee-navy', 'gift-box'].map(n => ({ img: 'images/mybird-brand/' + n + '.webp' })),
                 ...['post-coasters', 'post-below-surface', 'post-cleanup-dive'].map(n => ({ insta: 'images/mybird-brand/' + n + '.webp', ms: 2400, bg: '#FAFAFA' })),
                 ...['jacket', 'employee-merch'].map(n => ({ img: 'images/mybird-brand/' + n + '.webp' }))] },
       { name: 'otto', kicker: 'ux / ui', sub: 'a clinical automl tool for a university lab', soon: true, line: 'A clinical AI lab system that builds clinical prediction models from a plain-language request, then checks its own write-up against the reporting standard. I did the brand, the landing page and the app prototype.', href: 'built/otto.html',
