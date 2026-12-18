@@ -119,7 +119,7 @@
 .pcard .pic.gal > .m.on{opacity:1;transition:opacity .32s ease .3s;}
 .pcard .pic.gal.cut > .m{transition:none;}   /* js/reel.js: the first piece of a sequence appears at once */
 .pcard .pic.gal > img.m:first-child{object-fit:cover;}   /* the website shot fills the card; the products sit on white like their photos */
-.pcard .pic.gal > video.m[data-fit="cover"]{object-fit:cover;}
+.pcard .pic.gal > video.m[data-fit="cover"],.pcard .pic.gal > img.m[data-fit="cover"]{object-fit:cover;}
 /* a paper's first page on the build page: a sheet on a soft backdrop, a little turned */
 .pcard .pic.gal > .paper{background:#fff;}
 /* a carousel card (mybird brand): the pieces slide across like an instagram carousel, the dots underneath */

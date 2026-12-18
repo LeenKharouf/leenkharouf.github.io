@@ -136,8 +136,8 @@
                  'the website, mybird.com',
                  'the product catalogue and the company profile'],
         image: 'images/mybird-brand/squid-tee-beach.webp',
-        media: [{ img: 'images/mybird-brand/squid-tee-beach.webp', label: 'the squid tee, worn on the beach' },
-                { v: 'images/mybird-brand/site-hero-mission-2.webm', ms: 5800, fit: 'cover', bg: '#3676BB', label: 'mybird.com, recorded as it plays: the hero, the squid surfacing, then the page turns over to the mission count, 2,000 kg of marine waste removed from UAE waters so far' },
+        media: [{ v: 'images/mybird-brand/site-hero-mission-2.webm', ms: 5800, fit: 'cover', bg: '#3676BB', label: 'mybird.com, recorded as it plays: the hero, the squid surfacing, then the page turns over to the mission count, 2,000 kg of marine waste removed from UAE waters so far' },
+                { img: 'images/mybird-brand/squid-tee-beach.webp', fit: 'cover', label: 'the squid tee, worn on the beach' },
                 ...[['cover', 'single-use'], ['hot-cups', 'coasters'], ['creatures', 'lets-talk']].map(pr => ({ pages: pr.map(n => 'images/mybird-brand/cat26-' + n + '.webp'), ms: 2600, label: 'the product catalogue' })),
                 // the merch and the gift box, then the instagram posts (shown as posts), then the rest of the merch
                 ...['squid-tee-navy', 'gift-box'].map(n => ({ img: 'images/mybird-brand/' + n + '.webp' })),

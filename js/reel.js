@@ -76,7 +76,7 @@
         ? '<img src="' + esc(t.img) + '" alt="' + esc(t.label || '') + '" decoding="async">'
         : '<b style="color:' + esc(t.ink) + '">' + esc(t.word) + '<em style="color:' + esc(t.acc) + '">' + esc(t.mark) + '</em></b>') + '</span>';
     }).join('') + '</span>';
-    return '<img class="m' + a + ' src="' + esc(m.img) + '" alt="" loading="lazy" decoding="async">';
+    return '<img class="m' + a + ' src="' + esc(m.img) + '" alt="" loading="lazy" decoding="async"' + (m.fit ? ' data-fit="' + m.fit + '"' : '') + '>';
   }
   function cardHtml(p) {
     if (p.card) return '<span class="pcard" style="--c:' + p.colour + '"><img class="designed" src="' + esc(p.card) + '" alt="" decoding="async"></span>';
