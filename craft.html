@@ -152,6 +152,8 @@ body.walking{overflow:hidden;}
 .tile{display:block;width:100%;margin:0 0 1.6rem;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;break-inside:avoid;font:inherit;color:inherit;}
 .tile .frame{display:block;background:var(--paper);border-radius:6px;overflow:hidden;}
 .tile img{display:block;width:100%;height:auto;}
+/* Afternoon in Mosul: an off-white mat, so it sits like the photos of paper. Colour sampled from their paper edges; padding = 7% of the picture width (7/114 of the tile) */
+.tile[data-id="p29"] .frame{--mat:#e9e8e4;--mat-pad:calc(100% * 7 / 114);background:var(--mat);padding:var(--mat-pad);}
 .tile .cap{display:block;font-family:'DM Mono',monospace;font-size:.85rem;margin-top:.55rem;opacity:.7;}
 .tile:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px;}
 .grid-note{font-family:'DM Mono',monospace;opacity:.6;}
@@ -228,7 +230,7 @@ body.walking{overflow:hidden;}
 #box button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
 #box .nav{position:absolute;top:50%;transform:translateY(-50%);}
 #box .prev{left:14px}#box .next{right:14px}
-@media (max-width:700px){ #box .nav{top:auto;bottom:14px;transform:none;} }
+@media (max-width:700px){ #box .nav{top:auto;bottom:14px;transform:none;} #box .info{padding:0 48px;} }
 
 footer{padding:2rem 0 4rem;font-family:'DM Mono',monospace;}
 footer a{color:var(--blue);text-decoration:none;transition:color .15s;}
@@ -532,13 +534,13 @@ if(reduce){loaded=true;shown=target=1;render(1);}else{setTimeout(()=>{loaded=tru
   let items, man;
   try {
     [items, man] = await Promise.all([
-      fetch('gallery/paintings.json?v=7').then(r => r.json()),
+      fetch('gallery/paintings.json?v=9').then(r => r.json()),
       fetch('images/manifest.json').then(r => r.json()).then(j => j.images),
     ]);
   } catch (e) { grid.innerHTML = '<p class="grid-note">The work couldn\'t load. Try refreshing.</p>'; return; }
   items = (Array.isArray(items) ? items : items.pieces).filter(p => man[p.image]);
   // these go first, in this order (row by row); the rest follow by medium
-  const FIRST = ['p07', 'p06', 'p03', 'p27', 'p24', 'p04', 'p28', 'p09', 'p02', 'p25', 'p26', 'p01'];
+  const FIRST = ['p29', 'p07', 'p06', 'p03', 'p27', 'p24', 'p04', 'p28', 'p09', 'p02', 'p25', 'p26', 'p01'];
   const pos = p => { const i = FIRST.indexOf(p.id); return i < 0 ? FIRST.length + rank(p.medium) : i; };
   items.sort((a, b) => pos(a) - pos(b));
   const isPhoto = p => (p.medium || '').startsWith('photograph');
@@ -555,7 +557,7 @@ if(reduce){loaded=true;shown=target=1;render(1);}else{setTimeout(()=>{loaded=tru
   const meta = p => [p.year, p.medium, p.size].filter(Boolean).join(' · ');
   const alt = p => esc(p.alt || (p.title ? `${p.title}, ${p.medium}` : `${p.medium} by leen kharouf`));
 
-  const tiles = (list, sizes, caps) => list.map((p, i) => `<button class="tile" type="button" data-i="${i}"><span class="frame">${pic(man[p.image], sizes, true, alt(p))}</span>${caps ? `<span class="cap">${esc(p.title || p.medium)}</span>` : ''}</button>`).join('');
+  const tiles = (list, sizes, caps) => list.map((p, i) => `<button class="tile" type="button" data-i="${i}" data-id="${esc(p.id)}"><span class="frame">${pic(man[p.image], sizes, true, alt(p))}</span>${caps ? `<span class="cap">${esc(p.caption || p.title || p.medium)}</span>` : ''}</button>`).join('');
   grid.innerHTML = tiles(lists.grid, '(max-width: 640px) 48vw, (max-width: 1000px) 46vw, 400px', true);
   const gtiles = [...grid.children];
   gtiles.forEach((t, i) => { const e = man[lists.grid[i].image]; t.dataset.r = e.height / e.width; });

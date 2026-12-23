@@ -316,6 +316,18 @@
    "fallback": "jpg",
    "hash": "03acdc128eb2db1f"
   },
+  "Art/oils/afternoon-in-mosul.jpg": {
+   "base": "images/art/oils/afternoon-in-mosul",
+   "width": 2000,
+   "height": 1414,
+   "widths": [
+    800,
+    1400,
+    2000
+   ],
+   "fallback": "jpg",
+   "hash": "62ec085826998afe"
+  },
   "Art/oils/dog.jpeg": {
    "base": "images/art/oils/dog",
    "width": 1493,

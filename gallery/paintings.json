@@ -476,6 +476,24 @@
     "alt": "digital drawing of a laughing baby in blue dungarees held by a person with curly hair and glasses, by a window with tied-back curtains"
   },
   {
+    "id": "p29",
+    "slot": null,
+    "image": "Art/oils/afternoon-in-mosul.jpg",
+    "pixels": [
+      2000,
+      1414
+    ],
+    "title": "Afternoon in Mosul",
+    "caption": "afternoon in mosul, acrylic on panel",
+    "year": "2026",
+    "medium": "acrylic on panel",
+    "size": "21\u00a0×\u00a030\u00a0cm",
+    "description": "",
+    "in_gallery": false,
+    "web": "images/art/oils/afternoon-in-mosul",
+    "alt": "Acrylic painting of a white flat-roofed house in Mosul with a family in the garden: two men watering the lawn, a boy in a light blue dishdasha playing badminton, and a mother and daughter on the porch."
+  },
+  {
     "id": "screen-parallax",
     "slot": 16,
     "type": "screen",
