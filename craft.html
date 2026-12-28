@@ -147,6 +147,10 @@ body.walking{overflow:hidden;}
 .melon-hint{font-family:'DM Mono',monospace;font-size:min(.95rem,3.2vw);white-space:nowrap;opacity:.6;text-align:center;margin:0 0 1rem;}
 #st-wm{height:min(620px,128vw);}
 #work{padding:3rem 0 0;scroll-margin-top:3rem;}
+/* the heading with me holding up the garden painting beside it, on the right; same soft shadow as the about print */
+.work-head{display:flex;align-items:center;justify-content:space-between;gap:2rem;margin:0 0 2rem;}
+.work-head h2{margin:0;}
+.me-garden{flex:none;display:block;width:clamp(170px,17vw,240px);height:auto;filter:drop-shadow(1px 2px 1px rgba(29,27,34,.28)) drop-shadow(5px 9px 6px rgba(29,27,34,.22));}
 .grid{display:flex;gap:1.4rem;align-items:flex-start;}
 .gcol{flex:1 1 0;min-width:0;}
 .tile{display:block;width:100%;margin:0 0 1.6rem;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;break-inside:avoid;font:inherit;color:inherit;}
@@ -245,6 +249,9 @@ footer a:hover{color:#C94B2D;}
   .tile .cap{font-size:.78rem;margin-top:.35rem;}
   #work{padding:2rem 0 0;}
   h2{margin-bottom:1.4rem;}
+  /* phones: the photo goes under the heading, smaller and centred */
+  .work-head{flex-direction:column;align-items:stretch;gap:1rem;margin-bottom:1.4rem;}
+  .me-garden{width:min(52vw,190px);align-self:center;}
 }
 @media (max-width:800px){ .come-in{flex-direction:column;align-items:flex-start;} .laptop,.cant{text-align:left;} }
 </style>
@@ -364,7 +371,10 @@ footer a:hover{color:#C94B2D;}
 
 <section id="work">
   <div class="wrap">
-    <h2>paintings and drawings</h2>
+    <div class="work-head">
+      <h2>paintings and drawings</h2>
+      <img class="me-garden" src="images/art-page/me-garden-painting.webp?v=2" width="480" height="441" loading="lazy" decoding="async" alt="leen holding up her garden painting, only her eyes and curls showing above it">
+    </div>
     <div class="grid-wrap" id="grid-wrap">
       <div class="grid" id="grid"><p class="grid-note">loading the work…</p></div>
     </div>
@@ -540,7 +550,7 @@ if(reduce){loaded=true;shown=target=1;render(1);}else{setTimeout(()=>{loaded=tru
   } catch (e) { grid.innerHTML = '<p class="grid-note">The work couldn\'t load. Try refreshing.</p>'; return; }
   items = (Array.isArray(items) ? items : items.pieces).filter(p => man[p.image]);
   // these go first, in this order (row by row); the rest follow by medium
-  const FIRST = ['p29', 'p07', 'p06', 'p03', 'p27', 'p24', 'p04', 'p28', 'p09', 'p02', 'p25', 'p26', 'p01'];
+  const FIRST = ['p07', 'p06', 'p03', 'p27', 'p24', 'p29', 'p04', 'p28', 'p09', 'p02', 'p25', 'p26', 'p01'];
   const pos = p => { const i = FIRST.indexOf(p.id); return i < 0 ? FIRST.length + rank(p.medium) : i; };
   items.sort((a, b) => pos(a) - pos(b));
   const isPhoto = p => (p.medium || '').startsWith('photograph');
