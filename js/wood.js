@@ -8,6 +8,8 @@
                { base: 'images/craft/name', widths: [...], width, height, alt }, as .webp and .png
      stages    the steps, background removed, on a small carousel with arrows.
                each: { base, widths, width, height, alt, cap }   cap = the step's name, shown beside it
+     text      optional: paragraphs under the title
+     shots     photos: the first shown big, all of them as thumbnails under it to pick from
      people    cut-outs stood side by side at the bottom of the page (big: true for the large one)
 
    web sizes live in images/craft/ as <base>-<width>.webp and .png (made from craft-photos/). */
@@ -36,14 +38,26 @@
         C('cut-stool-button', 1482, 2025,  { cap: 'finished', alt: 'the finished stool: a red button-shaped seat on four carved wooden legs' })
       ]
     },
-    // the truck, off the page for now:
-    // {
-    //   name: 'truck',
-    //   stages: [
-    //     C('cut-chisel-peels', 1253, 1300, { cap: 'chisel peels', alt: 'curls of wood peeled off with a chisel, lying on the carved wood' }),
-    //     C('cut-truck-wheels', 765, 1196, { cap: 'wheels, painted', alt: 'two round wooden wheels painted white' })
-    //   ]
-    // },
+    {
+      name: 'truck',
+      // the description, one paragraph each
+      text: [
+        'In Jordan the gas truck plays Für Elise. It drives slowly through the neighbourhood with a little speaker on the roof, and that’s how you know to grab your empty cylinder and go down. If you’re not from there and you hear music coming down the street, you think, oh, ice cream van.',
+        'This is the back half of one of those trucks, made in pine and parked against a wall like it’s driving into it. The body is stained and the cage on top is painted, like a lot of the trucks there. The top part is a wood with strong lines in it, and when I carved into it the lines turned into these contours I really liked. I was going to paint it all opaque, but after seeing how the wood reacted I wanted to keep it visible.',
+        'A truck is not necessarily a beautiful thing, but people have made it one. Somebody took the time to paint it and decorate it, and now you notice it on the street. It’s a fun object with a little story behind it.'
+      ],
+      // photos: one big, the rest as thumbnails under it. images/craft/truck-<n>-<width>.webp/.jpg, from craft-photos/truck-<n>.jpg
+      shots: [
+        put(big('truck-2'), { alt: 'the truck from behind on an orange chair, white arabic lettering and a number plate on the tailgate' }),
+        put(big('truck-3'), { alt: 'close up of the painted cage: pale blue leaf branches and blue and yellow diamonds on purple wood' }),
+        put(big('truck-5'), { alt: 'the carved tail light, orange, white and red, above a black wooden wheel, with the cylinders behind' }),
+        put(big('truck-6'), { alt: 'the corner of the tailgate up close: the carved tail light and the white arabic lettering' }),
+        put(big('truck-7'), { alt: 'the side of the cage: a wavy blue border with dots, a row of yellow diamonds and two leaf branches' }),
+        put(big('truck-8'), { alt: 'the hand painted white number plate under the arabic lettering' }),
+        put(big('truck-4'), { alt: 'the tail light up close, the grain of the pine showing as contour lines through the orange stain' }),
+        put(big('truck-1'), { alt: 'the back half of a wooden gas truck parked against a wall: an orange stained body, a purple painted cage on top and three green gas cylinders in the back' })
+      ]
+    },
     {
       name: 'thanks for visiting the workshop',
       sub: '(more coming soon!)',

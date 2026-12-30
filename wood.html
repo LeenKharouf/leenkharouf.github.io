@@ -6,8 +6,8 @@
 <title>wood · leen kharouf</title>
 <link rel="canonical" href="https://leenkharouf.com/wood.html">
 <meta property="og:site_name" content="leen kharouf">
-<meta name="description" content="a stool leen kharouf carved by hand in the wood workshop.">
-<meta property="og:description" content="a stool leen kharouf carved by hand in the wood workshop.">
+<meta name="description" content="a stool and a gas truck leen kharouf made by hand in the wood workshop.">
+<meta property="og:description" content="a stool and a gas truck leen kharouf made by hand in the wood workshop.">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/lk-32.png"><link rel="icon" type="image/png" sizes="192x192" href="images/favicon/lk-192.png"><link rel="apple-touch-icon" href="images/favicon/lk-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800;900&family=DM+Mono:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -91,6 +91,21 @@ html,body{overflow-x:clip;}
 .people .note::after{content:'';display:block;width:56px;height:22px;margin:.3rem 0 0 auto;border-bottom:2px solid currentColor;border-right:2px solid currentColor;border-radius:0 0 22px 0;}
 .people .big{margin-left:0;}
 .people .big img{height:min(80vh,730px);}
+/* ---- the truck: the words on the left; one photo big on the right, the rest as thumbnails under it to pick from ---- */
+.shots{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;}
+.shots .side{padding-top:.2rem;}
+.shots .line + .line{margin-top:1rem;}
+.gal{width:min(100%,calc(min(74vh,700px) * .753));margin-left:auto;position:sticky;top:5.5rem;}
+.gal .big{display:block;width:100%;aspect-ratio:3072/4080;border-radius:14px;overflow:hidden;background:#e9e2d8;box-shadow:0 18px 34px rgba(42,31,26,.22);cursor:pointer;}
+.gal .big img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease;}
+.gal .big.swap img{opacity:0;}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(.35rem,.7vw,.6rem);margin-top:clamp(.7rem,1.2vw,1rem);}
+.thumbs button{all:unset;box-sizing:border-box;display:block;aspect-ratio:3/4;border-radius:7px;overflow:hidden;cursor:pointer;opacity:.6;outline:2.5px solid transparent;outline-offset:2px;transition:opacity .15s,outline-color .15s,transform .15s;}
+.thumbs button:hover{opacity:1;}
+.thumbs button[aria-current="true"]{opacity:1;outline-color:var(--c);}
+.thumbs button:focus-visible{outline-color:#1A6FBF;opacity:1;}
+.thumbs button:active{transform:scale(.95);}
+.thumbs img{display:block;width:100%;height:100%;object-fit:cover;}
 footer.site-foot{position:relative;z-index:1;}
 
 @media (max-width:767px){
@@ -123,11 +138,19 @@ footer.site-foot{position:relative;z-index:1;}
   .ring .st{height:78%;}
   .ring .st[data-p="l"]{left:15%;transform:translate(-50%,-64%) scale(.4);}
   .ring .st[data-p="r"]{left:85%;transform:translate(-50%,-64%) scale(.4);}
+  /* the truck: the title, the big photo with the thumbnails in two rows of four, then the words */
+  .shots{display:flex;flex-direction:column;gap:0;}
+  .shots .side{display:contents;}
+  .shots h2{order:0;}
+  .gal{order:1;width:100%;margin:1rem 0 1.2rem;position:static;}
+  .shots .line{order:2;}
+  .thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;}
+  .thumbs button{opacity:.7;}
   .crew{grid-template-columns:1fr;gap:.5rem;}
   .people{justify-content:center;margin-top:1rem;}
   .people .big img{height:min(120vw,520px);}
 }
-@media (prefers-reduced-motion:reduce){ .ring .st{transition:none;} }
+@media (prefers-reduced-motion:reduce){ .ring .st,.gal .big img{transition:none;} }
 </style>
 </head>
 <body>
@@ -156,7 +179,7 @@ footer.site-foot{position:relative;z-index:1;}
     <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
   </div>
 </footer>
-<script src="js/wood.js?v=16"></script>
+<script src="js/wood.js?v=19"></script>
 <script>
 (function () {
   var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -167,7 +190,7 @@ footer.site-foot{position:relative;z-index:1;}
   if (withCut) woodShow(document.getElementById('hero-stool'), withCut, '(max-width: 767px) 62vw, 400px', { eager: true });
 
   var arrow = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; };
-  var head = function (s) { return '<h2>' + esc(s.name) + '</h2>' + (s.sub ? '<p class="sub">' + esc(s.sub) + '</p>' : '') + (s.line ? '<p class="line">' + esc(s.line) + '</p>' : ''); };
+  var head = function (s) { return '<h2>' + esc(s.name) + '</h2>' + (s.sub ? '<p class="sub">' + esc(s.sub) + '</p>' : '') + (s.line ? '<p class="line">' + esc(s.line) + '</p>' : '') + (s.text || []).map(function (t) { return '<p class="line">' + esc(t) + '</p>'; }).join(''); };
 
   document.getElementById('benches').innerHTML = list.map(function (s) {
     if (s.stages && s.layout === 'centre') {
@@ -185,6 +208,15 @@ footer.site-foot{position:relative;z-index:1;}
         '<div class="ring">' + s.stages.map(function (st, j) {
           return '<figure class="st" data-p="' + (j ? (j === 1 ? 'l' : j === n - 1 ? 'r' : 'h') : 'f') + '" data-cap="' + esc(st.cap) + '">' + woodCut(st, '(max-width: 767px) 70vw, 34vw') + '</figure>';
         }).join('') + '</div></section>';
+    }
+    if (s.shots) {
+      // one big, all of them small underneath; picking a thumbnail puts it up big
+      return '<section class="bench shots" aria-label="' + esc(s.name) + '"><div class="side">' + head(s) + '</div><div class="gal">' +
+        '<a class="big" href="#" aria-label="next photo">' + woodPic(s.shots[0], '(max-width: 767px) 92vw, 540px') + '</a>' +
+        '<div class="thumbs">' + s.shots.map(function (p, j) {
+          return '<button type="button" aria-label="photo ' + (j + 1) + ' of ' + s.shots.length + '" aria-current="' + (j ? 'false' : 'true') + '">' +
+            woodPic({ base: p.base, widths: p.widths.slice(0, 1), width: p.width, height: p.height, alt: '' }, '(max-width: 767px) 22vw, 70px') + '</button>';
+        }).join('') + '</div></div></section>';
     }
     if (s.people) {
       return '<section class="bench crew" aria-label="' + esc(s.name) + '"><div class="side">' + head(s) + '</div>' +
@@ -217,6 +249,23 @@ footer.site-foot{position:relative;z-index:1;}
     sec.querySelector('.prev').addEventListener('click', function () { go(-1); });
     items.forEach(function (el) { el.addEventListener('click', function () { var p = el.getAttribute('data-p'); if (p === 'l') go(1); else if (p === 'r') go(-1); }); });
     place();
+  });
+
+  // the truck gallery: a thumbnail (or a click on the big one, for the next) swaps the big photo, with a quick fade
+  [].forEach.call(document.querySelectorAll('.shots'), function (sec) {
+    var piece = list.filter(function (s) { return s.name === sec.getAttribute('aria-label'); })[0];
+    var big = sec.querySelector('.big'), btns = [].slice.call(sec.querySelectorAll('.thumbs button')), k = 0, t;
+    var show = function (j) {
+      j = (j + btns.length) % btns.length; if (j === k) return; k = j;
+      btns.forEach(function (b, i) { b.setAttribute('aria-current', i === k ? 'true' : 'false'); });
+      var html = woodPic(piece.shots[k], '(max-width: 767px) 92vw, 540px');
+      var pre = new Image(); pre.src = piece.shots[k].base + '-1050.jpg';
+      big.classList.add('swap'); clearTimeout(t);
+      t = setTimeout(function () { big.innerHTML = html; var im = big.querySelector('img'); im.removeAttribute('loading');
+        var done = function () { big.classList.remove('swap'); }; if (im.complete) done(); else { im.onload = done; im.onerror = done; } }, 200);
+    };
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+    big.addEventListener('click', function (e) { e.preventDefault(); show(k + 1); });
   });
 
   // the header goes see-through at the very top, so the stool's trousers show right up to the top edge
