@@ -30,7 +30,7 @@
       // the description, one paragraph each
       text: [
         'In Jordan the gas truck plays Für Elise. It drives slowly through the neighbourhood with a little speaker on the roof, and that’s how you know to grab your empty cylinder and go down. If you’re not from there and you hear music coming down the street, you think, oh, ice cream van.',
-        'This is the back half of one of those trucks, made in pine and parked against a wall like it’s driving into it. The body is stained and the cage on top is painted, like a lot of the trucks there. The top part is a wood with strong lines in it, and when I carved into it the lines turned into these contours I really liked. I was going to paint it all opaque, but after seeing how the wood reacted I wanted to keep it visible.',
+        'This is the back half of one of those trucks, made in pine and parked against a wall like it’s driving into it. The body is stained and the cage on top is painted, like a lot of the trucks there (the number plate, 04-1810, is the date the song was released). The top part is a wood with strong lines in it, and when I carved into it the lines turned into these contours I really liked. I was going to paint it all opaque, but after seeing how the wood reacted I wanted to keep it visible.',
         'A truck is not necessarily a beautiful thing, but people have made it one. Somebody took the time to paint it and decorate it, and now you notice it on the street. It’s a fun object with a little story behind it.'
       ],
       // photos: one big, the rest as thumbnails under it. images/craft/truck-<n>-<width>.webp/.jpg, from craft-photos/truck-<n>.jpg

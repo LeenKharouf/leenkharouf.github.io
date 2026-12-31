@@ -445,12 +445,14 @@
     const st = document.getElementById('st-wood'); if (!st) return;
     const board = document.getElementById('board'), bc = document.getElementById('bc'), bx = bc.getContext('2d');
     const slab = document.getElementById('slab'), ch = document.getElementById('chisel');
-    const enter = document.getElementById('enter'), again = document.getElementById('again');
+    const enter = document.getElementById('enter'), again = document.getElementById('again'), skip = document.getElementById('skip');
     const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const BI = new Image(), FI = new Image(); BI.src = BASE + 'board-pine.webp'; FI.src = BASE + 'fresh-pine.webp?v=2';
     const SH = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7']; SH.forEach(img);
     let w = null, BM, PTS = [], STK = [], TOT = 0, BW, BH, D, F, CROP, mask, mx, lab, full, dirty = true, done = false, cutting = null, t1, t2, strokes = 0, settle = 0;
-    let busy = 0, lastMove = 0;   // ms spent actually carving, for the "you've been at it a while" unlock
+    let busy = 0, lastMove = 0, skipT = 0;   // skipT: the "just take me in!" timer, started on the first cut
+    const skipOn = on => { if (!skip) return; skip.classList.toggle('on', on); skip.tabIndex = on ? 0 : -1; skip.setAttribute('aria-hidden', on ? 'false' : 'true'); };
+       // ms spent actually carving, for the "you've been at it a while" unlock
     const PASS = 5.6, EFFORT_MS = 14000, EFFORT_STROKES = 16;   // a clean "wood" scores about 3-4, a scribble about 7.5
     const mk = (cw, ch) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; };
 
@@ -592,10 +594,11 @@
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of PTS) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       // a little burst of shavings off the word you carved
       for (let i = 0; i < 10; i++) setTimeout(() => w.add(pick(SH), o.left - s.left + rnd(x0, x1), o.top - s.top + rnd(y0, y1), rnd(40, 70) * sc, { vx: rnd(-8, 8), vy: rnd(-14, -7) }), i * 40);
-      enter.classList.add('on'); again.classList.add('on');
+      enter.classList.add('on'); again.classList.add('on'); clearTimeout(skipT); skipOn(false);
     }
     board.addEventListener('pointerdown', e => {
       if (!mask || !landed || e.button > 0) return; clearTimeout(settle); board.setPointerCapture(e.pointerId); strokes++; board.classList.add('cutting');
+      if (!skipT && !done) skipT = setTimeout(() => { if (!done) skipOn(true); }, 5000);
       showChisel(e);
       const p = bpt(e); cutting = { x: p.x, y: p.y, len: 0, ang: 0, key: pick(SH) }; PTS.push([p.x, p.y]); STK.push([[p.x, p.y]]); cutTo(p);
       lastMove = performance.now();
@@ -616,6 +619,7 @@
     again.addEventListener('click', () => {
       mx.save(); mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mask.width, mask.height); mx.restore();
       clearTimeout(settle); dirty = true; done = false; PTS = []; STK = []; TOT = 0; strokes = 0; busy = 0; enter.classList.remove('on'); again.classList.remove('on');
+      clearTimeout(skipT); skipT = 0; skipOn(false);
     });
 
     Promise.all([BI.decode(), FI.decode(), metaReady, document.fonts ? document.fonts.load('900 30px Figtree').catch(() => {}) : 0]).then(() => {

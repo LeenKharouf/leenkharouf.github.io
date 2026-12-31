@@ -97,6 +97,15 @@
 #st-wood .again:hover{opacity:1 !important;background:#fff;}
 #st-wood .again:focus-visible{opacity:1;outline:2px solid #1A6FBF;outline-offset:4px;border-radius:4px;}
 
+/* "just take me in!": pops up 5s after they start carving, in case the board doesn't read their "wood" */
+#st-wood .skip{position:absolute;left:clamp(1rem,3vw,2rem);bottom:clamp(1.4rem,4%,2.2rem);z-index:8;font-family:"Raleway",sans-serif;font-size:14px;font-weight:700;color:#fff;background:var(--blue,#2F6BC0);border-radius:999px;padding:8px 16px;text-decoration:none;box-shadow:0 2px 0 #1F4F93,0 4px 12px rgba(47,107,192,.25);
+  opacity:0;transform:scale(.3);transform-origin:left bottom;pointer-events:none;transition:opacity .2s,transform .45s cubic-bezier(.2,1.7,.4,1),background .15s;}
+#st-wood .skip.on{opacity:1;transform:scale(1);pointer-events:auto;}
+#st-wood .skip:hover{background:#24589f;}
+#st-wood .skip:active{transform:translateY(2px);}
+#st-wood .skip:focus-visible{outline:2px solid #1A6FBF;outline-offset:4px;}
+@media (prefers-reduced-motion:reduce){ #st-wood .skip{transition:opacity .2s;transform:none;} }
+
 /* 4. watermelons: the photo at the bottom of its section, they pile up around it */
 .wm{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(540px,104vw);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;}
 .wm{aspect-ratio:753/898;}
