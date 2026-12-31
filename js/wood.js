@@ -6,10 +6,12 @@
      sub       optional: a smaller second line of the title
      cutout    optional: the piece alone with no background, shown in the page's hero
                { base: 'images/craft/name', widths: [...], width, height, alt }, as .webp and .png
+     photo     optional: one photo shown big beside the title, with the steps in a row under it
      stages    the steps, background removed, on a small carousel with arrows.
                each: { base, widths, width, height, alt, cap }   cap = the step's name, shown beside it
      text      optional: paragraphs under the title
      shots     photos: the first shown big, all of them as thumbnails under it to pick from
+     feature   a poster beside the words, a wide photo underneath: { poster, group }   group.cap = its caption
      people    cut-outs stood side by side at the bottom of the page (big: true for the large one)
 
    web sizes live in images/craft/ as <base>-<width>.webp and .png (made from craft-photos/). */
@@ -23,21 +25,6 @@
   var C = function (name, w, h, o) { return put({ base: 'images/craft/' + name, widths: [Math.round(w / 2), w], width: w, height: h }, o); };
 
   window.WOOD = [
-    {
-      name: 'stool',
-      line: 'I upcycled scrap wood pieces to make the legs, and got the top from the ikea as‑is section: it used to be a tray. I cut the scrap pieces, sanded them to give them texture, smoothed them out, drilled them together, then stained them.',
-      // the whole of wood-stool-standing, legs and all, uncropped (craft-photos/stool-cutout-full.png), with a white sticker edge
-      cutout: { base: 'images/craft/stool-cutout-full', widths: [480, 856], width: 856, height: 1876,
-                alt: 'leen standing on the stool she carved: black loafers on a red painted seat, three carved wooden legs' },
-      // the finished stool stands big in the middle (the last stage), the steps before it smaller on either side
-      layout: 'centre',
-      stages: [
-        C('cut-stool-legs-base', 525, 1300, { cap: 'legs and base', alt: 'four carved wooden legs under the cross-shaped base' }),
-        C('cut-stool-legs-assembled', 1013, 1300, { cap: 'legs assembled', alt: 'the stool frame: the cross base with its four round carved legs' }),
-        // the finished stool on its own (craft-photos/PXL_20261023_184812369.jpg, cut out: craft-photos/stool-button-cutout.png)
-        C('cut-stool-button', 1482, 2025,  { cap: 'finished', alt: 'the finished stool: a red button-shaped seat on four carved wooden legs' })
-      ]
-    },
     {
       name: 'truck',
       // the description, one paragraph each
@@ -55,8 +42,40 @@
         put(big('truck-7'), { alt: 'the side of the cage: a wavy blue border with dots, a row of yellow diamonds and two leaf branches' }),
         put(big('truck-8'), { alt: 'the hand painted white number plate under the arabic lettering' }),
         put(big('truck-4'), { alt: 'the tail light up close, the grain of the pine showing as contour lines through the orange stain' }),
-        put(big('truck-1'), { alt: 'the back half of a wooden gas truck parked against a wall: an orange stained body, a purple painted cage on top and three green gas cylinders in the back' })
+        put(big('truck-1'), { alt: 'the back half of a wooden gas truck parked against a wall: an orange stained body, a purple painted cage on top and three green gas cylinders in the back' }),
+        // making it, at the workshop
+        put(P('truck-10', [600, 1050, 1600], 1706, 2560), { alt: 'the truck side on, on a workshop table, the cage leaves still plain blue before the fine lines went in' }),
+        put(P('truck-9', [600, 1050, 1600], 2560, 1706), { alt: 'leen in a bandana and safety glasses, leaning in close to paint the yellow diamonds on the cage' }),
+        put(P('truck-12', [600, 1050, 1248], 1248, 831), { alt: 'leen smiling as she leans in to the truck at the workshop, in a bandana and safety glasses' }),
+        put(P('truck-11', [600, 1050, 1248], 1248, 831), { alt: 'leen giving a thumbs up next to the truck at the workshop, paint pen in hand' })
       ]
+    },
+    {
+      name: 'stool',
+      line: 'I upcycled scrap wood pieces to make the legs, and got the top from the ikea as‑is section: it used to be a tray. I cut the scrap pieces, sanded them to give them texture, smoothed them out, drilled them together, then stained them.',
+      // the whole of wood-stool-standing, legs and all, uncropped (craft-photos/stool-cutout-full.png), with a white sticker edge
+      cutout: { base: 'images/craft/stool-cutout-full', widths: [480, 856], width: 856, height: 1876,
+                alt: 'leen standing on the stool she carved: black loafers on a red painted seat, three carved wooden legs' },
+      // the finished stool in the room, big beside the words (craft-photos/stool-photo.jpg, no location data)
+      photo: put(big('stool-photo'), { alt: 'the finished stool on a wooden floor: a red button-shaped seat with four holes, on four hand-carved pine legs' }),
+      // the finished stool stands big in the middle (the last stage), the steps before it smaller on either side
+      layout: 'centre',
+      stages: [
+        C('cut-stool-legs-base', 525, 1300, { cap: 'legs and base', alt: 'four carved wooden legs under the cross-shaped base' }),
+        C('cut-stool-legs-assembled', 1013, 1300, { cap: 'legs assembled', alt: 'the stool frame: the cross base with its four round carved legs' }),
+        // the finished stool on its own (craft-photos/PXL_20261023_184812369.jpg, cut out: craft-photos/stool-button-cutout.png)
+        C('cut-stool-button', 1482, 2025,  { cap: 'finished', alt: 'the finished stool: a red button-shaped seat on four carved wooden legs' })
+      ]
+    },
+    {
+      name: 'contemporary makers',
+      line: 'Selected for contemporary makers, a Guggenheim Abu Dhabi programme, Fall 2026.',
+      // the programme's poster on the left, the words beside it, the cohort photo underneath
+      // images/craft/makers-poster-<width> and makers-cohort-<width> (.webp/.jpg), no metadata
+      feature: {
+        poster: put(P('makers-poster', [400, 800], 800, 1115), { alt: 'contemporary makers poster' }),
+        group: put(P('makers-cohort', [800, 1400, 2200], 8540, 5693), { alt: 'the contemporary makers cohort at guggenheim abu dhabi', cap: 'contemporary makers, cohort 03' })
+      }
     },
     {
       name: 'thanks for visiting the workshop',

@@ -37,10 +37,17 @@ html,body{overflow-x:clip;}
 /* ---- the stool: finished in the middle, the steps on either side, all stood on one floor line ---- */
 .trio .side{margin-bottom:clamp(1.5rem,3vw,2.5rem);}
 .trio .three{display:grid;grid-template-columns:1fr 1.7fr 1fr;align-items:end;gap:clamp(.5rem,2vw,2rem);}
-.trio figure{margin:0;display:flex;flex-direction:column;align-items:center;}
+.trio .three figure{margin:0;display:flex;flex-direction:column;align-items:center;}
 .trio figure img{display:block;width:auto;max-width:100%;filter:drop-shadow(0 16px 18px rgba(42,31,26,.22));}
 .trio .main img{height:min(58vh,520px);}
 .trio .step img{height:min(30vh,270px);}
+/* the stool: the words on the left, the photo of it big on the right (the same size as the truck's), the steps in a row under them */
+.trio .top{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;margin-bottom:clamp(3rem,6vw,5rem);}
+.trio .top .side{margin-bottom:0;}
+.trio .photo{margin:0 0 0 auto;width:min(100%,calc(min(82vh,780px) * .753));}
+.trio .top + .three .main img{height:min(44vh,400px);}
+.trio .top + .three .step img{height:min(26vh,230px);}
+.trio .photo img{display:block;width:100%;filter:none;border-radius:14px;box-shadow:0 18px 34px rgba(42,31,26,.22);}
 .trio figcaption{font-family:'DM Mono',monospace;font-size:clamp(.85rem,1vw,1rem);color:var(--muted);margin-top:.9rem;text-align:center;}
 .trio .main figcaption{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(1.2rem,1.8vw,1.6rem);color:var(--c,#C2452D);}
 /* ---- sections: the title and the step's name on the left, the steps on a little carousel on the right ---- */
@@ -53,6 +60,9 @@ html,body{overflow-x:clip;}
 .bench:nth-of-type(1){--c:var(--rust);}
 .bench:nth-of-type(2){--c:var(--blue);}
 .bench:nth-of-type(3){--c:var(--green);}
+/* the stool keeps its rust and the truck its blue, whichever order they're in */
+.bench.trio{--c:var(--rust);}
+.bench.shots{--c:var(--blue);}
 .turn{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;}
 .turn .side{align-self:center;}
 .step-n{font-family:'DM Mono',monospace;font-size:.9rem;color:var(--muted);margin:2.2rem 0 .4rem;letter-spacing:.06em;}
@@ -92,20 +102,63 @@ html,body{overflow-x:clip;}
 .people .big{margin-left:0;}
 .people .big img{height:min(80vh,730px);}
 /* ---- the truck: the words on the left; one photo big on the right, the rest as thumbnails under it to pick from ---- */
-.shots{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;}
+.shots{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;}
 .shots .side{padding-top:.2rem;}
 .shots .line + .line{margin-top:1rem;}
-.gal{width:min(100%,calc(min(74vh,700px) * .753));margin-left:auto;position:sticky;top:5.5rem;}
-.gal .big{display:block;width:100%;aspect-ratio:3072/4080;border-radius:14px;overflow:hidden;background:#e9e2d8;box-shadow:0 18px 34px rgba(42,31,26,.22);cursor:pointer;}
+.gal{width:min(100%,calc(min(82vh,780px) * .753));margin-left:auto;}
+/* the big frame takes each photo's own shape (set from the script), so the sideways ones aren't cut off */
+.gal .big{display:block;width:100%;aspect-ratio:3072/4080;transition:aspect-ratio .3s ease;border-radius:14px;overflow:hidden;background:#e9e2d8;box-shadow:0 18px 34px rgba(42,31,26,.22);cursor:zoom-in;position:relative;}
 .gal .big img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s ease;}
 .gal .big.swap img{opacity:0;}
-.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(.35rem,.7vw,.6rem);margin-top:clamp(.7rem,1.2vw,1rem);}
-.thumbs button{all:unset;box-sizing:border-box;display:block;aspect-ratio:3/4;border-radius:7px;overflow:hidden;cursor:pointer;opacity:.6;outline:2.5px solid transparent;outline-offset:2px;transition:opacity .15s,outline-color .15s,transform .15s;}
+/* a little round badge in the corner says the big photo opens up close */
+.gal .zoom{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 3px 12px rgba(0,0,0,.15);pointer-events:none;transition:transform .15s;}
+.gal .big:hover .zoom{transform:scale(1.1);}
+.gal .zoom svg{width:20px;height:20px;fill:none;stroke:#2B1E1A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* up close: the photo as big as the screen allows, the same as the craft page's */
+#box{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(247,247,246,.97);color:var(--ink);}
+#box::backdrop{background:rgba(247,247,246,.97);}
+#box .inner{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:3.5rem 4vw 1.2rem;gap:.8rem;}
+#box .pic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;width:100%;}
+#box .pic img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.1);}
+#box .m{font-family:'DM Mono',monospace;font-size:.9rem;opacity:.65;margin:0;}
+#box .x,#box .nav{display:grid;place-items:center;width:46px;height:46px;padding:0;color:var(--ink);background:#fff;border:0;border-radius:50%;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.12);z-index:2;}
+#box button svg{width:22px;height:22px;fill:none;stroke:#2B1E1A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+#box .x{position:absolute;top:14px;left:14px;}
+#box button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+#box .nav{position:absolute;top:50%;transform:translateY(-50%);}
+#box .prev{left:14px}#box .next{right:14px}
+@media (max-width:700px){ #box .nav{top:auto;bottom:10px;transform:none;} #box .inner{padding:3.8rem 3vw 4.4rem;} }
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.35rem,.7vw,.6rem);margin-top:clamp(.7rem,1.2vw,1rem);}
+.thumbs button{all:unset;box-sizing:border-box;display:block;aspect-ratio:1;border-radius:7px;overflow:hidden;cursor:pointer;opacity:.6;outline:2.5px solid transparent;outline-offset:2px;transition:opacity .15s,outline-color .15s,transform .15s;}
 .thumbs button:hover{opacity:1;}
 .thumbs button[aria-current="true"]{opacity:1;outline-color:var(--c);}
 .thumbs button:focus-visible{outline-color:#1A6FBF;opacity:1;}
 .thumbs button:active{transform:scale(.95);}
 .thumbs img{display:block;width:100%;height:100%;object-fit:cover;}
+/* ---- contemporary makers: its own ending. the poster and the cohort photo stacked like two cards, the words beside them.
+   the one behind peeks out and gives a little wiggle (when you get to it, and on hover); clicking it brings it to the front ---- */
+.bench.maker{margin-top:clamp(7rem,14vw,12rem);--c:var(--green);}
+.maker .top{display:grid;grid-template-columns:52% minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;}
+.maker h2{font-size:clamp(2.4rem,5vw,4.6rem);}
+.stack{position:relative;width:100%;aspect-ratio:1/1.06;}
+.stack .card{position:absolute;margin:0;transition:box-shadow .2s;}
+.stack .card img{display:block;width:100%;height:auto;}
+.stack .poster{left:0;bottom:0;width:68%;transform:rotate(-3deg);}
+.stack .poster img{border-radius:8px;}
+.stack .group{right:0;top:6%;width:80%;transform:rotate(4deg);}
+.stack .group img{border-radius:12px;}
+.stack .card{box-shadow:0 18px 34px rgba(42,31,26,.22);border-radius:10px;}
+.stack .front{z-index:2;}
+.stack .back{z-index:1;cursor:pointer;}
+.stack .back:hover{box-shadow:0 22px 40px rgba(42,31,26,.3);}
+.stack .back:focus-visible{outline:3px solid #1A6FBF;outline-offset:4px;}
+.stack .poster.wiggle{animation:wig-l .7s ease-in-out;}
+.stack .group.wiggle{animation:wig-r .7s ease-in-out;}
+@keyframes wig-r{0%,100%{transform:rotate(4deg);}20%{transform:rotate(7deg) translateX(1.5%);}45%{transform:rotate(1.5deg);}70%{transform:rotate(5.5deg) translateX(.8%);}}
+@keyframes wig-l{0%,100%{transform:rotate(-3deg);}20%{transform:rotate(-6deg) translateX(-1.5%);}45%{transform:rotate(-.5deg);}70%{transform:rotate(-4.5deg) translateX(-.8%);}}
+.maker .cap{font-family:'DM Mono',monospace;font-size:clamp(.85rem,1vw,1rem);color:var(--muted);margin:1.2rem 0 0;text-align:right;opacity:0;transition:opacity .3s;}
+.maker .stack.swapped + .cap{opacity:1;}
 footer.site-foot{position:relative;z-index:1;}
 
 @media (max-width:767px){
@@ -138,7 +191,7 @@ footer.site-foot{position:relative;z-index:1;}
   .ring .st{height:78%;}
   .ring .st[data-p="l"]{left:15%;transform:translate(-50%,-64%) scale(.4);}
   .ring .st[data-p="r"]{left:85%;transform:translate(-50%,-64%) scale(.4);}
-  /* the truck: the title, the big photo with the thumbnails in two rows of four, then the words */
+  /* the truck: the title, the big photo with the thumbnails in rows of four, then the words */
   .shots{display:flex;flex-direction:column;gap:0;}
   .shots .side{display:contents;}
   .shots h2{order:0;}
@@ -146,11 +199,25 @@ footer.site-foot{position:relative;z-index:1;}
   .shots .line{order:2;}
   .thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;}
   .thumbs button{opacity:.7;}
+  /* contemporary makers: the two cards (never taller than most of the screen), then the words */
+  .bench.maker{margin-top:6rem;}
+  .maker .top{grid-template-columns:minmax(0,1fr);gap:1.4rem;}
+  .maker h2{font-size:clamp(2rem,11vw,2.8rem);}
+  .maker .pile{width:min(100%,calc(70vh / 1.06));margin:0 auto;}
+  .maker .cap{text-align:left;margin-top:.9rem;}
+  /* the stool: the title, the photo, the words, then the steps */
+  .trio .top{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-bottom:2.5rem;}
+  .trio .top + .three .main img{height:min(80vw,330px);}
+  .trio .top + .three .step img{height:min(36vw,160px);}
+  .trio .top .side{display:contents;}
+  .trio .top h2{order:0;}
+  .trio .photo{order:1;width:100%;margin:1rem 0 1.2rem;}
+  .trio .top .line{order:2;}
   .crew{grid-template-columns:1fr;gap:.5rem;}
   .people{justify-content:center;margin-top:1rem;}
   .people .big img{height:min(120vw,520px);}
 }
-@media (prefers-reduced-motion:reduce){ .ring .st,.gal .big img{transition:none;} }
+@media (prefers-reduced-motion:reduce){ .ring .st,.gal .big img{transition:none;} .stack .card.wiggle{animation:none;} }
 </style>
 </head>
 <body>
@@ -179,7 +246,13 @@ footer.site-foot{position:relative;z-index:1;}
     <a href="mailto:me@leenkharouf.com" style="color:var(--yellow);">email</a>
   </div>
 </footer>
-<script src="js/wood.js?v=19"></script>
+<dialog id="box" aria-label="truck photo">
+  <button class="x" type="button" data-close aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="nav prev" type="button" aria-label="previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav next" type="button" aria-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="inner"><div class="pic" id="box-pic"></div><p class="m" id="box-m"></p></div>
+</dialog>
+<script src="js/wood.js?v=27"></script>
 <script>
 (function () {
   var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -197,7 +270,8 @@ footer.site-foot{position:relative;z-index:1;}
       // the finished piece in the middle, the steps before it on either side
       var fin = s.stages[s.stages.length - 1], steps = s.stages.slice(0, -1);
       var fig = function (st, cls, sizes) { return '<figure class="' + cls + '">' + woodCut(st, sizes) + '<figcaption>' + esc(st.cap) + '</figcaption></figure>'; };
-      return '<section class="bench trio" aria-label="' + esc(s.name) + '"><div class="side">' + head(s) + '</div><div class="three">' +
+      var side = '<div class="side">' + head(s) + '</div>';
+      return '<section class="bench trio" aria-label="' + esc(s.name) + '">' + (s.photo ? '<div class="top">' + side + '<figure class="photo">' + woodPic(s.photo, '(max-width: 767px) 92vw, 600px') + '</figure></div>' : side) + '<div class="three">' +
         fig(steps[0], 'step', '(max-width: 767px) 40vw, 16vw') + fig(fin, 'main', '(max-width: 767px) 80vw, 32vw') + (steps[1] ? fig(steps[1], 'step', '(max-width: 767px) 40vw, 16vw') : '') + '</div></section>';
     }
     if (s.stages) {
@@ -212,11 +286,20 @@ footer.site-foot{position:relative;z-index:1;}
     if (s.shots) {
       // one big, all of them small underneath; picking a thumbnail puts it up big
       return '<section class="bench shots" aria-label="' + esc(s.name) + '"><div class="side">' + head(s) + '</div><div class="gal">' +
-        '<a class="big" href="#" aria-label="next photo">' + woodPic(s.shots[0], '(max-width: 767px) 92vw, 540px') + '</a>' +
+        '<a class="big" href="#" aria-label="see this photo up close" style="aspect-ratio:' + s.shots[0].width + '/' + s.shots[0].height + '">' + woodPic(s.shots[0], '(max-width: 767px) 92vw, 600px') + '<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></a>' +
         '<div class="thumbs">' + s.shots.map(function (p, j) {
           return '<button type="button" aria-label="photo ' + (j + 1) + ' of ' + s.shots.length + '" aria-current="' + (j ? 'false' : 'true') + '">' +
             woodPic({ base: p.base, widths: p.widths.slice(0, 1), width: p.width, height: p.height, alt: '' }, '(max-width: 767px) 22vw, 70px') + '</button>';
         }).join('') + '</div></div></section>';
+    }
+    if (s.feature) {
+      var f = s.feature;
+      // the poster in front, the cohort photo tucked behind it
+      return '<section class="bench maker" aria-label="' + esc(s.name) + '"><div class="top"><div class="pile"><div class="stack">' +
+        '<figure class="card poster front">' + woodPic(f.poster, '(max-width: 767px) 70vw, 36vw') + '</figure>' +
+        '<figure class="card group back" role="button" tabindex="0" aria-label="bring the cohort photo to the front">' + woodPic(f.group, '(max-width: 767px) 80vw, 44vw') + '</figure>' +
+        '</div>' + (f.group.cap ? '<p class="cap" aria-live="polite">' + esc(f.group.cap) + '</p>' : '') + '</div>' +
+        '<div class="side">' + head(s) + '</div></div></section>';
     }
     if (s.people) {
       return '<section class="bench crew" aria-label="' + esc(s.name) + '"><div class="side">' + head(s) + '</div>' +
@@ -258,14 +341,73 @@ footer.site-foot{position:relative;z-index:1;}
     var show = function (j) {
       j = (j + btns.length) % btns.length; if (j === k) return; k = j;
       btns.forEach(function (b, i) { b.setAttribute('aria-current', i === k ? 'true' : 'false'); });
-      var html = woodPic(piece.shots[k], '(max-width: 767px) 92vw, 540px');
+      var html = woodPic(piece.shots[k], '(max-width: 767px) 92vw, 600px') + big.querySelector('.zoom').outerHTML;
       var pre = new Image(); pre.src = piece.shots[k].base + '-1050.jpg';
       big.classList.add('swap'); clearTimeout(t);
-      t = setTimeout(function () { big.innerHTML = html; var im = big.querySelector('img'); im.removeAttribute('loading');
+      var sh = piece.shots[k];
+      t = setTimeout(function () { big.style.aspectRatio = sh.width + '/' + sh.height; big.innerHTML = html; var im = big.querySelector('img'); im.removeAttribute('loading');
         var done = function () { big.classList.remove('swap'); }; if (im.complete) done(); else { im.onload = done; im.onerror = done; } }, 200);
     };
     btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
-    big.addEventListener('click', function (e) { e.preventDefault(); show(k + 1); });
+    // the big photo opens up close; arrows, keys or a swipe go through the rest
+    var box = document.getElementById('box'), bp = document.getElementById('box-pic'), bm = document.getElementById('box-m'), cur = 0;
+    var open = function (j) {
+      cur = (j + piece.shots.length) % piece.shots.length;
+      bp.innerHTML = woodPic(piece.shots[cur], '92vw', { eager: true });
+      bm.textContent = (cur + 1) + ' / ' + piece.shots.length;
+    };
+    big.addEventListener('click', function (e) { e.preventDefault(); open(k); box.showModal(); });
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]') || e.target === box || e.target.classList.contains('inner') || e.target.classList.contains('pic')) box.close();
+      else if (e.target.closest('.prev')) open(cur - 1);
+      else if (e.target.closest('.next')) open(cur + 1);
+    });
+    box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); });
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) open(cur + (dx < 0 ? 1 : -1)); });
+    // closing leaves the gallery on the photo you were last looking at
+    box.addEventListener('close', function () { show(cur); big.focus({ preventScroll: true }); });
+  });
+
+  // contemporary makers: the card behind wiggles to say it can be picked; picking it slides it out and brings it to the front
+  [].forEach.call(document.querySelectorAll('.stack'), function (st) {
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, busy = false;
+    var cards = [].slice.call(st.querySelectorAll('.card'));
+    var back = function () { return st.querySelector('.back'); };
+    var wiggle = function () { var b = back(); if (still || busy) return; b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); };
+    cards.forEach(function (c) {
+      c.addEventListener('animationend', function () { c.classList.remove('wiggle'); });
+      c.addEventListener('mouseenter', function () { if (c.classList.contains('back')) wiggle(); });
+    });
+    var swap = function () {
+      if (busy) return;
+      var b = back(), fr = st.querySelector('.front'), isGroup = b.classList.contains('group');
+      var label = function () {
+        cards.forEach(function (c) {
+          var behind = c.classList.contains('back');
+          c.setAttribute('role', behind ? 'button' : 'presentation'); c.tabIndex = behind ? 0 : -1;
+          if (behind) c.setAttribute('aria-label', c.classList.contains('group') ? 'bring the cohort photo to the front' : 'bring the poster to the front'); else c.removeAttribute('aria-label');
+        });
+        st.classList.toggle('swapped', st.querySelector('.front').classList.contains('group'));
+      };
+      var flip = function () { b.classList.replace('back', 'front'); fr.classList.replace('front', 'back'); label(); };
+      if (still || !b.animate) { flip(); return; }
+      busy = true; b.classList.remove('wiggle');
+      var base = isGroup ? 'rotate(4deg)' : 'rotate(-3deg)', out = isGroup ? 'translate(24%,-5%) rotate(8deg) scale(1.03)' : 'translate(-24%,-5%) rotate(-7deg) scale(1.03)';
+      var fb = isGroup ? 'rotate(-3deg)' : 'rotate(4deg)';
+      b.animate([{ transform: base }, { transform: out, offset: .45 }, { transform: base }], { duration: 650, easing: 'cubic-bezier(.45,0,.25,1)' });
+      fr.animate([{ transform: fb }, { transform: fb + ' scale(.96)', offset: .45 }, { transform: fb }], { duration: 650, easing: 'ease-in-out' });
+      setTimeout(flip, 290);   // it changes places at the far point, while it's out to the side
+      setTimeout(function () { busy = false; }, 660);
+    };
+    st.addEventListener('click', function (e) { if (e.target.closest('.back')) swap(); });
+    st.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.back')) { e.preventDefault(); swap(); } });
+    // a wiggle when it comes into view, and once more a little later, until it's been picked
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting) return; o.disconnect();
+      setTimeout(wiggle, 400); setTimeout(function () { if (!st.classList.contains('swapped')) wiggle(); }, 2600);
+    }, { threshold: .6 }).observe(st);
   });
 
   // the header goes see-through at the very top, so the stool's trousers show right up to the top edge
